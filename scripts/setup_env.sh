@@ -4,6 +4,8 @@
 export PIP_ROOT_USER_ACTION=ignore
 command -v ffmpeg >/dev/null || (apt-get update -q && apt-get install -y -q ffmpeg) || echo "WARN ffmpeg"
 pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio || echo "WARN torch"
+# download.pytorch.org may be blocked: fall back to PyPI torchaudio without deps (forced_align + MMS_FA work on newer torch)
+python3 -c "import torchaudio" 2>/dev/null || pip install -q --no-deps "torchaudio==2.11.1" || echo "WARN torchaudio"
 pip install -q librosa soundfile demucs openai-whisper opencv-python-headless onnxruntime \
   "audio-separator[cpu]" audioread loguru appdirs pyyaml matplotlib || echo "WARN pip"
 # DeepFilterNet: with deps it tries to build an old scipy (no gfortran) -> no-deps + patch its torchaudio import
@@ -11,7 +13,7 @@ pip install -q --no-deps deepfilternet deepfilterlib || echo "WARN deepfilternet
 DFIO=$(python3 -c "import importlib.util as u; print(u.find_spec('df').submodule_search_locations[0])")/io.py
 OLD='^from torchaudio.backend.common import AudioMetaData$'
 NEW='try:\n    from torchaudio.backend.common import AudioMetaData\nexcept ImportError:\n    AudioMetaData = object'
-grep -q "except ImportError" "$DFIO" || sed -i "s/$OLD/$NEW/" "$DFIO"
+grep -q "AudioMetaData = object" "$DFIO" || sed -i "s/$OLD/$NEW/" "$DFIO"
 # DeepFilterNet3 weights (github.com zip 403s; raw.githubusercontent.com works)
 mkdir -p ~/.cache/DeepFilterNet && cd ~/.cache/DeepFilterNet
 [ -d DeepFilterNet3 ] || { curl -sSLf -o DF3.zip https://raw.githubusercontent.com/Rikorose/DeepFilterNet/main/models/DeepFilterNet3.zip && unzip -oq DF3.zip && rm -f DF3.zip; } || echo "WARN DF3"
@@ -28,7 +30,7 @@ for f in ofl/anton/Anton-Regular.ttf apache/specialelite/SpecialElite-Regular.tt
   ofl/spacemono/SpaceMono-Regular.ttf ofl/spacemono/SpaceMono-Bold.ttf ofl/shipporiminchob1/ShipporiMinchoB1-ExtraBold.ttf \
   ofl/shipporiminchob1/ShipporiMinchoB1-Bold.ttf ofl/instrumentserif/InstrumentSerif-Regular.ttf \
   ofl/instrumentserif/InstrumentSerif-Italic.ttf ofl/rajdhani/Rajdhani-Bold.ttf ofl/rajdhani/Rajdhani-SemiBold.ttf \
-  ofl/rajdhani/Rajdhani-Medium.ttf; do [ -f "$(basename $f)" ] || curl -sSLfO "$G/$f" || echo "WARN font $f"; done
+  ofl/rajdhani/Rajdhani-Medium.ttf ofl/kleeone/KleeOne-SemiBold.ttf; do [ -f "$(basename $f)" ] || curl -sSLfO "$G/$f" || echo "WARN font $f"; done
 [ -f Unbounded-Variable.ttf ] || curl -sSLf -o Unbounded-Variable.ttf "$G/ofl/unbounded/Unbounded%5Bwght%5D.ttf"
 cd - >/dev/null
 echo "amv-studio setup done"
