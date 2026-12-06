@@ -1,0 +1,159 @@
+# AMV #6: AnoHana (Menma's goodbye: "Menma, we found you!") x "Waterfall" (Midnight Coup)
+# Song 236.50 -> 267.00 (30.5 s): the held "Oh / I can see for miles" under the goodbyes (song at -10 dB),
+# swelling into the final chorus on the glowing hand; "What I've FOUND" right after "Menma! We found you!";
+# the band stops, the guitar outro carries "You really found me." and Menma dissolves into the white light.
+# Build: VER=v1 python -m amv build specs/amv06_waterfall.yaml
+# Changelog:
+#   v1  first cut (plan approved: pending)
+name: AnoHana x Waterfall
+number: 6
+anime: "AnoHana"              # CONFIRM the exact name with the user before naming the final file
+fps: 30                       # source is 30 fps
+workdir: work/amv06
+
+sources:
+  main: src/clip.mp4           # Drive 1ePnx6qyYNV8bKydexWIqX8f2XkhRt1X2 "Menma's Goodbye (English Dub).mp4" (AV1 -> H.264 -g 15 -crf 14)
+
+song:
+  file: src/Waterfall.wav
+  start: SONG0
+  end: SONG_END
+
+vars:
+  SONG0: 236.50        # inside the held "clouds", full band; the goodbyes play over it at -10 dB (Yukiatsu shot starts 5.80)
+  OH: 238.95           # "Oh" (long held note)
+  J_IN: 240.70         # dissolve to Jintan (S1b source end + dissolve stays before the 10.367 cut)
+  M_IN: 246.10         # dissolve to Menma crying (source end + dissolve <= 16.10 cut)
+  CHORUS: 250.30       # "And the waterfall": the final chorus, song at full level, cut to the glowing hand
+  J2: "CHORUS + 39.55 - 37.40"          # Jintan: "All together!" (source cut 39.567)
+  WIDE: "J2 + 41.65 - 39.55"            # the five of them shouting (source cut 41.667)
+  BACKS: "WIDE + 44.383 - 41.65"        # backs to camera, light: "Menma! We found you!" (source cut 44.40)
+  FOUND: 260.48        # sung "found" onset: cut to Menma (source 48.667), the word FOUND lands on her
+  BAND_STOP: 263.85    # drums + bass stop, guitar outro alone
+  FADE_ST: 265.90
+  SONG_END: 267.00     # inside the guitar outro, "found" decayed; picture already white (source 54.3 -> song 266.13)
+
+grades:
+  memory: ["eq=contrast=1.02:saturation=0.90:gamma=1.04:brightness=0.01", "colorbalance=bs=0.03:bm=0.02"]
+  summer: ["eq=contrast=1.04:saturation=1.08:gamma=1.03", "colorbalance=rh=0.02:bh=0.03"]
+
+shots:
+  # DIALOGUE: the goodbyes, song at -10 dB, soft dissolves
+  - {at: SONG0,  from: 5.783,  grade: memory, fadein: 0.40, note: "Yukiatsu yells: We love you more than we can ever say!"}
+  - {at: 238.60, from: 7.883,  grade: memory, note: "Menma's eyes, tears welling (Oh)"}
+  - {at: J_IN,   from: 10.35,  grade: memory, trans: [fade, 0.35], note: "Jintan: Thank you for granting my mom's wish."}
+  - {at: M_IN,   from: 16.083, grade: memory, trans: [fade, 0.35], note: "Menma by the tree, crying: I love you, Menma."}
+  # FINAL CHORUS: full band
+  - {at: CHORUS, from: 37.40,  grade: summer, flash: white, flash_d: 0.30, glow: true, note: "her hand on the tree, glowing (And the waterfall)"}
+  - {at: J2,     from: 39.55,  grade: summer, note: "Jintan: All together!"}
+  - {at: WIDE,   from: 41.65,  grade: summer, note: "the five of them shouting"}
+  - {at: BACKS,  from: 44.383, grade: summer, glow: true, note: "backs to us, the light: Menma! We found you!"}
+  # ENDING: FOUND -> Menma's smile -> white light (her own motion: she dissolves)
+  - {at: FOUND,  from: 48.65,  grade: summer, glow: true, note: "Menma: You really found me. -> white light"}
+
+dialogue:
+  file: sep/dialogue_v1.wav
+  chain:
+    source: main
+    roformer_windows: [[40.70, 42.75], [44.90, 47.70]]   # the insert song is sung under the yells
+    roformer_atten_lim_db: 15
+  pieces:
+    - {from: 6.00,  to: 8.30,  at: "SONG0 + 6.00 - 5.80",   text: "We love you more than we can ever say!"}
+    - {from: 12.75, to: 15.60, at: "J_IN + 12.75 - 10.35",  text: "Thank you for granting my mom's wish."}
+    - {from: 16.85, to: 18.35, at: "M_IN + 16.85 - 16.083", text: "I love you, Menma."}
+    - {from: 40.30, to: 42.70, at: "J2 + 40.30 - 39.55",    text: "All together!"}
+    - {from: 44.95, to: 47.62, at: "BACKS + 44.95 - 44.383", text: "Menma! We found you!"}
+    - {from: 52.45, to: 53.95, at: "FOUND + 52.45 - 48.65", text: "You really found me."}
+
+captions:
+  - ["SONG0 + 0.27", "SONG0 + 2.30", "We love you more than we can ever say!"]
+  - ["J_IN + 2.43", "J_IN + 5.30", "Thank you for granting my mom's wish."]
+  - ["M_IN + 0.79", "M_IN + 2.35", "I love you, Menma."]
+  - ["J2 + 0.85", "J2 + 3.05", "All together!"]
+  - ["BACKS + 0.59", "FOUND - 0.08", "Menma! We found you!"]
+  - ["FOUND + 3.82", "FOUND + 5.45", "You really found me."]
+
+# Lyrics: handwritten, lowercase (Menma's letters), each block placed for its shot.
+lyrics:
+  - pos: [330, 190]
+    end: 240.55
+    rows: [[[oh, 238.95, L]]]
+  - corner: tr
+    tilt: 2
+    end: 247.40
+    rows: [[[i, 243.25, S], [can, 243.44, S], [see, 243.82, S]], [[for, 244.08, S], [miles, 244.68, L]]]
+  - corner: bl
+    tilt: -2
+    end: "J2 - 0.05"
+    rows: [[[and, 250.30, S], [the, 251.05, S]], [[waterfall, 251.25, L]]]
+  - pos: [310, 200]
+    tilt: -2
+    end: 254.20
+    rows: [[[takes, 251.84, M]], [[me, 253.24, S], [back, 253.45, M]]]
+  - corner: tc
+    end: 256.78
+    rows: [[[see, 254.35, S], [your, 254.73, S], [face, 254.90, M]], [[in, 255.68, S], [the, 255.96, S], [light, 256.28, L]]]
+  - corner: tl
+    tilt: -3
+    end: 259.33
+    rows: [[[all, 256.86, S], [my, 257.74, S], [days, 257.99, M]], [[celebrate, 259.06, L]]]
+  - pos: [330, 300]
+    tilt: -2
+    hold: true
+    end: SONG_END
+    rows: [[[what, 259.39, M], ["i've", 259.98, M]], [[found, 260.48, XL]]]
+
+text:
+  style: letter
+  fonts: {main: KleeOne-SemiBold.ttf, caption: KleeOne-SemiBold.ttf}
+  colors: {main: "#FFF8EC", accent: "#8EC5F2", caption: "#FFFFFF"}
+  sizes: {XL: 210, L: 150, M: 104, S: 74}
+  margin: 70
+  lead_frames: 2
+  caption: {size: 44}
+
+audio:
+  fadein: 0.40
+  fade_out: [FADE_ST, SONG_END]
+  fade_power: 1.4
+  music_db:
+    - [SONG0, -10.0]
+    - [248.60, -10.0]
+    - [CHORUS, 0.0, pow2]
+  dip_db: 2.5
+  dialogue_rms_db: -20
+  dialogue_over_music:
+    - [CHORUS, 7.0]
+    - [BAND_STOP, 1.0]
+    - [null, 5.0]
+  lufs: -14
+  true_peak: -1
+
+plan:
+  summary: >-
+    AnoHana, the hide-and-seek finale (English dub): Yukiatsu yells their goodbye, Menma's eyes fill, Jintan thanks her, Jintan calls "All together!",
+    they shout "Menma! We found you!", she smiles "You really found me." and dissolves into the light.
+    Song: Waterfall from the held "Oh / I can see for miles" (the goodbyes play over it with the band at -10 dB) into
+    the final chorus. The chorus lands on her glowing hand; "Menma! We found you!" leads straight into the sung
+    "What I've FOUND", cut to Menma on "found"; the band stops and the guitar outro carries "You really found me."
+    as she fades into the white. 30.5 s, real speed, no slow motion.
+    Why Waterfall: slow, moody, emotional chorus (the mood table's pick for sad/reflective), and its last line is
+    literally "what I've found". Happy to switch to another song before rendering.
+  text_style: >-
+    "Menma's letter": the lyrics handwritten in Klee One (a pen-on-paper hand), lowercase, warm paper-white ink with a
+    soft summer-sky glow. Each word writes itself in left to right like a pen stroke, landing on the sung syllable;
+    blocks drift upward and dissolve into the light. Placement moves with every shot (top corners, mid-left over the
+    glowing hand, top centre over the five of them, tilted like handwriting). FOUND stays and fades into the white.
+    Dialogue captions: small handwritten line, lower centre, word by word.
+  ending: >-
+    No title card: Menma's own final shot is the ending. She smiles through her tears, says "You really found me." in
+    the quiet guitar outro, and the scene's own light washes her into white. The music fade sits inside the ringing
+    "found" and guitars.
+  questions:
+    - "Song: OK with Waterfall, or switch (e.g. Silk for a bigger finale)?"
+    - "Exact anime name for the file: 'AnoHana x Waterfall.mp4', 'Anohana x Waterfall.mp4' or 'Anohana The Flower We Saw That Day x Waterfall.mp4'?"
+    - "Length is 30.5 s. Want a longer cut that starts earlier with Menma's crying goodbye by the tree (her lines sit under the anime's sung insert song, so they come out a bit rougher)?"
+    - "Optional: one small handwritten 'めんま、みーつけた' (Menma, found you) in kana beside FOUND at the very end? Off by default (Japanese only occasionally)."
+
+output:
+  final_name: "AnoHana x Waterfall.mp4"
