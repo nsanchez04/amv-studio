@@ -4,7 +4,7 @@ Dialogue captions: small Klee One, lower area, word by word, cleared before the 
 
 Lyric block keys (spec `lyrics`): corner (tl tr ml mr bl br tc bc) or pos [x, y] (top-left, master pixels),
 end, rows of [WORD, sung onset, size], optional tilt (degrees, small: handwriting is never quite level),
-align (l/c/r inside the block), hold (true: the last block stays until the end and fades with the picture).
+align (l/c/r inside the block), write_s / write_max (pen speed for this block), hold (true: the last block stays until the end and fades with the picture).
 Words may be Japanese (Klee One has kana/kanji); use that only occasionally.
 
 Interface: Style(spec, fps, fonts_dir).draw(canvas_rgba_1920x1080, t_out). Stays inside x 240..1680, y 103..977.
@@ -128,7 +128,7 @@ class Style:
             for (im, x, y), (w, wt, sz) in zip(placed, words):
                 t0 = S(wt) - self.LEAD
                 if tt < t0: continue
-                dur = min(self.WRITE_MAX, max(3 / self.fps, self.WRITE * len(str(w))))
+                dur = min(float(b.get('write_max', self.WRITE_MAX)), max(3 / self.fps, float(b.get('write_s', self.WRITE)) * len(str(w))))
                 frac = (tt - t0) / dur
                 g = self.reveal(im, frac)
                 # the first frames of a word: a touch of extra glow (wet ink) that settles

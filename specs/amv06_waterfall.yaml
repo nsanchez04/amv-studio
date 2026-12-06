@@ -1,10 +1,11 @@
 # AMV #6: AnoHana (Menma's goodbye: "Menma, we found you!") x "Waterfall" (Midnight Coup)
-# Song 236.50 -> 267.00 (30.5 s): the held "Oh / I can see for miles" under the goodbyes (song at -10 dB),
+# Song 219.93 -> 267.00 (47.1 s): the bridge + 3rd chorus + "Oh / I can see for miles" under the goodbyes and
+# Menma's goodbye by the tree (song at -10 dB),
 # swelling into the final chorus on the glowing hand; "What I've FOUND" right after "Menma! We found you!";
 # the band stops, the guitar outro carries "You really found me." and Menma dissolves into the white light.
 # Build: VER=v1 python -m amv build specs/amv06_waterfall.yaml
 # Changelog:
-#   v1  first cut (plan approved: pending)
+#   v1  first cut: plan approved with the longer cut (Menma's goodbye) and the kana line at the end
 name: AnoHana x Waterfall
 number: 6
 anime: "AnoHana"              # CONFIRM the exact name with the user before naming the final file
@@ -20,11 +21,13 @@ song:
   end: SONG_END
 
 vars:
-  SONG0: 236.50        # inside the held "clouds", full band; the goodbyes play over it at -10 dB (Yukiatsu shot starts 5.80)
-  OH: 238.95           # "Oh" (long held note)
-  J_IN: 240.70         # dissolve to Jintan (S1b source end + dissolve stays before the 10.367 cut)
-  M_IN: 246.10         # dissolve to Menma crying (source end + dissolve <= 16.10 cut)
   CHORUS: 250.30       # "And the waterfall": the final chorus, song at full level, cut to the glowing hand
+  # everything before the chorus runs back from it in real time (Menma's goodbye by the tree, source 16.083 -> 36.85)
+  M_IN: "CHORUS - (36.85 - 16.083)"     # dissolve to Menma crying (229.53)
+  J_IN: "M_IN - 5.40"                   # dissolve to Jintan (S1b source end + dissolve stays before the 10.367 cut)
+  EYES: "J_IN - 2.10"                   # Menma's eyes (source cut 7.90)
+  SONG0: "EYES - 2.10"                  # 219.93: Yukiatsu (source cut 5.80); the goodbyes play over the band at -10 dB
+  OH: 238.95           # "Oh" (long held note)
   J2: "CHORUS + 39.55 - 37.40"          # Jintan: "All together!" (source cut 39.567)
   WIDE: "J2 + 41.65 - 39.55"            # the five of them shouting (source cut 41.667)
   BACKS: "WIDE + 44.383 - 41.65"        # backs to camera, light: "Menma! We found you!" (source cut 44.40)
@@ -40,9 +43,15 @@ grades:
 shots:
   # DIALOGUE: the goodbyes, song at -10 dB, soft dissolves
   - {at: SONG0,  from: 5.783,  grade: memory, fadein: 0.40, note: "Yukiatsu yells: We love you more than we can ever say!"}
-  - {at: 238.60, from: 7.883,  grade: memory, note: "Menma's eyes, tears welling (Oh)"}
+  - {at: EYES,   from: 7.883,  grade: memory, note: "Menma's eyes, tears welling"}
   - {at: J_IN,   from: 10.35,  grade: memory, trans: [fade, 0.35], note: "Jintan: Thank you for granting my mom's wish."}
   - {at: M_IN,   from: 16.083, grade: memory, trans: [fade, 0.35], note: "Menma by the tree, crying: I love you, Menma."}
+  # Menma's goodbye (real time, hard cuts as in the scene)
+  - {at: "M_IN + 20.5667 - 16.083", from: 20.55,  grade: memory, note: "Menma turns to the tree"}
+  - {at: "M_IN + 21.7667 - 16.083", from: 21.75,  grade: memory, note: "Jintan's back, listening"}
+  - {at: "M_IN + 26.70 - 16.083",   from: 26.683, grade: memory, note: "Poppo and Anaru listening (Oh)"}
+  - {at: "M_IN + 29.1333 - 16.083", from: 29.117, grade: memory, note: "Tsuruko and Yukiatsu listening (I can see for miles)"}
+  - {at: "M_IN + 33.10 - 16.083",   from: 33.083, grade: memory, note: "Menma at the tree, sobbing"}
   # FINAL CHORUS: full band
   - {at: CHORUS, from: 37.40,  grade: summer, flash: white, flash_d: 0.30, glow: true, note: "her hand on the tree, glowing (And the waterfall)"}
   - {at: J2,     from: 39.55,  grade: summer, note: "Jintan: All together!"}
@@ -102,6 +111,13 @@ lyrics:
     hold: true
     end: SONG_END
     rows: [[[what, 259.39, M], ["i've", 259.98, M]], [[found, 260.48, XL]]]
+  - pos: [360, 640]           # the show's own line, handwritten in kana (Japanese only occasionally: this once)
+    tilt: -2
+    hold: true
+    write_s: 0.14
+    write_max: 1.20
+    end: SONG_END
+    rows: [[["めんま、みーつけた", 261.40, S]]]
 
 text:
   style: letter
