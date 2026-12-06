@@ -2,7 +2,7 @@
 # Section: the hook + guitar interlude + verse 1 (0:16.5 -> 1:05.7), NOT the breakdown/last chorus used on #5.
 # Build: VER=v1 python -m amv build specs/amv07_shine.yaml      (steps: video text audio mux)
 # All times are SONG time (seconds in the WAV) unless the key says src/from.
-# Changelog: v1 first cut.
+# Changelog: v1 first cut (approved plan; dialogue mixed like #2: carve + 2.5 dB dip, no vocal dips).
 name: Your Name x Shine
 number: 7
 anime: "Your Name"          # FINISHED AMV name to confirm with the user: "Your Name x Shine.mp4"
@@ -16,7 +16,7 @@ sources:
   main: src/yourname.mp4
 
 song:
-  file: src/Shine_amv07.wav   # Shine.wav with the vocal stem dipped under dialogue and removed after "too late"
+  file: src/Shine_amv07.wav   # Shine.wav with the vocal stem removed after "too late" (no dips)
   start: SONG0                # (built by scripts/song_vocal_edit.py, see audio.vocal_edit)
   end: SONG_END
 
@@ -116,8 +116,9 @@ text:
 
 audio:
   vocal_edit:                  # scripts/song_vocal_edit.py: song minus (1-g) x vocal stem
-    dips: [[42.10, 46.30, -8], [55.90, 57.45, -8]]      # Shine's vocal under the long dialogue lines
-    cut_after: 59.92                                     # no "sing to myself": the band rings out under the last line
+    dips: []                   # NO vocal dips (user: too sudden); dialogue mixed like #2 (carve + 2.5 dB)
+    cut_after: 59.92           # no "sing to myself": vocal faded out in the gap after "late", band rings on
+    ramp: 0.25
   fadein: 0.25
   fade_out: [FADE_ST, SONG_END]
   fade_power: 1.4
@@ -125,7 +126,7 @@ audio:
     - [SONG0, 0.0]
     - [59.95, 0.0]
     - [61.2, -6.0, sqrt]       # guitars ring out under "Can I ask you your name?"
-  carve: "equalizer=f=2300:t=q:w=0.9:g=-7,equalizer=f=1100:t=q:w=1.0:g=-3"
+  carve: "equalizer=f=2200:t=q:w=1.0:g=-6"     # #2 mix: speech band carved, small dip
   dip_db: 2.5
   dialogue_rms_db: -20
   dialogue_fx: "acompressor=threshold=0.08:ratio=3:attack=5:release=120:makeup=1,equalizer=f=3000:t=q:w=1:g=2"
@@ -160,7 +161,6 @@ plan:
     - "Song: OK with Shine, or switch?"
     - "Final file name: 'Your Name x Shine.mp4' - is 'Your Name' the exact anime name you want?"
     - "The clip is the English dub: keep English dialogue (as planned) or would you rather have the Japanese audio (you'd need to give me a clip with it)?"
-    - "Shine's vocal is dipped ~8 dB under the two long lines over the verse, so voice and song don't fight. OK?"
 
 output:
   final_name: "Your Name x Shine.mp4"

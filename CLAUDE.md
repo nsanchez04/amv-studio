@@ -78,6 +78,8 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
 - **Every visible line of dialogue needs its audio**; keep shots around dialogue in real time so lips stay in sync.
   Same for yells and screams in fights. If a mouth moves on screen, include the line or cut before it. (#2, #3)
 - Mix dialogue by **carving the speech band out of the song plus a small dip (2.5 dB)**, not a big duck. (#2)
+  **Standing rule (user, #7): never dip the song's vocal (or the song) by many dB under lines** (an 8 dB vocal dip
+  was "too sudden and startling"). Always the #2 mix: −6 dB carve around 2.2 kHz + 2.5 dB dip.
 - Keep the fight's own yells and impacts (demucs drums/vocals stems) under the build; it motivates the
   transition. Score ("other" stem) never under the band. (#3, #4)
 - **Dialogue chain that works (#5):** demucs **htdemucs_ft** vocals → **DeepFilterNet3**, **no gate** (a gate
