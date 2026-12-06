@@ -35,7 +35,7 @@ LYRICS = {
     'Waterfall': '1em8THST9-QD52WvvTi-D81mDisTNkXiJ',
 }
 NOTES = {   # Project files (current versions)
-    'README.md': '15beOwA7SxBeJGyVVmLcLA2wgEgoZ3VMG',
+    'README.md': '1Q1BgPoTP2N8fs44gnQlGYBlmx5s_tmx8',
     'amv-05-guide.md': '1BY9YeB5pZ-s4tpPySH2qFmE0o1_U6ArO',
 }
 CLIPS_USED = {   # sources of finished AMVs (for re-cuts)
