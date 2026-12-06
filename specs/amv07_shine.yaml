@@ -1,0 +1,166 @@
+# AMV #7: Your Name (the ending: the trains, the run, the stairs, "Can I ask you your name?") x "Shine" (Midnight Coup)
+# Section: the hook + guitar interlude + verse 1 (0:16.5 -> 1:05.7), NOT the breakdown/last chorus used on #5.
+# Build: VER=v1 python -m amv build specs/amv07_shine.yaml      (steps: video text audio mux)
+# All times are SONG time (seconds in the WAV) unless the key says src/from.
+# Changelog: v1 first cut.
+name: Your Name x Shine
+number: 7
+anime: "Your Name"          # FINISHED AMV name to confirm with the user: "Your Name x Shine.mp4"
+fps: 24
+workdir: work/amv07
+
+sources:
+  # Drive 1iN0ZWLXFWJFfwP5YtgkeFlD1lVHAimVj "Your Name ending scene 8k (7680 x 4320).mp4": AV1 7680x3840 60p
+  # (real 24p frames repeated 2:3, not interpolated). Downscaled to 1920x960 H.264 (-g 15 -crf 14), then fps=24000/1001
+  # so every film frame appears exactly once. English dub. No burned-in subs.
+  main: src/yourname.mp4
+
+song:
+  file: src/Shine_amv07.wav   # Shine.wav with the vocal stem dipped under dialogue and removed after "too late"
+  start: SONG0                # (built by scripts/song_vocal_edit.py, see audio.vocal_edit)
+  end: SONG_END
+
+vars:
+  SONG0: 16.50          # hook, 2nd phrase ("...tracing...") sung on black
+  FIRST: 17.81          # band lands: picture in
+  HOOK3: 23.52          # drums + vocals back
+  RUN: 28.34            # landing after the hook; band thins to guitars at 29.65 (interlude, no vocals)
+  HIT: 41.947           # the drop: bass + drums land together after the fill (40.90-41.92); "Can I" at 42.38
+  SLOW: 0.9             # the turn runs at 0.9x (frame repeats) so "Can I ask you your name?" clears the vocals
+  T_BACK: HIT + (76.18 - 75.43) / SLOW
+  T_TEARS: T_BACK + (84.40 - 76.19) / SLOW
+  T_TAKI: T_TEARS + 91.36 - 84.40
+  T_WIDE: T_TAKI + 93.78 - 91.36
+  SONG_END: T_WIDE + 98.20 - 93.78      # the pan up into the sky; guitars ring out (vocals removed after "late")
+  FADE_ST: SONG_END - 0.9
+
+grades:
+  sun:  ["eq=contrast=1.04:saturation=1.06:gamma=0.98"]
+
+windows:               # source window (x, y, w, h) -> 2.2:1 picture (source is 1920x960, no subs)
+  default: [0, 43, 1920, 873]
+  top:     [0, 0, 1920, 873]
+  low:     [0, 87, 1920, 873]
+  right:   [300, 40, 1620, 736]     # 1.18x in, framed right (Mitsuha close-ups sit right of centre)
+  left:    [0, 40, 1620, 736]
+
+shots:
+  # HOOK: the trains (black first, picture in on the band's landing)
+  - {at: SONG0,  from: 0.50,  black: 1, note: "black: the hook's line sung on black"}
+  - {at: FIRST,  from: 0.55,  grade: sun, win: default, note: "Mitsuha at the train door"}
+  - {at: 20.30,  from: 3.48,  grade: sun, win: default, note: "her eye: she sees him"}
+  - {at: 21.79,  from: 6.53,  grade: sun, win: default, note: "Taki in the other train (drums back)"}
+  - {at: HOOK3,  from: 10.53, grade: sun, win: default, note: "through the windows, the trains pull apart"}
+  - {at: 26.92,  from: 18.30, grade: sun, win: default, note: "years later: Mitsuha gets off at the station"}
+  # INTERLUDE (guitars only): the run, the stairs, the pass
+  - {at: RUN,    from: 24.71, grade: sun, win: top,     note: "wide: the city, she runs"}
+  - {at: 30.30,  from: 27.72, grade: sun, win: default, note: "Taki runs"}
+  - {at: 32.40,  from: 30.68, grade: sun, win: default, note: "Mitsuha runs"}
+  - {at: 34.40,  from: 34.01, grade: sun, win: low,     note: "her feet on the wet pavement"}
+  - {at: 35.20,  from: 37.47, grade: sun, win: top,     note: "sky through the buildings"}
+  - {at: 36.60,  from: 40.02, grade: sun, win: default, note: "the stairs: Taki from behind"}
+  - {at: 37.80,  from: 48.03, grade: sun, win: default, note: "Mitsuha at the top"}
+  - {at: 38.80,  from: 58.30, grade: sun, win: default, note: "they pass each other"}
+  - {at: 40.10,  from: 72.93, grade: sun, win: default, note: "he stops (legs): 'Excuse me.'"}
+  - {at: 41.00,  from: 73.93, grade: sun, win: default, note: "she stops"}
+  # DROP: the reunion, real speed (turn at 0.9x by frame repeats), dialogue in sync
+  - {at: HIT,     from: 75.43, speed: SLOW, grade: sun, win: default, flash: white, flash_d: 0.22, punch: 0.04, note: "DROP: Taki's face; 'Haven't we...'"}
+  - {at: T_BACK,  from: 76.19, speed: SLOW, grade: sun, win: default, note: "her back... she turns"}
+  - {at: T_TEARS, from: 84.40, grade: sun, win: right, note: "her face, tears: 'I thought so too.'"}
+  - {at: T_TAKI,  from: 91.36, grade: sun, win: default, note: "Taki smiles"}
+  - {at: T_WIDE,  from: 93.78, grade: sun, win: default, note: "ending: 'Can I ask you your name?', the pan up into the sky"}
+
+dialogue:
+  file: sep/dialogue_v1.wav
+  chain:
+    source: main
+    roformer_windows: []
+  pieces:
+    - {from: 73.62, to: 74.85, at: "40.10 + 73.62 - 72.93",         text: "Excuse me."}
+    - {from: 75.60, to: 79.25, at: "HIT + (75.60 - 75.43) / SLOW", tempo: SLOW, text: "Haven't we... have I met you somewhere?"}
+    - {from: 88.45, to: 90.00, at: "T_TEARS + 88.45 - 84.40",       text: "I thought so too."}
+    - {from: 92.80, to: 96.85, at: "T_TAKI + 92.80 - 91.36",        text: "Can I ask you your name?"}
+
+captions:
+  - ["40.10 + 73.70 - 72.93", HIT - 0.04, "Excuse me."]
+  - ["HIT + (75.68 - 75.43) / SLOW", 46.55, "Haven't we… have I met you somewhere?"]
+  - ["T_TEARS + 88.56 - 84.40", "T_TEARS + 90.40 - 84.40", "I thought so too."]
+  - ["T_TAKI + 92.90 - 91.36", SONG_END + 1, "Can I ask you your name?"]
+
+# Lyric blocks, lowercase, in the gaps between the lines. Word times: amv align (MMS per line + onset snap).
+lyrics:
+  - at: [330, 190]
+    cord: true
+    end: 48.95
+    rows: [[[tracing, 46.773, M], [back, 47.185, M]], [[my, 47.505, S], [great, 47.835, M], [escape, 48.253, L]]]
+  - corner: ml
+    end: 50.74
+    rows: [[[and, 49.06, S], [the, 49.256, S], [feeling, 49.412, L]], [[in, 50.167, S], [my, 50.254, S], [face, 50.637, L]]]
+  - corner: tl
+    cord: true
+    end: 53.30
+    rows: [[[as, 50.80, S], [the, 51.043, S], [sun, 51.652, L]], [[beats, 51.896, M], [down, 52.314, M]], [[on, 52.622, S], [me, 52.883, M]]]
+  - corner: tr
+    italic: true
+    end: 59.98
+    rows: [[[spinning, 57.575, M], [on, 58.272, S]], [["'cause", 58.399, S], ["i'm", 58.852, S], [too, 59.108, M], [late, 59.299, L]]]
+
+text:
+  style: kimi                  # amv/styles/kimi.py: Your Name title language (thin serif, glow, red cord)
+  fonts: {regular: InstrumentSerif-Regular.ttf, italic: InstrumentSerif-Italic.ttf}
+  colors: {main: "#FFF8EE", glow: "#FFB08A", shade: "#16203A", cord: "#D7263D"}
+  sizes: {XL: 170, L: 132, M: 100, S: 76}
+  margin: 70
+  lead_frames: 2
+  caption: {size: 54, cps: 16}
+
+audio:
+  vocal_edit:                  # scripts/song_vocal_edit.py: song minus (1-g) x vocal stem
+    dips: [[42.10, 46.30, -8], [55.90, 57.45, -8]]      # Shine's vocal under the long dialogue lines
+    cut_after: 59.92                                     # no "sing to myself": the band rings out under the last line
+  fadein: 0.25
+  fade_out: [FADE_ST, SONG_END]
+  fade_power: 1.4
+  music_db:
+    - [SONG0, 0.0]
+    - [59.95, 0.0]
+    - [61.2, -6.0, sqrt]       # guitars ring out under "Can I ask you your name?"
+  carve: "equalizer=f=2300:t=q:w=0.9:g=-7,equalizer=f=1100:t=q:w=1.0:g=-3"
+  dip_db: 2.5
+  dialogue_rms_db: -20
+  dialogue_fx: "acompressor=threshold=0.08:ratio=3:attack=5:release=120:makeup=1,equalizer=f=3000:t=q:w=1:g=2"
+  dialogue_over_music:
+    - [HIT, 4.0]
+    - [59.0, 1.0]
+    - [null, 6.0]
+  lufs: -14
+  true_peak: -1
+
+plan:
+  summary: >-
+    Your Name's ending cut to the opening of Shine (hook, guitar interlude and verse 1, 0:16.5-1:05.7; #5 used the
+    breakdown + last chorus). Why Shine: the mood table pairs its jangly, hopeful sound with romance, and its
+    sun-soaked lyrics ("the feeling in my face / as the sun beats down on me") sit on a sunny reunion; "I'm too late"
+    lands just before they finally ask each other's names. Happy to switch songs before rendering if you prefer
+    (Waterfall would make it sadder and slower, Silk more dramatic).
+    Calm before the drop: the trains on the hook, the run and the stairs on the guitar-only interlude, holding shots,
+    no text. "Excuse me." sits on the drum fill; the drop cuts to Taki's face and the reunion plays in real time with
+    the dub's lines in sync. Length 49.2 s, 24 fps (film frames, no interpolation).
+  text_style: >-
+    Your Name's own title language: thin lowercase serif (Instrument Serif) in warm white with a soft twilight glow,
+    each word breathing in (fade + rise + blur to sharp) 2 frames before it's sung, and a thin red line, Mitsuha's
+    braided cord, drawing itself under some lines. Placement moves with the picture (sky corners, beside her face,
+    top-right over Taki). Lyrics only in the gaps between dialogue; the four lines are italic captions, centred low,
+    word by word. No kanji this time.
+  ending: >-
+    After "spinning on 'cause I'm too late" the vocals drop out and the guitars ring on under the film's last line,
+    "Can I ask you your name?", over the wide of the two of them; the camera pans up into the sky and the song fades
+    inside that ring. Ends on the moving sky, no black card.
+  questions:
+    - "Song: OK with Shine, or switch?"
+    - "Final file name: 'Your Name x Shine.mp4' - is 'Your Name' the exact anime name you want?"
+    - "The clip is the English dub: keep English dialogue (as planned) or would you rather have the Japanese audio (you'd need to give me a clip with it)?"
+    - "Shine's vocal is dipped ~8 dB under the two long lines over the verse, so voice and song don't fight. OK?"
+
+output:
+  final_name: "Your Name x Shine.mp4"

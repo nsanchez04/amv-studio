@@ -64,7 +64,7 @@ def load(path):
     # captions: [on, off, text] -> resolve times only
     spec['captions'] = [[_resolve(a, names), _resolve(b, names), t] for a, b, t in (raw.get('captions') or [])]
     # lyrics: rows of [word, time, size]; words stay strings even if they look like numbers / names
-    spec['lyrics'] = [dict(corner=b['corner'], end=_resolve(b['end'], names),
+    spec['lyrics'] = [dict(corner=b.get('corner', 'tl'), end=_resolve(b['end'], names),
                            rows=[[[str(w), _resolve(t, names), str(sz)] for w, t, sz in row] for row in b['rows']],
                            **{k: v for k, v in b.items() if k not in ('corner', 'end', 'rows')})
                       for b in (raw.get('lyrics') or [])]
