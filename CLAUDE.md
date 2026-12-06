@@ -6,6 +6,8 @@ TikTok as a **zoomed 9:16 MP4**. Five AMVs are done and approved (guides in `gui
 
 ## Standing rules (from the user, every AMV)
 - **One chat per AMV.** Every new AMV gets its own new chat/session. Don't start a second AMV in this one.
+- **One anime and one song per AMV. Never mix footage from different anime** (the user may explore that later,
+  not now). A second clip of the same anime (e.g. #5's scene pack) is fine.
 - **Ask the user only for what only they can decide or do**: the anime/clip and song choice, the exact anime name
   for the final file, approval of the plan page, approval of versions, YouTube downloads, connecting things.
   Everything else (analysis, timing, shot choice, QA) you do yourself.

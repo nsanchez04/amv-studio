@@ -7,7 +7,8 @@ argument-hint: "[number] [song] [clip name / Drive id / YouTube link] [anime]"
 # /amv: make one AMV (one chat per AMV)
 
 Read `CLAUDE.md` first: it holds the user's standing preferences and every lesson. Follow it over anything here.
-Arguments: `$ARGUMENTS` (any of: AMV number, song, clip, anime name). Ask ONLY for what is missing and only the
+Arguments: `$ARGUMENTS` (any of: AMV number, song, clip, anime name). One anime and one song per AMV: never
+mix footage from different anime. Ask ONLY for what is missing and only the
 user can decide (song? clip? which scene/moment they want?). Don't ask about things you can analyze.
 
 Work dir: `work/amvNN/` (git-ignored). Spec: `specs/amvNN_<song>.yaml`. Branch: `amv/NN-<song>` (so 2–4 AMVs can
