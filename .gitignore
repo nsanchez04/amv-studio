@@ -1,0 +1,17 @@
+# media, renders, stems, models: never in git
+work/
+*.mp4
+*.mkv
+*.webm
+*.wav
+*.flac
+*.mp3
+*.ckpt
+*.onnx
+*.pt
+__pycache__/
+*.pyc
+.env
+.env.*
+*.local.json
+.DS_Store

@@ -1,0 +1,16 @@
+# CPU torch first: pip install --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+# (scripts/setup_env.sh does everything, including DeepFilterNet's --no-deps install + patch and the models)
+librosa
+soundfile
+demucs
+openai-whisper
+opencv-python-headless
+onnxruntime
+audio-separator[cpu]
+audioread
+loguru
+appdirs
+pyyaml
+matplotlib
+numpy
+pillow

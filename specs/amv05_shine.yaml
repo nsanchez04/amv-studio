@@ -1,0 +1,168 @@
+# AMV #5: Cyberpunk: Edgerunners 2 (ending: D & Roman, the stars, the VHS reel) x "Shine" (Midnight Coup)
+# Port of legacy/build_amv05.py (approved v4): 1099 frames @ 30 fps, 36.633 s.
+# Build: python -m amv build specs/amv05_shine.yaml        (steps: video text audio mux; default all)
+# All times are SONG time (seconds in the WAV) unless the key says src/from.
+name: Cyberpunk Edgerunners 2 x Shine
+number: 5
+anime: "Cyberpunk: Edgerunners 2"     # FINISHED AMV name: "Cyberpunk Edgerunners 2 x Shine.mp4"
+fps: 30
+workdir: work/amv05          # relative to the repo, or absolute; sources/stems resolve against it
+
+sources:                     # name -> file (relative to workdir). 'main' is the default source of a shot.
+  main: src/edgerunners.mp4        # Drive 1bdAyNE4PgJ09MNoBCAx4783ovJnNYEB- (1920x1080 VP9, 111.5 s, burned-in subs)
+  pack: src/dpack_h264.mp4         # Drive 1l_FM1NDABQONU3M5FIVeT3CEOKUzVS7K, transcoded: -c:v libx264 -g 15 -crf 14
+
+song:
+  file: src/Shine.wav              # Drive 1mmouk1TzRJOGdiGyUfEs71v78DTXb98u
+  start: SONG0
+  end: SONG_END
+
+# Named times (evaluated top to bottom; any number in this file may be an expression of these).
+vars:
+  SONG0: 146.66        # breakdown: drums gone, bass re-attacks on the beat, "Can I" pickup at 147.1
+  DRUMS_BACK: 155.10
+  HIT: 164.11          # the drop: bass + guitars + kick land AFTER "I'm too late" (163.84 is the fill hit)
+  GRIN_PRE: HIT + 98.30 - 95.17          # grin before the line (0.55x by frame repeats)
+  GRIN_LINE: GRIN_PRE + 0.95 / 0.55      # the line at 0.88x, voice time-stretched to match
+  GRIN_TAIL: GRIN_LINE + 2.10 / 0.88     # after "Roman!"
+  GRIN_END: 172.073                      # collage starts on the 8th grid
+  EYE_IN: 177.089      # collage -> the eye (8th grid anchored on the 170.68 hit, period 0.27865 s)
+  EYE_WIDEN: 177.646   # the eye widens on this hit (pack 168.567)
+  T_STAR: 158.44       # close-up dissolves into the starry wide
+  STAR_PT: T_STAR + 93.43 - 89.47
+  SONG_END: 183.30     # the held "face" rings out (band stops ~181.9)
+  FADE_ST: 182.55
+
+grades:                # extra grades (ffmpeg filters); built-ins: cold ignite fire steel after
+  dusk:  ["eq=contrast=1.05:saturation=0.96"]
+  night: ["eq=contrast=1.06:saturation=1.06:gamma=1.10:brightness=0.01"]
+  vhs:   ["eq=contrast=1.06:saturation=1.08"]
+  blast: ["eq=contrast=1.08:saturation=1.12"]
+
+windows:               # source window (x, y, w, h) -> 2.2:1 picture; keeps burned-in subs out
+  default: [15, 0, 1890, 860]      # bottom subs at y>=867
+  wide:    [31, 232, 1857, 845]    # wide landscape: subs on top (y 116-224)
+  star:    [15, 180, 1890, 860]    # starry wide: sub on top (y 116-160)
+  vhs:     [60, 40, 1800, 819]     # 4:3 VHS inside grey bars, subs at y>=920
+  pack:    [0, 37, 1280, 583]
+
+presets:               # reusable fx bundles: a shot's 'use: pack' merges these first
+  pack: {src: pack, win: pack, grade: vhs}
+
+# Shots are contiguous: each runs from its 'at' to the next shot's 'at' (the last one to song.end).
+# from = source start (s), speed < 1 = frame repeats. Every other key is an engine fx.
+shots:
+  - {at: SONG0,      from: 9.60,   grade: dusk, win: default, fadein: 0.12, note: "D: I've been thinkin'"}
+  - {at: 148.04,     from: 12.75,  grade: dusk, win: wide, trans: [fade, 0.25], note: "wide: same name / chose to die / not sure"}
+  - {at: DRUMS_BACK, from: 31.05,  grade: dusk, win: default, note: "close-up: what do you think was goin' through his mind?"}
+  - {at: T_STAR,     from: 89.455, grade: night, win: star, trans: [fade, 0.80], note: "slow dissolve -> Look up there! Think we can make it?"}
+  - {at: STAR_PT,    from: 93.42,  grade: night, win: default, note: "the point at the star"}
+  # FULL BAND: the VHS reel
+  - {at: HIT,        from: 95.17,  grade: vhs, win: vhs, flash: white, flash_d: 0.15, rgb: 14, punch: 0.06, note: "DROP: Sure we can, head comes down"}
+  - {at: GRIN_PRE,   from: 98.30,  speed: 0.55, grade: vhs, win: vhs, note: "the grin (frame repeats)"}
+  - {at: GRIN_LINE,  from: 99.25,  speed: 0.88, grade: vhs, win: vhs, note: "I'll see you around, Roman!"}
+  - {at: GRIN_TAIL,  from: 101.35, speed: "0.317 / (GRIN_END - GRIN_TAIL)", grade: vhs, win: vhs, note: "grin holds"}
+  # D collage (scene pack): hard cuts on the 8th-note grid
+  - {at: GRIN_END, from: 19.20,  use: pack, punch: 0.05, rgb: 10, note: "embers, green eyes"}
+  - {at: 172.631,  from: 98.00,  use: pack, rgb: 10, note: "red/white spiky D"}
+  - {at: 172.909,  from: 4.10,   use: pack, rgb: 10, note: "red/white silhouette D"}
+  - {at: 173.188,  from: 36.00,  use: pack, punch: 0.03, note: "yellow eye ECU"}
+  - {at: 173.745,  from: 133.48, use: pack, rgb: 10, note: "wide eyes, sweat"}
+  - {at: 174.024,  from: 154.50, use: pack, note: "shadowed face"}
+  - {at: 174.303,  from: 79.95,  use: pack, punch: 0.05, note: "glowing eyes in the dark"}
+  - {at: 174.860,  from: 137.40, use: pack, rgb: 10, note: "eye, white light"}
+  - {at: 175.139,  from: 2.20,   use: pack, rgb: 10, note: "light burst, cyan eye"}
+  - {at: 175.417,  from: 160.30, use: pack, punch: 0.03, note: "eyes in the visor"}
+  - {at: 175.975,  from: 158.20, use: pack, rgb: 12, note: "teeth through the hair"}
+  - {at: 176.253,  from: 144.50, use: pack, rgb: 10, note: "eye through the hair"}
+  - {at: 176.532,  from: 264.00, use: pack, punch: 0.05, note: "face in the flames"}
+  # ENDING: the green eye; widens on the hit, flames rise as the band stops; ends on it (no black card)
+  - {at: EYE_IN,   from: "168.567 - (EYE_WIDEN - EYE_IN)", use: pack, note: "ending: eye in the flames"}
+
+dialogue:
+  file: sep/dialogue_v4.wav        # built by: python -m amv dialogue (htdemucs_ft vocals -> DeepFilterNet3; RoFormer window)
+  chain:                            # how the dialogue stem is made (amv/dialogue.py)
+    source: main
+    roformer_windows: [[89.9, 91.5]]   # source seconds where a sung insert song sits under a line
+    roformer_atten_lim_db: 15
+  # pieces: source window -> song time it lands at; tempo < 1 = time-stretched (pitch kept) to follow a slowed shot
+  pieces:
+    - {from: 10.25, to: 11.20, at: "SONG0 + 10.25 - 9.60",   text: "I've been thinkin'."}
+    - {from: 14.50, to: 16.60, at: 148.42,                   text: "There was a guy with the same name as me."}
+    - {from: 20.45, to: 22.40, at: 150.77,                   text: "And he chose to die for 'em in the end."}
+    - {from: 27.60, to: 29.45, at: 152.97,                   text: "Not sure I could do that."}
+    - {from: 31.10, to: 34.05, at: DRUMS_BACK + 0.05,        text: "What do you think was goin' through his mind?"}
+    - {from: 90.38, to: 91.10, at: "T_STAR + 90.38 - 89.47", text: "Look up there!"}
+    - {from: 91.85, to: 93.00, at: "T_STAR + 91.85 - 89.47", text: "Think we can make it?"}
+    - {from: 96.40, to: 97.50, at: "HIT + 96.40 - 95.17",    text: "Sure we can."}
+    - {from: 99.30, to: 101.50, at: "GRIN_LINE + 0.05 / 0.88", tempo: 0.88, text: "I'll see you around, Roman!"}
+
+captions:            # dialogue captions on screen: [on, off, text]
+  - [147.35, 148.30, "I've been thinkin'."]
+  - [148.52, 150.70, "There was a guy with the same name as me."]
+  - [150.87, 152.85, "And he chose to die for 'em in the end."]
+  - [153.10, 155.05, "Not sure I could do that."]
+  - [155.22, 158.25, "What do you think was goin' through his mind?"]
+  - [T_STAR + 1.03, T_STAR + 2.30, "Look up there!"]
+  - [T_STAR + 2.40, T_STAR + 3.90, "Think we can make it?"]
+  - [HIT + 1.33, HIT + 2.55, "Sure we can."]
+  - [GRIN_LINE + 0.28, GRIN_END - 0.05, "I'll see you around, Roman!"]
+
+# Lyric blocks: corner (tl tr ml mr bl br), end time, rows of [word, sung onset, size]. Times from
+# python -m amv align (MMS per line + vocal-onset snap), checked on the spectrogram.
+lyrics:
+  - corner: tl
+    end: 166.62
+    rows: [[[CAN, 164.577, S], [I, 164.780, S]], [[BE, 165.030, M], [SO, 165.346, M]], [[CANDID, 165.680, L]]]
+  - corner: tr
+    end: 168.93
+    rows: [[[I, 166.699, S], [WASTED, 166.812, M]], [[HOURS, 167.227, L]], [[OF, 168.040, S], [MY, 168.129, S], [TIME, 168.446, M]]]
+  - corner: tl
+    end: 171.14
+    rows: [[[TRACING, 169.006, M], [BACK, 169.398, M]], [[MY, 169.717, S], [GREAT, 170.036, M]], [[ESCAPE, 170.449, L]]]
+  - corner: mr
+    end: 173.21
+    rows: [[[AND, 171.212, S], [THE, 171.441, S]], [[FEELING, 171.624, L]], [[IN, 172.286, S], [MY, 172.419, S], [FACE, 172.776, M]]]
+  - corner: tr
+    end: 175.37
+    rows: [[[CAN, 173.284, S], [I, 173.508, S], [BE, 173.755, S]], [[SO, 173.969, M]], [[CANDID, 174.387, L]]]
+  - corner: tl
+    end: 177.60
+    rows: [[[I, 175.441, S], [WASTED, 175.519, M]], [[HOURS, 175.940, L]], [[OF, 176.648, S], [MY, 176.814, S], [TIME, 177.148, M]]]
+  - corner: tr
+    end: 179.64
+    rows: [[[TRACING, 177.676, M], [BACK, 178.137, M]], [[MY, 178.422, S], [GREAT, 178.816, M]], [[ESCAPE, 179.069, L]]]
+  - corner: tl
+    end: SONG_END + 1
+    rows: [[[AND, 179.708, S], [THE, 179.928, S]], [[FEELING, 180.271, L]], [[IN, 181.048, S], [MY, 181.176, S]], [[FACE, 181.609, XL]]]
+
+text:
+  style: hud                   # amv/styles/hud.py (Cyberpunk HUD). New show -> new style module.
+  fonts: {bold: Rajdhani-Bold.ttf, semi: Rajdhani-SemiBold.ttf}
+  colors: {main: "#FCEE0A", accent: "#00E5FF", glitch: "#FF003C", caption: "#F2F2F2"}
+  sizes: {XL: 230, L: 168, M: 112, S: 80}
+  margin: 64
+  lead_frames: 2               # glitch-in starts 2 frames before the sung onset
+  caption: {size: 50, cps: 34}
+
+audio:
+  fadein: 0.12
+  fade_out: [FADE_ST, SONG_END]   # linear-ish (power 1.4) fade to the end
+  fade_power: 1.4
+  music_db:                    # song level envelope: [time, dB, shape] (shape of the ramp INTO this point: lin | pow2)
+    - [SONG0, -10.0]
+    - [T_STAR, -10.0]
+    - [HIT, 0.0, pow2]
+  carve: "equalizer=f=2300:t=q:w=0.9:g=-7,equalizer=f=1100:t=q:w=1.0:g=-3"   # speech band out of the song under lines
+  dip_db: 2.5
+  dialogue_rms_db: -20
+  dialogue_fx: "acompressor=threshold=0.08:ratio=3:attack=5:release=120:makeup=1,equalizer=f=3000:t=q:w=1:g=2"
+  dialogue_over_music:         # dB of each line vs the (carved) music under it: [until song time, dB]; last = rest
+    - [HIT, 7.0]
+    - [null, -1.0]
+  sfx_ref: [HIT, EYE_IN]       # music RMS reference window for shot sfx ('aud' fx); none used on #5
+  lufs: -14
+  true_peak: -1
+
+output:
+  final_name: "Cyberpunk Edgerunners 2 x Shine.mp4"
