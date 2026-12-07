@@ -1,0 +1,123 @@
+# AMV #8: Kizumonogatari (Tekketsu: the sunrise, Araragi burns) x "Silk" (Midnight Coup), the OUTRO
+# Song 168.716 -> 222.90 (54.2 s): the instrumental outro. Riff entry on the hit after the kick pause (168.716),
+# the lead guitar swells over bars 4-8 (the build), lands on the downbeat 191.993 (the big instrumental ending),
+# 8 bars later the final crash 215.27, then the guitars ring out (fade inside the ring, end 222.90).
+# Bar = 2.9096 s (82.5 bpm, every bar-1 checked against the kicks: 180.36, 186.18, 189.08, 192.0, 212.38, 215.27).
+# No sung words in the outro (Whisper hears nothing in the vocal stem: it's lead guitar) -> no on-screen text.
+# Build: VER=v1 python -m amv build specs/amv08_silk.yaml
+# Changelog:
+#   v1  first cut
+name: Kizumonogatari x Silk
+number: 8
+anime: "Kizumonogatari"        # CONFIRM the exact name with the user before naming the final file
+fps: 24                        # source is 24 fps
+workdir: work/amv08
+
+sources:
+  main: src/kizu.mkv           # Drive 1xHt3cGTPHahghMwTxAmtABWrFV2wlN4P (1920x1080 H.264 24 fps; picture is 2.2:1 at y=102, no subs)
+
+song:
+  file: src/Silk.wav           # Drive (Midnight Coup Songs) via `amv fetch song Silk`
+  start: S0
+  end: SONG_END
+
+vars:
+  S0: 168.716          # the outro riff: big hit after the 1.8 s kick pause (drum roll), guitars up
+  BAR: 2.9096
+  Q: "BAR / 4"
+  B4: "S0 + 4 * BAR"   # 180.354 drum return after the fill; the lead guitar starts swelling
+  B6: "S0 + 6 * BAR"   # 186.174
+  B7: "S0 + 7 * BAR"   # 189.083
+  LEAD: "S0 + 8 * BAR" # 191.993 THE LANDING: lead guitar at full, the big instrumental ending (the drop)
+  FINAL: "S0 + 16 * BAR"   # 215.270 final crash (last kick 215.27/215.33), then guitars ring
+  AFTER: "FINAL + 104.15 - 102.88"
+  FADE_ST: 219.60
+  SONG_END: 222.90     # guitars ringing out (-31 dB at 222.3); the fade sits inside the ring
+
+grades:
+  light: ["eq=contrast=1.04:saturation=0.92:gamma=1.03", "colorbalance=rh=0.03:bh=-0.02"]
+
+presets:
+  k: {sy: 102}         # the movie's own 2.2:1 picture starts at y=102
+
+shots:
+  # BUILD 1 (4 bars): the dawn. Cold, held shots, linear (sky -> crows -> Araragi among them)
+  - {at: S0,                 from: 12.07, use: k, grade: cold, note: "storm clouds, the sun behind them (riff entry)"}
+  - {at: "S0 + BAR",         from: 15.07, use: k, grade: cold, lift: 1.25, note: "crows in the tree's shadow"}
+  - {at: "S0 + 2 * BAR",     from: 20.20, use: k, grade: cold, note: "Araragi among the crows, looking up"}
+  - {at: "S0 + 3 * BAR",     from: 23.95, use: k, grade: cold, note: "the flag against the clouds"}
+  - {at: "S0 + 3 * BAR + 1.33", from: 25.32, use: k, grade: cold, note: "a crow on the horizon"}
+  - {at: "S0 + 3 * BAR + 3 * Q", from: 26.24, use: k, grade: cold, note: "crows lined up (drum fill)"}
+  # BUILD 2 (4 bars): the lead guitar swells, colour comes back (ignite 0 -> 1), the sun breaks through
+  - {at: B4,                 from: 27.66, use: k, grade: ignite, ig: [0.00, 0.125], note: "the sun behind the clouds (drums back)"}
+  - {at: "B4 + 2 * Q",       from: 29.38, use: k, grade: ignite, ig: [0.125, 0.281], note: "Araragi's horror"}
+  - {at: "B4 + 4.5 * Q",     from: 31.36, use: k, grade: ignite, ig: [0.281, 0.341], glow: true, note: "the sun breaks through"}
+  - {at: "B4 + 4.5 * Q + 0.70", from: 32.12, use: k, grade: ignite, ig: [0.341, 0.406], aud: {stem: scan/main/stems/htdemucs/clip_audio/vocals.wav, gain_db: -2}, note: "he shields his eyes, yells"}
+  - {at: "B4 + 6.5 * Q",     from: 33.12, use: k, grade: ignite, ig: [0.406, 0.50], note: "the scene's own white flash -> black"}
+  - {at: B6,                 from: 35.45, use: k, grade: ignite, ig: [0.50, 0.75], glow: true, note: "the eye opens, the sun in it"}
+  - {at: B7,                 from: 42.21, use: k, grade: ignite, ig: [0.75, 1.00], aud: {stem: scan/main/stems/htdemucs/clip_audio/vocals.wav, gain_db: -2}, note: "Araragi in the light: his hand catches fire (drum fill)"}
+  # THE BIG ENDING (8 bars): he burns, runs, leaps, falls. Story order, hard cuts on the beat grid
+  - {at: LEAD,               from: 45.15, use: k, grade: fire, flash: white, flash_d: 0.30, glow: true, aud: true, note: "LANDING: he bursts into flames"}
+  - {at: "LEAD + 2.5 * Q",   from: 47.22, use: k, grade: fire, aud: true, note: "crows' wings"}
+  - {at: "LEAD + 3.5 * Q",   from: 48.45, use: k, grade: fire, aud: true, note: "a burning figure far off, crows swarming"}
+  - {at: "LEAD + 6 * Q",     from: 50.78, use: k, grade: fire, aud: true, note: "burning in the wide, the tower"}
+  - {at: "LEAD + 8 * Q",     from: 53.00, use: k, grade: fire, punch: 0.06, aud: true, note: "close: screaming, on fire"}
+  - {at: "LEAD + 11 * Q",    from: 55.30, use: k, grade: fire, aud: true, note: "running through the crows"}
+  - {at: "LEAD + 14 * Q",    from: 59.50, use: k, grade: fire, aud: true, note: "a crow, burning close"}
+  - {at: "LEAD + 16 * Q",    from: 61.55, use: k, grade: fire, aud: true, note: "the fire trail through the crows"}
+  - {at: "LEAD + 17.5 * Q",  from: 64.20, use: k, grade: fire, aud: true, note: "the burning figure"}
+  - {at: "LEAD + 19 * Q",    from: 66.05, use: k, grade: fire, aud: true, note: "crows in silhouette"}
+  - {at: "LEAD + 20 * Q",    from: 74.35, use: k, grade: fire, rgb: 10, aud: true, note: "burning close-up"}
+  - {at: "LEAD + 21 * Q",    from: 76.55, use: k, grade: fire, aud: true, note: "overhead: he leaps"}
+  - {at: "LEAD + 22 * Q",    from: 84.85, use: k, grade: fire, aud: true, note: "a fireball in the sky by the building"}
+  - {at: "LEAD + 23 * Q",    from: 92.06, use: k, grade: fire, aud: true, note: "through the glass"}
+  - {at: "LEAD + 23.75 * Q", from: 93.12, use: k, grade: fire, aud: true, note: "across the sky"}
+  - {at: "LEAD + 24.5 * Q",  from: 95.00, use: k, grade: fire, aud: true, note: "the scaffolding, a fireball"}
+  - {at: "LEAD + 25 * Q",    from: 95.72, use: k, grade: fire, flash: orange, aud: true, note: "the crash (7 frames)"}
+  - {at: "LEAD + 25 * Q + 0.2917", from: 96.05, use: k, grade: fire, aud: true, note: "flying, burning"}
+  - {at: "LEAD + 27 * Q",    from: 97.55, use: k, grade: fire, aud: true, note: "falling across the rooftops (fill 213.47)"}
+  # FINAL CRASH, then the aftermath: the crows fly off into the light while the guitars ring
+  - {at: FINAL,              from: 102.88, use: k, grade: fire, flash: white, flash_d: 0.25, shake: 18, aud: true, note: "FINAL HIT: his burning arm slams onto the roof"}
+  - {at: AFTER,              from: 107.07, use: k, grade: light, glow: true, note: "the city, crows flying off into the sunbeams (ends at src 113.43)"}
+
+audio:
+  fadein: 0.02
+  fade_out: [FADE_ST, SONG_END]
+  fade_power: 1.4
+  sfx_stem: scan/main/stems/htdemucs/clip_audio/vocals.wav   # Araragi's screams + the fire roar (the score is in 'other': never used)
+  sfx_ref: [LEAD, FINAL]
+  sfx_db: -14
+  lufs: -14
+  true_peak: -1
+
+plan:
+  summary: >-
+    Kizumonogatari I (Tekketsu): the sunrise scene. Araragi stands among the crows as the sun breaks through, his eye opens
+    to it, and he bursts into flames, running, leaping and falling burning across the rooftops; the crows fly off into the
+    light. Song: Silk's instrumental OUTRO, 2:48.7 -> 3:42.9 (54.2 s): the riff after the last sung line, the lead
+    guitar swelling for 4 bars (the build), the landing into the big instrumental ending on the 3:12.0 downbeat, 8 bars
+    later the final crash (3:35.3), then the guitars ringing out. Real speed, no slow motion, no text (the outro has no
+    words). WHY THIS CLIP: its scene IS a long build into fire, almost without dialogue: dawn dread -> eye opens ->
+    ignition exactly on the landing -> a burning finale that ends in a quiet aftermath (crows into sunbeams) that fits the
+    ring-out. #1 used a short 24.6 s cut of the ignition; this one tells the whole arc and uses the rooftop fall and the
+    aftermath #1 never showed. RUNNER-UP: Demon Slayer (Tengen/Tanjiro vs Gyutaro): the most literal climactic resolution
+    (the double beheading), but #3 already cut that exact fight and ending, and it is wall-to-wall explosions with no calm
+    for a 4-bar build. Also considered: the Cyberpunk Edgerunners 2 ending (just used on #5, heavy subtitled dialogue) and
+    Eva 01 vs Zeruel (#4 is already Silk).
+  text_style: >-
+    None. The outro is instrumental (no sung words; the "vocal" stem is the lead guitar) and the clip has no dialogue,
+    so per the standing rule there is no on-screen text at all. The show's own design language goes into the picture
+    instead: the dawn starts cold and drained, colour climbs back as the lead swells ("ignite"), the fire section runs
+    hot, and the aftermath is soft warm light.
+  ending: >-
+    The final crash lands on his burning arm slamming onto the roof (white flash + shake), then the aftermath plays in
+    real time: the city, crows lifting off into the sunbeams, the light swelling. The audio fade sits inside the guitars'
+    ring-out (3:39.6 -> 3:42.9). It ends on the bright sky with the birds still moving, no black card.
+  questions:
+    - "Clip: OK with Kizumonogatari (runner-up Demon Slayer)?"
+    - "Length is 54.2 s (the build + the whole instrumental ending). Want the longer version from 2:24 (right after the last sung line, +24 s of drum-led build, 79 s total), or keep this?"
+    - "Exact anime name for the file: 'Kizumonogatari x Silk.mp4' or 'Kizumonogatari I Tekketsu x Silk.mp4'?"
+    - "Audio under the fire: Araragi's screams and the fire roar from the scene sit under the band (about -14 dB vs the music). Keep, or band only?"
+
+output:
+  final_name: "Kizumonogatari x Silk.mp4"
