@@ -23,7 +23,7 @@ song:
 vars:
   CHORUS: 250.30       # "And the waterfall": the final chorus, song at full level, cut to the glowing hand
   # everything before the chorus runs back from it in real time (Menma's goodbye by the tree, source 16.083 -> 36.85)
-  M_IN: "CHORUS - (36.85 - 16.083)"     # dissolve to Menma crying (229.53)
+  M_IN: "CHORUS - (36.817 - 16.083)"    # dissolve to Menma crying (229.57); tree shot ends at source 36.833 (cut 36.867)
   J_IN: "M_IN - 5.40"                   # dissolve to Jintan (S1b source end + dissolve stays before the 10.367 cut)
   EYES: "J_IN - 2.10"                   # Menma's eyes (source cut 7.90)
   SONG0: "EYES - 2.10"                  # 219.93: Yukiatsu (source cut 5.80); the goodbyes play over the band at -10 dB
