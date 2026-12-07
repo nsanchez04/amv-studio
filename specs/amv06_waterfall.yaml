@@ -51,7 +51,7 @@ shots:
   - {at: "M_IN + 21.75 - 16.083",   from: 21.75,  grade: memory, note: "Jintan's back, listening"}
   - {at: "M_IN + 26.683 - 16.083",  from: 26.683, grade: memory, note: "Poppo and Anaru listening (Oh)"}
   - {at: "M_IN + 29.117 - 16.083",  from: 29.117, grade: memory, note: "Tsuruko and Yukiatsu listening (I can see for miles)"}
-  - {at: "M_IN + 33.083 - 16.083",  from: 33.083, grade: memory, note: "Menma at the tree, sobbing"}
+  - {at: "M_IN + 33.083 - 16.083",  from: 33.117, grade: memory, note: "Menma at the tree, sobbing (source 33.10 is ONE stray frame of the wide shot: skip it)"}
   # FINAL CHORUS: full band
   - {at: CHORUS, from: 37.40,  grade: summer, flash: white, flash_d: 0.30, glow: true, note: "her hand on the tree, glowing (And the waterfall)"}
   - {at: J2,     from: 39.55,  grade: summer, note: "Jintan: All together!"}
