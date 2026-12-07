@@ -26,12 +26,17 @@ TikTok as a **zoomed 9:16 MP4**. Five AMVs are done and approved (guides in `gui
 - No on-screen text unless it's lyrics or dialogue captions. No branding in the video.
 - Keep the repo private; never commit secrets, tokens or the user's media (`work/` is git-ignored).
 
+## What the songs mean: read `songs/MEANINGS.md` before planning any edit
+Confirmed with the user (Shine = regret over drug use: looking back at the wasted time, then doing it again).
+Pick footage whose story matches what the song says, put key lyric words on the shots that embody them. The
+same file is in AMV CONTENT/Lyrics/Song meanings.md (Drive) and in the shorts-studio repo; keep all three in sync.
+
 ## Song moods (Midnight Coup)
 | Song | Feel | Good for |
 |---|---|---|
 | Cassette | Edgy, high energy, longer build-up into the chorus | Long tension, then a big release |
 | Hanging by a Thread | Heavy, dark, high energy, short build-up, climactic chorus | Dark climaxes and fights |
-| Shine | Jangly, poppy, indie (Third Eye Blind-like) | Lighter, fun, romance; also a dialogue-led breakdown (#5) |
+| Shine | Jangly, poppy, indie (Third Eye Blind-like) over a confession of regret (drug use, wasted time, relapse) | Bittersweet looking back, "too late", escape and its cost (#5, #7) |
 | Silk | Dramatic, emotional edgy riff in the chorus, big instrumental ending | Dramatic/emotional peaks, finales |
 | Waterfall | Slow, atmospheric, moody, emotional chorus | Sad, quiet, reflective |
 

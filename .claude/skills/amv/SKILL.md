@@ -35,7 +35,7 @@ script), run `bash scripts/setup_env.sh` in the background and continue with Dri
 - `python -m amv scan work/amvNN/src/<clip>.mp4 work/amvNN/scan/main`: cuts, burned-in subs (top AND bottom),
   transcript, contact sheets, sung-insert windows. Look at `scenes.jpg` and the sheets yourself (Read the images)
   to know the footage: what happens, where the faces/eyes/impacts are, where mouths move.
-- Pick the song section from the song moods table, the clip's story and length (~25–50 s; past edits 24.6–48.9 s).
+- Read `songs/MEANINGS.md` (what each song means). Pick the song section from its meaning, the moods table, the clip's story and length (~25–50 s; past edits 24.6–48.9 s).
   Find the drop (landing after the sung line, not the fill), fills, beat 1s and the 8th grid in `songmap.json`.
 - Lyrics in the section: `python -m amv align <song.wav> <lyrics.md> work/amvNN/align --from A --to B`; check
   `lyrics_spec_*.png` (word lines on the syllable onsets) and the reported file-vs-sung differences.
