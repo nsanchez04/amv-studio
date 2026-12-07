@@ -71,15 +71,15 @@ shots:
   - {at: T_WIDE,  from: 93.78, grade: sun, win: default, note: "ending: 'Can I ask you your name?', the pan up into the sky"}
 
 dialogue:
-  file: sep/dialogue_v1.wav
+  file: sep/dialogue_v2.wav
   chain:
     source: main
     roformer_windows: []
   pieces:
     - {from: 73.62, to: 74.85, at: "40.10 + 73.62 - 72.93",         text: "Excuse me."}
     - {from: 75.60, to: 79.25, at: "HIT + (75.60 - 75.43) / SLOW", tempo: SLOW, text: "Haven't we... have I met you somewhere?"}
-    - {from: 88.45, to: 90.00, at: "T_TEARS + 88.45 - 84.40",       text: "I thought so too."}
-    - {from: 92.80, to: 96.85, at: "T_TAKI + 92.80 - 91.36",        text: "Can I ask you your name?"}
+    - {from: 88.45, to: 90.00, at: "T_TEARS + 88.45 - 84.40", df_lim: 12, text: "I thought so too."}
+    - {from: 92.80, to: 96.85, at: "T_TAKI + 92.80 - 91.36", df_lim: 12, text: "Can I ask you your name?"}
 
 captions:
   - ["40.10 + 73.70 - 72.93", HIT - 0.04, "Excuse me."]
@@ -89,7 +89,7 @@ captions:
 
 # Lyric blocks, lowercase, in the gaps between the lines. Word times: amv align (MMS per line + onset snap).
 lyrics:
-  - at: [330, 190]
+  - at: [320, 170]
     cord: true
     end: 48.95
     rows: [[[tracing, 46.773, M], [back, 47.185, M]], [[my, 47.505, S], [great, 47.835, M], [escape, 48.253, L]]]
@@ -100,19 +100,23 @@ lyrics:
     cord: true
     end: 53.30
     rows: [[[as, 50.80, S], [the, 51.043, S], [sun, 51.652, L]], [[beats, 51.896, M], [down, 52.314, M]], [[on, 52.622, S], [me, 52.883, M]]]
-  - corner: tr
+  - corner: ml               # on the blurred wall beside her face; leaves on the cut to Taki
+    italic: true
+    end: "T_TAKI - 0.01"
+    rows: [[[spinning, 57.575, M], [on, 58.272, S]], [["'cause", 58.399, S]]]
+  - corner: mr               # in the sky beside Taki
     italic: true
     end: 59.98
-    rows: [[[spinning, 57.575, M], [on, 58.272, S]], [["'cause", 58.399, S], ["i'm", 58.852, S], [too, 59.108, M], [late, 59.299, L]]]
+    rows: [[["i'm", 58.852, S], [too, 59.108, M]], [[late, 59.299, L]]]
 
 text:
   style: kimi                  # amv/styles/kimi.py: Your Name title language (thin serif, glow, red cord)
   fonts: {regular: InstrumentSerif-Regular.ttf, italic: InstrumentSerif-Italic.ttf}
   colors: {main: "#FFF8EE", glow: "#FFB08A", shade: "#16203A", cord: "#D7263D"}
-  sizes: {XL: 170, L: 132, M: 100, S: 76}
+  sizes: {XL: 210, L: 170, M: 128, S: 96}
   margin: 70
   lead_frames: 2
-  caption: {size: 54, cps: 16}
+  caption: {size: 72, cps: 16, y: 950}
 
 audio:
   vocal_edit:                  # scripts/song_vocal_edit.py: song minus (1-g) x vocal stem
@@ -132,10 +136,10 @@ audio:
   dialogue_fx: "acompressor=threshold=0.08:ratio=3:attack=5:release=120:makeup=1,equalizer=f=3000:t=q:w=1:g=2"
   dialogue_over_music:
     - [HIT, 4.0]
-    - [59.0, 1.0]
+    - [59.0, 3.5]              # verse: voices a little over the carved band (no song dip)
     - [null, 6.0]
   lufs: -14
-  true_peak: -1
+  true_peak: -1.5           # AAC adds ~0.5 dB of overshoot
 
 plan:
   summary: >-
