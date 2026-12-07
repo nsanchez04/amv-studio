@@ -30,7 +30,7 @@ vars:
   B7: "S0 + 7 * BAR"   # 189.083
   LEAD: "S0 + 8 * BAR" # 191.993 THE LANDING: lead guitar at full, the big instrumental ending (the drop)
   FINAL: "S0 + 16 * BAR"   # 215.270 final crash (last kick 215.27/215.33), then guitars ring
-  AFTER: "FINAL + 104.15 - 102.88"
+  AFTER: "FINAL + 104.15 - 102.86"
   FADE_ST: 219.60
   SONG_END: 222.90     # guitars ringing out (-31 dB at 222.3); the fade sits inside the ring
 
@@ -77,7 +77,7 @@ shots:
   - {at: "LEAD + 25 * Q + 0.2917", from: 96.05, use: k, grade: fire, aud: true, note: "flying, burning"}
   - {at: "LEAD + 27 * Q",    from: 97.55, use: k, grade: fire, aud: true, note: "falling across the rooftops (fill 213.47)"}
   # FINAL CRASH, then the aftermath: the crows fly off into the light while the guitars ring
-  - {at: FINAL,              from: 102.88, use: k, grade: fire, flash: white, flash_d: 0.25, shake: 18, aud: true, note: "FINAL HIT: his burning arm slams onto the roof"}
+  - {at: FINAL,              from: 102.86, use: k, grade: fire, flash: white, flash_d: 0.25, shake: 18, aud: true, note: "FINAL HIT: his burning arm slams onto the roof"}
   - {at: AFTER,              from: 107.07, use: k, grade: light, glow: true, note: "the city, crows flying off into the sunbeams (ends at src 113.43)"}
 
 audio:
