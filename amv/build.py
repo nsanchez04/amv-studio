@@ -191,6 +191,14 @@ class Build:
         print('final ->', self.final)
 
     def run(self, steps):
+        # one build per version folder at a time (AMV #6: two overlapping builds wrote the same shot files)
+        import fcntl
+        os.makedirs(self.out, exist_ok=True)
+        self._lock = open(os.path.join(self.out, '.build.lock'), 'w')
+        try:
+            fcntl.flock(self._lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            sys.exit(f"another build is already running in {self.out}: wait for it (one build at a time)")
         if 'video' in steps: self.video()
         if 'text' in steps: self.text()
         if 'audio' in steps: self.audio()
