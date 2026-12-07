@@ -51,6 +51,9 @@ def deepfilter(x, sr, atten_lim_db=None):
 
 def roformer_vocals(wav, outdir):
     os.makedirs(outdir, exist_ok=True)
+    stem = os.path.basename(wav).rsplit('.', 1)[0]
+    done = [f for f in glob.glob(os.path.join(outdir, '*')) if 'Vocals' in os.path.basename(f) and stem in os.path.basename(f)]
+    if done and os.path.getmtime(done[0]) > os.path.getmtime(wav): return max(done, key=os.path.getmtime)
     sh('audio-separator', wav, '-m', ROFORMER, '--model_file_dir', MODEL_DIR, '--output_dir', outdir,
        '--single_stem', 'Vocals', '--output_format', 'WAV')
     hits = [f for f in glob.glob(os.path.join(outdir, '*')) if 'Vocals' in os.path.basename(f)
@@ -81,7 +84,8 @@ def wiped(raw, rsr, enh, esr, thresh=15.0):
     return [round(float(i) * 0.05, 2) for i in np.where(hit)[0]], float(hit.sum() / max(1, loud.sum()))
 
 
-def build(clip, out, roformer_windows=(), lim=15, workdir=None, pad=1.0, only=None, only_pad=3.0, line_lims=None):
+def build(clip, out, roformer_windows=(), lim=15, workdir=None, pad=1.0, only=None, only_pad=3.0, line_lims=None,
+          tail=None, tail_gain=0.25):
     """only = [(a, b), ...] clip-second windows actually used (the dialogue pieces): demucs runs on those padded by
     only_pad s (context) instead of the whole clip, and DeepFilterNet runs PER PIECE with the lead-in (0.3/1/3 s/window)
     that keeps the most speech. (DF adapts to what it heard before: 3 s of score before "I've been thinkin'" wiped
@@ -127,10 +131,17 @@ def build(clip, out, roformer_windows=(), lim=15, workdir=None, pad=1.0, only=No
     for a, b in roformer_windows:
         a0, b0 = max(0, a - pad), b + pad
         seg = os.path.join(workdir, f'ins_{a:.2f}_{b:.2f}.wav')
-        sf.write(seg, full[int(a0 * fsr):int(b0 * fsr)], fsr)
+        if not os.path.exists(seg): sf.write(seg, full[int(a0 * fsr):int(b0 * fsr)], fsr)
         print(f'BS-RoFormer on {a0:.2f}-{b0:.2f} (sung insert song under a line) ...', flush=True)
         rv, rsr = sf.read(roformer_vocals(seg, os.path.join(workdir, 'roformer')), dtype='float32')
         ry = deepfilter(rv, rsr, atten_lim_db=lim)
+        if tail:
+            # RoFormer leaves DIGITAL silence in short word gaps (AMV #6: 80 ms holes inside a line): a short, low room
+            # tail (decaying noise IR) lets each syllable decay into the gap like a real recording; no gate, no score back
+            rng = np.random.default_rng(6); n = int(tail * SR)
+            ir = rng.standard_normal(n).astype(np.float32) * np.exp(-np.arange(n) / (n / 5)).astype(np.float32)
+            ir *= tail_gain / np.sqrt(np.sum(ir ** 2))
+            ry = ry + np.convolve(ry, ir)[:len(ry)].astype(np.float32)
         i0, i1 = int(round(a * SR)), int(round(b * SR)); j0 = i0 - int(round(a0 * SR))
         piece = ry[j0:j0 + (i1 - i0)]
         piece = np.concatenate([piece, np.zeros(max(0, (i1 - i0) - len(piece)), np.float32)])
@@ -154,7 +165,8 @@ def from_spec(spec):
     # Score residue left by a cap is masked by the band; a cap is not a gate.
     lims = {(p['from'], p['to']): p['df_lim'] for p in d.get('pieces', []) if p.get('df_lim')}
     return build(clip, S.path(spec, d['file']), [tuple(w) for w in ch.get('roformer_windows', [])],
-                 ch.get('roformer_atten_lim_db', 15), workdir=os.path.join(spec['workdir'], 'sep'), only=only, line_lims=lims)
+                 ch.get('roformer_atten_lim_db', 15), workdir=os.path.join(spec['workdir'], 'sep'), only=only, line_lims=lims,
+                 tail=ch.get('roformer_tail_s'), tail_gain=ch.get('roformer_tail_gain', 0.25))
 
 
 if __name__ == '__main__':

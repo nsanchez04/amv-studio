@@ -50,7 +50,9 @@ engine fx:
 line (pitch kept) to follow a slowed shot. `text` is what Whisper must hear in the final mix (QA). One piece per
 line; don't extend a piece across a pause.
 
-`chain: {source, roformer_windows: [[a, b], ...], roformer_atten_lim_db: 15, whole_clip: false}`.
+`chain: {source, roformer_windows: [[a, b], ...], roformer_atten_lim_db: 15, roformer_tail_s: null, roformer_tail_gain: 0.25, whole_clip: false}`.
+`roformer_tail_s` (e.g. 0.15) adds a short low room tail to the RoFormer windows so word gaps decay instead of dropping to
+digital silence (QA `dropouts`, #6).
 
 ## Audio
 | Key | Default | What |
