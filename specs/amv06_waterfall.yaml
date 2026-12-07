@@ -64,12 +64,17 @@ dialogue:
   file: sep/dialogue_v1.wav
   chain:
     source: main
-    roformer_windows: [[40.70, 42.75], [44.90, 47.70]]   # the insert song is sung under the yells
+    roformer_windows: [[20.40, 37.10], [40.25, 42.75], [44.90, 47.70]]   # the insert song is sung under Menma and the yells
     roformer_atten_lim_db: 15
   pieces:
     - {from: 6.00,  to: 8.30,  at: "SONG0 + 6.00 - 5.80",   text: "We love you more than we can ever say!"}
     - {from: 12.75, to: 15.60, at: "J_IN + 12.75 - 10.35",  text: "Thank you for granting my mom's wish."}
     - {from: 16.85, to: 18.35, at: "M_IN + 16.85 - 16.083", text: "I love you, Menma."}
+    - {from: 20.55, to: 22.30, at: "M_IN + 20.55 - 16.083", text: "I don't wanna go,"}
+    - {from: 22.70, to: 26.40, at: "M_IN + 22.70 - 16.083", text: "but I gotta... I gotta go to heaven after this."}
+    - {from: 27.20, to: 29.20, at: "M_IN + 27.20 - 16.083", text: "I wanna play with you again."}
+    - {from: 29.95, to: 33.05, at: "M_IN + 29.95 - 16.083", text: "That's why I gotta reincarnate."}
+    - {from: 33.10, to: 37.00, at: "M_IN + 33.10 - 16.083", text: "I'm so glad"}    # rest unclear even to Whisper medium: no caption (ask the user)
     - {from: 40.30, to: 42.70, at: "J2 + 40.30 - 39.55",    text: "All together!"}
     - {from: 44.95, to: 47.62, at: "BACKS + 44.95 - 44.383", text: "Menma! We found you!"}
     - {from: 52.45, to: 53.95, at: "FOUND + 52.45 - 48.65", text: "You really found me."}
@@ -78,6 +83,10 @@ captions:
   - ["SONG0 + 0.27", "SONG0 + 2.30", "We love you more than we can ever say!"]
   - ["J_IN + 2.43", "J_IN + 5.30", "Thank you for granting my mom's wish."]
   - ["M_IN + 0.79", "M_IN + 2.35", "I love you, Menma."]
+  - ["M_IN + 20.60 - 16.083", "M_IN + 22.10 - 16.083", "I don't wanna go,"]
+  - ["M_IN + 22.75 - 16.083", "M_IN + 26.45 - 16.083", "but I gotta... I gotta go to heaven after this."]
+  - ["M_IN + 27.27 - 16.083", "M_IN + 29.30 - 16.083", "I wanna play with you again."]
+  - ["M_IN + 29.97 - 16.083", "M_IN + 33.05 - 16.083", "That's why I gotta reincarnate."]
   - ["J2 + 0.85", "J2 + 3.05", "All together!"]
   - ["BACKS + 0.59", "FOUND - 0.08", "Menma! We found you!"]
   - ["FOUND + 3.82", "FOUND + 5.45", "You really found me."]
