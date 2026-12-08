@@ -39,6 +39,7 @@ NOTES = {   # Project files (current versions)
     'amv-05-guide.md': '1BY9YeB5pZ-s4tpPySH2qFmE0o1_U6ArO',
 }
 CLIPS_USED = {   # sources of finished AMVs (for re-cuts)
+    '#1/#8 Kizumonogatari sunrise (Tekketsu)': '1xHt3cGTPHahghMwTxAmtABWrFV2wlN4P',
     '#4 Evangelion ep19 berserk': '1btxLgO0Kdjk-6frAD2UCTiK9FVqCKDFA',
     '#5 D cyberpunk edgerunner 2 ending.mp4': '1bdAyNE4PgJ09MNoBCAx4783ovJnNYEB-',
     '#5 D (David) scene pack': '1l_FM1NDABQONU3M5FIVeT3CEOKUzVS7K',

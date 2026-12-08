@@ -36,7 +36,8 @@ TikTok as a **zoomed 9:16 MP4**. Five AMVs are done and approved (guides in `gui
 | Waterfall | Slow, atmospheric, moody, emotional chorus | Sad, quiet, reflective |
 
 Used so far: #1 Kizumonogatari × Hanging by a Thread · #2 DARLING in the FRANXX × Waterfall · #3 Demon Slayer ×
-Cassette · #4 Neon Genesis Evangelion × Silk · #5 Cyberpunk: Edgerunners 2 × Shine.
+Cassette · #4 Neon Genesis Evangelion × Silk · #5 Cyberpunk: Edgerunners 2 × Shine · #8 Kizumonogatari × Silk
+(the instrumental outro).
 Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wrong ("on my face" is sung
 "IN my face" in Shine): trust what is sung, `amv align` reports the differences.
 
@@ -55,6 +56,9 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
   Transitions inside a dialogue section: soft dissolves, not jump cuts.
 - Collages of close-ups (#5): hard cuts on the song's **8th-note grid** (quarter/eighth mix, ~0.28–0.56 s per
   shot), no talking mouths.
+- **Instrumental sections (#8):** the vocal stem can be lead guitar; Whisper on it, no words → no text at all. Bar-grid
+  the section from the stems and check bar 1s against kicks: Silk's outro landing (3:12.0) and final crash (3:35.27) are
+  exactly 8 bars apart, and the ignition/impact sit on them.
 - **Endings:** end on the music's real ending point (a final hit or a note ringing out), the fade inside it (#3).
   End on a strong image with its own motion (an eye with flames rising) rather than a black title card, which read
   as corny (#5). Don't leave empty dark shots at the end (#2).
@@ -65,6 +69,8 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
 - Prefer the **HD episode** over YouTube clips (no burned-in subs/watermarks, more footage). Remux episode MP4s
   before seeking. A fan compilation can work if its watermark sits outside the 2.2:1 crop and you avoid its end card
   and the uploader's flash-cuts. (#2, #3)
+- Effects-heavy animation (fire, particles) floods `amv scan` with 'burst' cuts: decide real cuts on a dense 4–8 fps
+  contact sheet. Check `cropdetect` first: some movies are already 2.2:1 (Kizu: y=102, `sy: 102`). (#8)
 - Burned-in subtitles can be at the **top as well as the bottom**: crop every shot with its own source window
   (`win`). `amv scan` finds them; `amv qa` checks every window. (#5)
 - **Seek rule:** ffmpeg lands on the first frame at or after `-ss`. Start a shot **half a frame early** after a

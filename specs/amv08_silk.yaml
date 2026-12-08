@@ -6,7 +6,7 @@
 # No sung words in the outro (Whisper hears nothing in the vocal stem: it's lead guitar) -> no on-screen text.
 # Build: VER=v1 python -m amv build specs/amv08_silk.yaml
 # Changelog:
-#   v1  first cut
+#   v1  first cut (final-hit source start 102.86 after QA) -- APPROVED, final "Kizumonogatari x Silk.mp4"
 name: Kizumonogatari x Silk
 number: 8
 anime: "Kizumonogatari"        # CONFIRM the exact name with the user before naming the final file
