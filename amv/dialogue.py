@@ -117,6 +117,7 @@ def build(clip, out, roformer_windows=(), lim=15, workdir=None, pad=1.0, only=No
             print(f'DeepFilterNet3 (no gate) on line {pa:.2f}-{pb:.2f}: lead-in {ld:.1f} s, {frac:.0%} of loud speech wiped', flush=True)
             k0 = int(round((pa - 0.05 - s0) * SR)); k1 = int(round((pb + 0.05 - s0) * SR))
             i0 = int(round((pa - 0.05) * SR)); part = e[max(0, k0):k1]
+            if i0 < 0: part, i0 = part[-i0:], 0           # a line at clip 0.00 (no room for the 50 ms lead)
             y[i0:i0 + len(part)] = part[:len(y) - i0]
             w = [round(pa + t, 2) for t in w]
             covered = any(ra <= pa and pb <= rb for ra, rb in roformer_windows)
