@@ -1,0 +1,229 @@
+# AMV #9: Bleach: Thousand-Year Blood War - The Calamity (Ichigo's Bankai, the blood chains, vs Yhwach) x
+# "Hanging by a Thread" (Midnight Coup). Story read: clips/bleach-tybw-calamity-blood-chains-ichigo.md
+# Song map: songs/Hanging by a Thread-map.md. Build: VER=v1 python -m amv build specs/amv09_hanging.yaml
+# All times are SONG time (seconds in the WAV) unless the key says src/from.
+# Clip time -> song time: every cut keeps episode order; offsets are noted per section.
+name: Bleach TYBW x Hanging by a Thread
+number: 9
+anime: "Bleach: Thousand-Year Blood War"      # confirm the exact name for the final file with the user
+fps: 24
+workdir: work/amv09
+
+sources:
+  main: src/clip.mp4      # Drive 14SvwLlyIxkMh6LdNteKx-5SjwwcPYNQ4 (VIZ, English dub, VP9 1920x1080 23.976) -> H.264 -g 15 -crf 14
+                          # burned-in subs y 992-1034 and the (c) line sit below the 2.2:1 crop; VIZ end card from 63.19 (never used)
+
+song:
+  file: "src/Hanging by a Thread.wav"
+  start: SONG0
+  end: SONG_END
+
+vars:
+  SONG0: 31.64          # band intro tail under Yhwach's opening lines (song at -12 dB)
+  V1: 37.64             # verse 1: Bankai silhouette appears on "Hanging" (37.694)
+  V2: 54.45             # verse 2 ("Dreaming is but half of the mirage"); "Ichigo!" sits in the gap before it
+  HIT: 70.38            # the drop: full band lands after "crystallize" (70.12) = Almighty white impact (clip 44.67)
+  POST: 76.40           # after the slowed chains shot; offset clip -> song = 27.06 from here
+  SONG_END: 91.26       # inside the held "(return) to be"; band plays on, fade inside the note
+  FADE_ST: 90.05
+
+grades:
+  blood: ["eq=contrast=1.06:saturation=1.04"]
+  ash:   ["eq=contrast=1.08:saturation=0.92:gamma=0.97"]
+
+windows:
+  default: [0, 103, 1920, 873]     # centre 2.2:1; subs at y>=992 are outside
+  high:    [0, 40, 1920, 873]      # higher crop (faces near the top)
+
+shots:
+  # OPENING (offset 31.64): Yhwach's lines over the dark, song low
+  - {at: SONG0,  from: 0.00,  grade: blood, win: default, fadein: 0.25, note: "Yhwach in red: So it appears at last."}
+  - {at: 33.89,  from: 2.25,  grade: blood, win: default, note: "the red crescent: You're finally revealing your Bankai."}
+  # VERSE 1 (offset 30.74): the Bankai erupts
+  - {at: V1,     from: 6.90,  grade: blood, win: default, note: "Bankai silhouette appears on 'Hanging'"}
+  - {at: 39.25,  from: 8.49,  grade: blood, win: default, note: "flaming feet + the show's flash-cuts ('along the sun')"}
+  - {at: 41.75,  from: 10.99, grade: blood, win: default, note: "the blood chains glow"}
+  - {at: 43.50,  from: 12.74, grade: blood, win: default, note: "black blades"}
+  # (offset 29.75)
+  - {at: 45.25,  from: 15.50, grade: blood, win: default, note: "pink slashes ('Energy')"}
+  - {at: 47.27,  from: 17.50, grade: blood, win: default, punch: 0.04, note: "Ichigo's masked face, red eyes ('from a smile to a gun')"}
+  - {at: 50.27,  from: 20.50, grade: blood, win: default, note: "wide: Ichigo stands in the chains ('something that is young')"}
+  - {at: 52.90,  from: 23.13, grade: blood, win: default, note: "Orihime: Ichigo! (cut before Rukia's 'I see')"}
+  # VERSE 2 (offset 25.73): Rukia/Orihime watch, Yhwach answers, the Almighty charges
+  - {at: V2,     from: 28.72, grade: blood, win: default, note: "Orihime close"}
+  - {at: 56.47,  from: 30.72, grade: blood, win: default, note: "Ichigo, chains flaring"}
+  - {at: 58.47,  from: 32.72, grade: blood, win: default, note: "wide: lightning, Orihime in front"}
+  - {at: 61.22,  from: 35.47, grade: blood, win: default, note: "Yhwach's feet: Whatever power you may possess"}
+  - {at: 64.73,  from: 38.98, grade: ash, win: default, note: "Yhwach: I will force it to yield before me."}
+  - {at: 68.52,  from: 42.77, grade: blood, win: default, note: "wide: particles, the Almighty's rings ('crystallize')"}
+  # DROP (offset 25.73)
+  - {at: HIT,    from: 44.65, grade: blood, win: default, punch: 0.06, shake: 10, rgb: 12, aud: true, note: "DROP: the Almighty's white impact, the blast"}
+  - {at: 73.07,  from: 47.32, speed: 0.6, grade: blood, win: default, note: "Ichigo bound in the blood chains (0.6x frame repeats)"}
+  # (offset 27.06)
+  - {at: POST,   from: 49.32, grade: blood, win: default, aud: true, note: "chains + the sword swing"}
+  - {at: 78.86,  from: 51.78, grade: ash, win: default, note: "Yhwach close: 'I need this power' (Ichigo, off-screen)"}
+  - {at: 80.36,  from: 53.28, grade: ash, win: default, note: "Ichigo blackened, sword raised: 'to finally do what must be done'"}
+  - {at: 86.41,  from: 59.33, grade: blood, win: high, punch: 0.04, note: "Ichigo's face burns red: 'To protect everyone from you' ('return')"}
+  # ENDING: Yhwach's grin, slowed by frame repeats, inside the held note
+  - {at: 89.16,  from: 62.08, speed: 0.5, grade: ash, win: default, note: "ending: Yhwach's grin"}
+
+dialogue:
+  file: sep/dialogue_v1.wav
+  chain:
+    source: main
+    roformer_windows: [[22.9, 24.5]]     # "Ichigo!" sits on loud score (scan: 89% wiped by DeepFilterNet)
+    roformer_atten_lim_db: 15
+  pieces:
+    - {from: 0.00,  to: 2.30,  at: "SONG0 + 0.00",  text: "So it appears at last."}
+    - {from: 3.00,  to: 6.05,  at: "SONG0 + 3.00",  text: "You're finally revealing your Bankai."}
+    - {from: 23.22, to: 24.20, at: "23.22 + 29.75", text: "Ichigo!"}
+    - {from: 35.05, to: 38.05, at: "35.05 + 25.73", text: "Whatever power you may possess,"}
+    - {from: 39.12, to: 42.40, at: "39.12 + 25.73", text: "I will force it to yield before me."}
+    - {from: 52.56, to: 54.62, at: "52.56 + 27.06", text: "I need this power"}
+    - {from: 54.62, to: 58.12, at: "54.62 + 27.06", text: "to finally do what must be done."}
+    - {from: 59.40, to: 62.05, at: "59.40 + 27.06", text: "To protect everyone from you."}
+
+captions:            # [on, off, text, speaker]
+  - [SONG0 + 0.05, SONG0 + 2.45, "So it appears at last.", Yhwach]
+  - [SONG0 + 3.05, V1 - 0.06, "You're finally revealing your Bankai.", Yhwach]
+  - [53.05, V2 - 0.05, "Ichigo!", Orihime]
+  - [60.85, 64.20, "Whatever power you may possess,", Yhwach]
+  - [64.93, 68.45, "I will force it to yield before me.", Yhwach]
+  - [79.70, 81.70, "I need this power", Ichigo]
+  - [81.95, 85.20, "to finally do what must be done.", Ichigo]
+  - [86.60, 89.10, "To protect everyone from you.", Ichigo]
+
+# Lyric blocks (sparse; key words on the shots that embody them). Times from amv align (MMS per line + onset snap).
+lyrics:
+  - corner: tl
+    end: 39.10
+    rows: [[[HANGING, 37.694, M]], [[BY, 38.310, S], [A, 38.704, S], [THREAD, 38.704, L]]]
+  - corner: br
+    end: 40.75
+    rows: [[[ALONG, 39.163, S], [THE, 39.685, S]], [[SUN, 39.860, XL]]]
+  - corner: tr
+    end: 46.50
+    rows: [[[ENERGY, 45.020, L]]]
+  - corner: ml
+    end: 49.00
+    rows: [[[FROM, 46.657, S], [A, 47.064, S], [SMILE, 47.168, M]], [[TO, 47.760, S], [A, 48.039, S], [GUN, 48.167, XL]]]
+  - corner: br
+    end: 52.85
+    rows: [[[SOMETHING, 51.334, M]], [[THAT, 51.868, S], [IS, 52.274, S], [YOUNG, 52.431, L]]]
+  - corner: tr
+    end: 57.40
+    rows: [[[HALF, 55.501, S], [OF, 55.797, S], [THE, 56.117, S]], [[MIRAGE, 56.389, L]]]
+  - corner: tr
+    end: 64.60
+    rows: [[[WORLD, 62.858, S], [OF, 63.294, S]], [[SERPENTS, 63.439, L]]]
+  - corner: tl
+    end: HIT
+    rows: [[[UNTIL, 69.467, S], [WE, 69.960, S]], [[CRYSTALLIZE, 70.117, L]]]
+  - corner: tl
+    end: 72.85
+    rows: [[[FLOAT, 71.677, L]], [[ALONG, 72.112, M]]]
+  - corner: tr
+    end: 75.70
+    rows: [[[FLOAT, 72.914, L]], [[ALONG, 73.105, M]], [[THROUGH, 73.961, S]], [[INFINITY, 74.107, L]]]
+  - corner: bl
+    end: 77.05
+    rows: [[[FLOAT, 75.824, L]], [[ALONG, 76.289, M]]]
+  - corner: tr
+    end: 80.60
+    rows: [[[THROUGH, 78.170, S], [THE, 78.333, S]], [[ENDLESS, 78.699, M]], [[SEA, 79.494, XL]]]
+  - corner: tr
+    end: SONG_END + 1
+    rows: [[[AND, 83.376, S], [I, 84.800, S]], [[RETURN, 85.850, L]], [[TO, 87.950, S], [BE, 88.300, M]]]
+
+text:
+  style: tybw                  # amv/styles/tybw.py: TYBW title-card serif, red blade rule, words slash in
+  fonts: {serif: ShipporiMinchoB1-ExtraBold.ttf, caption: ShipporiMinchoB1-Bold.ttf, tag: Rajdhani-SemiBold.ttf}
+  colors: {main: "#F4F1EA", accent: "#D3141C"}
+  sizes: {XL: 150, L: 108, M: 78, S: 54}
+  tracking: 0.14
+  margin: 70
+  lead_frames: 2
+  slash_frames: 4
+  caption: {size: 54, wps: 5.0}
+
+audio:
+  fadein: 0.25
+  fade_out: [FADE_ST, SONG_END]
+  fade_power: 1.4
+  music_db:
+    - [SONG0, -12.0]
+    - [36.60, -12.0]
+    - [V1, -3.0, sqrt]
+    - [60.50, -3.0]
+    - [60.80, -7.0]
+    - [68.40, -7.0]
+    - [HIT, 0.0, pow2]
+    - [79.40, 0.0]
+    - [79.65, -4.0]
+    - [89.10, -4.0]
+    - [89.40, 0.0]
+  dip_db: 2.5
+  dialogue_rms_db: -20
+  dialogue_over_music:
+    - [HIT, 6.0]
+    - [null, 3.0]
+  sfx_stem: scan/main/stems/htdemucs/clip_audio/drums.wav    # the fight's own impacts under the band (never the score)
+  sfx_ref: [HIT, SONG_END]
+  sfx_db: -12
+  lufs: -14
+  true_peak: -1
+
+plan:
+  summary: >-
+    Ichigo finally reveals his Bankai in Yhwach's palace and it erupts as blood-red chains, while Orihime and Rukia
+    watch. Yhwach answers that he will force any power to yield, the Almighty strikes, and the chains wrap around
+    Ichigo. Ichigo answers that he needs this power to protect everyone from Yhwach, and Yhwach only grins. Song:
+    Hanging by a Thread (life hanging by a thread, transformation, dread). Verse 1 carries the Bankai reveal
+    ("energy that passes from a smile to a gun" on the masked face), verse 2 builds under Yhwach's threat ("world of
+    serpents" on Yhwach), the drop lands on the Almighty's white impact right after "crystallize", and the chorus
+    ("float along... and I return") carries the chains and Ichigo's answer. Every cut follows the episode order.
+    59.6 s.
+  story: >-
+    Bleach TYBW Part 4 "The Calamity", the final battle in Yhwach's palace. Yhwach (the Quincy king, who sees and
+    rewrites the future with The Almighty) has broken Ichigo's Bankai before. Here Ichigo finally releases it again,
+    as blood-red chains around a masked, horned form, while Orihime and Rukia watch. Yhwach steps forward: whatever
+    this power is, he will force it to yield. He strikes with The Almighty; the chains whip around Ichigo, who
+    answers that he needs this power to protect everyone from him. Yhwach grins. Full story read:
+    clips/bleach-tybw-calamity-blood-chains-ichigo.md (also in Drive Clip notes).
+  song_choice: >-
+    Hanging by a Thread: a life hanging by a thread, transformation, violence next to tenderness, dread then "I
+    return". Its short build (verse 2) into a climactic chorus matches a scene that is mostly menace and then one
+    huge hit. Its lines land on the story: "energy that passes from a smile to a gun" on Ichigo's masked face,
+    "world of serpents mimicking" on Yhwach (who steals powers), "crystallize" right before the Almighty's impact,
+    "and I return" on Ichigo's burning face. Alternative: Cassette (long build, "fields of us... dawn a new day":
+    a group rising against a system), which fits Ichigo vs Yhwach less closely.
+  lineup:
+    - ["0.00–6.00", "SETUP: Yhwach: So it appears at last / You're finally revealing your Bankai (on black)", "31.64–37.64", "intro tail, song at -12 dB, no singing"]
+    - ["6.90–14.51", "RISING: the Bankai rises from the dark, blood chains, blades", "37.64–45.25", "verse 1: Hanging by a thread along the sun"]
+    - ["15.50–23.15", "REVEAL: masked face, red eyes; Ichigo stands in the chains", "45.25–52.90", "verse 1: energy... from a smile to a GUN ... something that is young"]
+    - ["23.15–24.65", "Orihime: Ichigo! (Rukia's lines cut)", "52.90–54.45", "the 1.5 s vocal gap between verses"]
+    - ["28.72–42.77", "STAKES: Orihime / Ichigo / Yhwach: Whatever power you may possess, I will force it to yield before me", "54.45–68.52", "verse 2 = THE BUILD (denser fills), 'world of serpents' on Yhwach"]
+    - ["42.77–44.65", "The Almighty's rings fill the sky", "68.52–70.38", "'rest until we crystallize', last fill"]
+    - ["44.67", "TURNING POINT: the Almighty's white impact", "70.38", "THE DROP (drums + bass + guitars land)"]
+    - ["44.67–51.80", "CLIMAX: the blast, chains wrap Ichigo (0.6x frame repeats), the sword swings", "70.38–78.86", "chorus: float along... through infinity"]
+    - ["51.80–59.35", "Ichigo: I need this power to finally do what must be done", "78.86–86.41", "'endless sea', chorus tail, 'and I'"]
+    - ["59.35–62.10", "Ichigo's face burns: To protect everyone from you", "86.41–89.16", "'re-TURN to be'"]
+    - ["62.10–63.15", "AFTERMATH: Yhwach's grin (0.5x frame repeats)", "89.16–91.26", "held 'to be', fade inside the note"]
+  text_style: >-
+    TYBW title cards: stark off-white serif caps (Shippori Mincho B1), wide tracking, a thin blood-red blade rule
+    beside each block. Each word SLASHES in: for 4 frames it's cut along a diagonal, the halves sliding together
+    with a red edge, then it sits clean. Small, on the edges, a different corner per line. Dialogue captions
+    bottom-left with the speaker in small red caps (YHWACH / ORIHIME / ICHIGO), typed word by word. No kanji this
+    time.
+  ending: >-
+    Ichigo's face burning red on "...to protect everyone from you" / "return", then Yhwach's grin (frame-repeat
+    slowdown, no freeze) inside the held "to be"; the song fades inside that note. The story's own last beat, an
+    image with motion, no title card.
+  questions:
+    - "Final file name: is 'Bleach Thousand-Year Blood War x Hanging by a Thread.mp4' right (or e.g. 'Bleach TYBW x ...')?"
+    - "Length is 59.6 s so the whole exchange stays in, longer than past edits (24.6-48.9 s). A ~46 s version would start on verse 1 without Yhwach's opening lines. OK at 59.6?"
+    - "Alternative song: Cassette (long build into a big release, 'fields of us... dawn a new day'). I'd keep Hanging by a Thread: this scene is about a transformation hanging between life and death, not a crowd rising."
+    - "Dialogue sits over the sung verse 2 (song ducked to -7 dB under Yhwach's lines, as on #5). OK, or drop the lyric words in that stretch?"
+
+output:
+  final_name: "Bleach Thousand-Year Blood War x Hanging by a Thread.mp4"

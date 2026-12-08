@@ -69,6 +69,15 @@ def page(b, sts, songmap=None, align=None, scans=()):
              f"<h1>{esc(sp['name'])}</h1><div class='sub'>Plan for approval · {b.total:.1f} s · {b.frames} frames @ {b.fps} fps · "
              f"song {b.s0:.2f} → {b.s1:.2f}</div>"]
     if P.get('summary'): parts.append(f"<div class='card'>{esc(P['summary'])}</div>")
+    if P.get('story') or P.get('lineup'):
+        parts.append("<h2>Story read ↔ song</h2><div class='card'>")
+        if P.get('story'): parts.append(f"<p>{esc(P['story'])}</p>")
+        if P.get('lineup'):
+            parts.append("<div class='scroll'><table><tr><th>Clip time</th><th>Story beat</th><th>Song time</th><th>Song moment</th></tr>"
+                         + ''.join(f"<tr><td>{esc(str(r[0]))}</td><td>{esc(str(r[1]))}</td><td>{esc(str(r[2]))}</td><td>{esc(str(r[3]))}</td></tr>"
+                                   for r in P['lineup']) + "</table></div>")
+        if P.get('song_choice'): parts.append(f"<p><b>Song choice:</b> {esc(P['song_choice'])}</p>")
+        parts.append("</div>")
     if songmap:
         z = os.path.join(songmap, 'songmap_zoom.png'); f = z if os.path.exists(z) else os.path.join(songmap, 'songmap.png')
         parts.append("<h2>Song section</h2><div class='card'>")

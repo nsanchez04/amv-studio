@@ -51,7 +51,7 @@ def _resolve(x, names, key=None):
 
 # keys whose string values are never expressions (words, names, paths, filters)
 TEXT_KEYS = {'name', 'anime', 'note', 'text', 'file', 'style', 'carve', 'dialogue_fx', 'final_name', 'workdir',
-             'corner', 'use', 'src', 'win', 'grade', 'flash', 'source'}
+             'corner', 'use', 'src', 'win', 'grade', 'flash', 'source', 'story', 'lineup', 'song_choice'}
 
 
 def load(path):
@@ -61,8 +61,8 @@ def load(path):
         names[k] = safe_eval(v, names) if isinstance(v, str) else float(v)
     spec = {k: (_resolve(v, names) if k not in ('vars', 'grades', 'captions', 'lyrics') else v) for k, v in raw.items()}
     spec['vars'] = names
-    # captions: [on, off, text] -> resolve times only
-    spec['captions'] = [[_resolve(a, names), _resolve(b, names), t] for a, b, t in (raw.get('captions') or [])]
+    # captions: [on, off, text, speaker?] -> resolve times only
+    spec['captions'] = [[_resolve(c[0], names), _resolve(c[1], names), *c[2:]] for c in (raw.get('captions') or [])]
     # lyrics: rows of [word, time, size]; words stay strings even if they look like numbers / names
     spec['lyrics'] = [dict(corner=b['corner'], end=_resolve(b['end'], names),
                            rows=[[[str(w), _resolve(t, names), str(sz)] for w, t, sz in row] for row in b['rows']],

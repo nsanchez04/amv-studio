@@ -4,6 +4,7 @@
 export PIP_ROOT_USER_ACTION=ignore
 command -v ffmpeg >/dev/null || (apt-get update -q && apt-get install -y -q ffmpeg) || echo "WARN ffmpeg"
 pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio || echo "WARN torch"
+python3 -c "import torchaudio" 2>/dev/null || pip install -q --no-deps "torchaudio==2.11.1" || echo "WARN torchaudio (pypi)"   # pytorch.org host blocked: PyPI wheel, pipelines/forced_align work with newer torch
 pip install -q librosa soundfile demucs openai-whisper opencv-python-headless onnxruntime \
   "audio-separator[cpu]" audioread loguru appdirs pyyaml matplotlib || echo "WARN pip"
 # DeepFilterNet: with deps it tries to build an old scipy (no gfortran) -> no-deps + patch its torchaudio import
