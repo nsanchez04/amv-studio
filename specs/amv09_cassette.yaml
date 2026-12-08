@@ -3,6 +3,7 @@
 # Song map: songs/Cassette-map.md. Build: VER=v1 python -m amv build specs/amv09_cassette.yaml
 # v1: original clip only. v2 (user): the fight after the drop from the Getsugatensho clip (the next scene: the
 #     build stays on the original clip), and the song stays up under the voices (no deep ducks).
+# v3 (user): end on the TENSHO clip; the scream fades out with the song (no blast/crater after it).
 name: Bleach TYBW x Cassette
 number: 9
 anime: "Bleach: Thousand-Year Blood War"
@@ -23,9 +24,8 @@ vars:
   ENTRY: 55.05          # beat 1 after the fill (53.70-55.23): the Bankai silhouette appears; "the man must measure" 56.21
   RIFF: 67.86           # the pre-chorus riff (no singing until 81.80) = the cut to Ichigo's chains flaring
   HIT: 81.52            # the drop after the drum fill = the Almighty's white impact (clip 44.67)
-  GTEN: 104.28          # the A-flat7 hit: the Getsugatensho's white blast
-  SONG_END: 107.55      # the guitar's A-flat bend settles (the #3 ending): the crater
-  FADE_ST: 106.75
+  SONG_END: 104.25      # v3: end on the TENSHO scream, inside the held 'DAY' (just before the A-flat7 hit)
+  FADE_ST: 102.65       # the scream and the song fade out together after 'DAY' (102.57)
 
 grades:
   blood: ["eq=contrast=1.06:saturation=1.04"]
@@ -82,12 +82,7 @@ shots:
   - {at: 97.663, src: getsuga, from: 52.00, grade: blood, win: gtop, note: "red blade"}
   - {at: 98.490, src: getsuga, from: 54.60, grade: blood, win: gtop, note: "the blue-light dash"}
   - {at: 98.950, src: getsuga, from: 60.45, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, note: "Ichigo: Getsuga..."}
-  - {at: 100.470, src: getsuga, from: 69.88, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, note: "...TENSHO! (the leap, the scream; 'to dawn a new DAY')"}
-  # the blast on the A-flat7 hit, the sphere on the last hit, the crater as the bend settles
-  - {at: GTEN,   src: getsuga, from: 74.00, grade: blood, win: gtop, flash: white, flash_d: 0.15, punch: 0.06, shake: 10, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 3}, note: "the Getsugatensho's white blast"}
-  - {at: 105.580, src: getsuga, from: 77.25, grade: blood, win: gtop, note: "the two fighters in the purple light"}
-  - {at: 106.130, src: getsuga, from: 80.95, grade: blood, win: gtop, punch: 0.05, note: "the yellow burst (last hit)"}
-  - {at: 106.750, src: getsuga, from: 81.70, grade: blood, win: gtop, note: "ending: the debris and the crater"}
+  - {at: 100.470, src: getsuga, from: 69.88, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, fadeout: 0.8, note: "...TENSHO! (the leap, the scream; 'to dawn a new DAY'): ending, the scream and the song fade out together"}
 
 dialogue:
   file: sep/dialogue_v1.wav        # same stem as the Hanging version (same line windows)
@@ -111,7 +106,7 @@ captions:
   - [72.00, 75.25, "I will force it to yield before me.", Yhwach]
   - [78.03, 80.65, "To protect everyone from you.", Ichigo]
   - [99.48, 100.42, "Getsuga...", Ichigo]
-  - [101.05, 104.20, "...Tensho!", Ichigo]
+  - [101.05, 103.90, "...Tensho!", Ichigo]
 
 lyrics:
   - corner: tl
@@ -139,7 +134,7 @@ lyrics:
     end: 99.00
     rows: [[[ARMS, 96.793, L]], [[IN, 96.973, S], [THE, 97.159, S], [AIR, 97.606, L]]]
   - corner: tr
-    end: GTEN
+    end: SONG_END + 1
     rows: [[[TO, 100.471, S], [DAWN, 100.703, L]], [[A, 101.991, S], [NEW, 102.311, M]], [[DAY, 102.566, XL]]]
 
 text:
@@ -167,7 +162,7 @@ audio:
     - [ENTRY, 5.0]
     - [null, 2.0]
   sfx_stem: scan/main/stems/htdemucs/clip_audio/drums.wav
-  sfx_ref: [HIT, SONG_END]
+  sfx_ref: [HIT, 102.6]
   sfx_db: -9
   lufs: -14
   true_peak: -1
