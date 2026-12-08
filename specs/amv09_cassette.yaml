@@ -129,7 +129,7 @@ text:
   caption: {size: 54, wps: 5.0}
 
 audio:
-  fadein: 0.25
+  fadein: 0.04
   fade_out: [FADE_ST, SONG_END]
   fade_power: 1.4
   music_db:                     # the band swells in under Yhwach's lines (#3: swell out of the scene), full on the silhouette
@@ -152,7 +152,7 @@ audio:
   dip_db: 2.5
   dialogue_rms_db: -20
   dialogue_over_music:
-    - [ENTRY, 14.0]             # opening: the voice leads, the band barely there
+    - [ENTRY, 10.0]             # opening: the voice leads, the band barely there
     - [HIT, 5.0]
     - [null, 3.0]
   sfx_stem: scan/main/stems/htdemucs/clip_audio/drums.wav

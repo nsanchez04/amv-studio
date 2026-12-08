@@ -145,7 +145,10 @@ class Build:
                 target = p.get('over_music_db')
                 if target is None:
                     target = next(db for until, db in rules if until is None or p['at'] < until)
-                dlg[i0:i1] *= 10 ** ((self.rms_db(mus[i0:i1]) + target - self.rms_db(dlg[i0:i1])) / 20)
+                want = self.rms_db(mus[i0:i1]) + target
+                if self.rms_db(mus[i0:i1]) < -40:          # (almost) no music under the line: keep its normal level
+                    want = max(want, A.get('dialogue_rms_db', -20))
+                dlg[i0:i1] *= 10 ** ((want - self.rms_db(dlg[i0:i1])) / 20)
         sf.write(f"{self.out}/dlg_final.wav", dlg, SR, subtype="FLOAT")
         # shot sfx: fx aud = {stem: path relative to workdir, db: level vs music ref (default -11)}
         sfx = np.zeros_like(song)
