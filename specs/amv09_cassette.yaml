@@ -1,7 +1,8 @@
 # AMV #9 (alt): Bleach: Thousand-Year Blood War - The Calamity (Ichigo's Bankai, the blood chains, vs Yhwach) x
 # "Cassette" (Midnight Coup). Story read: clips/bleach-tybw-calamity-blood-chains-ichigo.md
 # Song map: songs/Cassette-map.md. Build: VER=v1 python -m amv build specs/amv09_cassette.yaml
-# Same story, same cuts in episode order as specs/amv09_hanging.yaml; re-timed to Cassette's shape (#3 window).
+# v1: original clip only. v2 (user): the fight after the drop from the Getsugatensho clip (the next scene: the
+#     build stays on the original clip), and the song stays up under the voices (no deep ducks).
 name: Bleach TYBW x Cassette
 number: 9
 anime: "Bleach: Thousand-Year Blood War"
@@ -10,6 +11,7 @@ workdir: work/amv09
 
 sources:
   main: src/clip.mp4      # Drive 14SvwLlyIxkMh6LdNteKx-5SjwwcPYNQ4 (VIZ, English dub) -> H.264; subs below the crop; end card 63.19+
+  getsuga: src/getsuga.mp4  # Drive 1cw1A5mc7xr5fRq_izZhEUv0f7M9Y3AQ_ 'Ichigo Unleashes His Getsugatensho' -> H.264; subs at y 854-1012 (inside the crop: win gtop); end card 84.6+
 
 song:
   file: src/Cassette.wav
@@ -21,8 +23,9 @@ vars:
   ENTRY: 55.05          # beat 1 after the fill (53.70-55.23): the Bankai silhouette appears; "the man must measure" 56.21
   RIFF: 67.86           # the pre-chorus riff (no singing until 81.80) = the cut to Ichigo's chains flaring
   HIT: 81.52            # the drop after the drum fill = the Almighty's white impact (clip 44.67)
-  SONG_END: 105.20      # the A-flat7 hit (104.28) rings; fade inside it
-  FADE_ST: 104.40
+  GTEN: 104.28          # the A-flat7 hit: the Getsugatensho's white blast
+  SONG_END: 107.55      # the guitar's A-flat bend settles (the #3 ending): the crater
+  FADE_ST: 106.75
 
 grades:
   blood: ["eq=contrast=1.06:saturation=1.04"]
@@ -31,6 +34,7 @@ grades:
 windows:
   default: [0, 103, 1920, 873]     # centre 2.2:1; subs at y>=992 are outside
   high:    [0, 40, 1920, 873]      # higher crop (faces near the top)
+  gtop:    [25, 0, 1870, 850]      # Getsugatensho clip: keeps its burned-in subs (y>=854) out
 
 shots:
   # OPENING (offset 49.05): Yhwach's lines, the band swelling in under them
@@ -46,23 +50,44 @@ shots:
   - {at: 63.05,  from: 20.50, grade: blood, win: default, note: "wide: Ichigo stands in the chains"}
   - {at: 64.36,  from: 23.13, grade: blood, win: default, note: "Orihime: Ichigo! (in the gap after 'days')"}
   - {at: 65.86,  from: 28.72, grade: blood, win: default, note: "Orihime close"}
-  # PRE-CHORUS RIFF (no singing): Yhwach's threat, the Almighty charges (offset 36.87 from the wide)
+  # PRE-CHORUS RIFF (no sung words): Yhwach's threat, the Almighty, Ichigo's answer, the grin (original clip, in order)
   - {at: RIFF,   from: 30.72, grade: blood, win: default, punch: 0.03, note: "RIFF: Ichigo, chains flaring"}
-  - {at: 69.86,  from: 32.99, grade: blood, win: default, note: "wide: lightning, Orihime in front"}
-  - {at: 72.34,  from: 35.47, grade: blood, win: default, note: "Yhwach's feet: Whatever power you may possess"}
-  - {at: 75.85,  from: 38.98, grade: ash, win: default, note: "Yhwach: I will force it to yield before me."}
-  - {at: 79.64,  from: 42.77, grade: blood, win: default, note: "particles, the Almighty's rings (drum fill)"}
-  # CHORUS 1
-  - {at: HIT,    from: 44.65, grade: blood, win: default, punch: 0.06, shake: 10, rgb: 12, aud: true, note: "DROP: the Almighty's white impact ('Fields of us')"}
-  - {at: 84.19,  from: 47.32, speed: 0.6, grade: blood, win: default, note: "the blood chains wrap Ichigo ('arms in the air'; 0.6x frame repeats)"}
-  - {at: 87.52,  from: 49.32, grade: blood, win: default, aud: true, note: "the sword swings ('to dawn a new day')"}
-  # (offset 38.20)
-  - {at: 89.98,  from: 51.78, grade: ash, win: default, note: "Yhwach close: 'I need this power' (Ichigo, off-screen)"}
-  # CHORUS 2
-  - {at: 91.48,  from: 53.28, grade: ash, win: default, note: "Ichigo blackened, sword raised ('Fields of us / arms in the air')"}
-  - {at: 97.53,  from: 59.33, grade: blood, win: high, punch: 0.04, note: "Ichigo's face burns: To protect everyone from you (between 'air' and 'to dawn')"}
-  # ENDING: Yhwach's grin on "to dawn a new DAY" (his new world), frame repeats (0.19 s), fade in the A-flat7 hit
-  - {at: 100.28, from: 62.08, speed: 0.2175, grade: ash, win: default, note: "ending: Yhwach's grin"}
+  - {at: 68.66,  from: 34.66, grade: blood, win: default, note: "wide: lightning (Yhwach starts: Whatever power...)"}
+  - {at: 69.47,  from: 35.47, grade: blood, win: default, note: "Yhwach's feet: ...you may possess"}
+  - {at: 71.95,  from: 39.10, grade: ash, win: default, note: "Yhwach: I will force it to yield before me."}
+  - {at: 75.30,  from: 43.90, grade: blood, win: default, note: "the Almighty's rings"}
+  - {at: 76.05,  from: 44.65, grade: blood, win: default, punch: 0.04, note: "the Almighty's white impact (in the build)"}
+  - {at: 77.00,  from: 47.32, grade: blood, win: default, note: "the blood chains wrap Ichigo"}
+  - {at: 77.96,  from: 59.33, grade: blood, win: high, note: "Ichigo's face burns: To protect everyone from you"}
+  - {at: 80.71,  from: 62.08, grade: ash, win: default, note: "Yhwach's grin, into the fill"}
+  # DROP: the Getsugatensho fight (its own clip, in order), chorus 1 cut on the beat (0.414 s)
+  - {at: 81.520, src: getsuga, from: 0.40, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, flash: white, flash_d: 0.12, punch: 0.07, shake: 12, rgb: 14, note: "DROP: white burst, red beams"}
+  - {at: 81.934, src: getsuga, from: 1.00, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "red beams"}
+  - {at: 82.762, src: getsuga, from: 3.75, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, punch: 0.05, note: "Ichigo's red eyes"}
+  - {at: 83.590, src: getsuga, from: 4.60, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "the slash"}
+  - {at: 84.418, src: getsuga, from: 7.00, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "blades"}
+  - {at: 85.246, src: getsuga, from: 9.00, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, rgb: 10, note: "pink explosion"}
+  - {at: 86.074, src: getsuga, from: 13.00, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "Ichigo in the chains"}
+  - {at: 86.902, src: getsuga, from: 16.00, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, punch: 0.04, note: "slash"}
+  - {at: 87.730, src: getsuga, from: 17.40, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "red blast"}
+  - {at: 88.558, src: getsuga, from: 19.40, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, rgb: 10, note: "clash"}
+  - {at: 89.386, src: getsuga, from: 21.30, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "the red pillar"}
+  - {at: 90.214, src: getsuga, from: 24.00, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "Ichigo charges"}
+  # the breath between the choruses: Yhwach's blue Almighty clash, real time
+  - {at: 91.580, src: getsuga, from: 28.25, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "the blue clash"}
+  # CHORUS 2: the shadows, Ichigo's dash
+  - {at: 95.180, src: getsuga, from: 36.30, grade: blood, win: gtop, note: "Yhwach in shadow ('Fields of us')"}
+  - {at: 96.008, src: getsuga, from: 39.00, grade: blood, win: gtop, note: "the Quincy shadows"}
+  - {at: 96.835, src: getsuga, from: 48.00, grade: blood, win: gtop, rgb: 10, note: "Ichigo through the shadows ('arms in the air')"}
+  - {at: 97.663, src: getsuga, from: 52.00, grade: blood, win: gtop, note: "red blade"}
+  - {at: 98.490, src: getsuga, from: 54.60, grade: blood, win: gtop, note: "the blue-light dash"}
+  - {at: 98.950, src: getsuga, from: 60.45, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, note: "Ichigo: Getsuga..."}
+  - {at: 100.470, src: getsuga, from: 69.88, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, note: "...TENSHO! (the leap, the scream; 'to dawn a new DAY')"}
+  # the blast on the A-flat7 hit, the sphere on the last hit, the crater as the bend settles
+  - {at: GTEN,   src: getsuga, from: 74.00, grade: blood, win: gtop, flash: white, flash_d: 0.15, punch: 0.06, shake: 10, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 3}, note: "the Getsugatensho's white blast"}
+  - {at: 105.580, src: getsuga, from: 79.40, grade: blood, win: gtop, note: "the blast front"}
+  - {at: 106.130, src: getsuga, from: 81.00, grade: blood, win: gtop, punch: 0.05, note: "the yellow sphere (last hit)"}
+  - {at: 106.750, src: getsuga, from: 82.30, grade: blood, win: gtop, note: "ending: the crater"}
 
 dialogue:
   file: sep/dialogue_v1.wav        # same stem as the Hanging version (same line windows)
@@ -74,19 +99,19 @@ dialogue:
     - {from: 0.00,  to: 2.30,  at: "SONG0 + 0.00",  text: "So it appears at last."}
     - {from: 3.00,  to: 6.05,  at: "SONG0 + 3.00",  text: "You're finally revealing your Bankai."}
     - {from: 23.22, to: 24.20, at: "23.22 + 41.23", text: "Ichigo!"}
-    - {from: 35.05, to: 38.05, at: "35.05 + 36.87", text: "Whatever power you may possess,"}
-    - {from: 39.12, to: 42.40, at: "39.12 + 36.87", text: "I will force it to yield before me."}
-    - {from: 52.56, to: 54.62, at: "52.56 + 38.20", text: "I need this power"}
-    - {from: 59.40, to: 62.05, at: "59.40 + 38.20", text: "To protect everyone from you."}
+    - {from: 35.05, to: 38.00, at: "35.05 + 34.00", text: "Whatever power you may possess,"}
+    - {from: 39.12, to: 42.40, at: "39.12 + 32.85", text: "I will force it to yield before me."}
+    - {from: 59.40, to: 62.05, at: "59.40 + 18.63", text: "To protect everyone from you."}
 
 captions:
   - [SONG0 + 0.05, SONG0 + 2.45, "So it appears at last.", Yhwach]
   - [SONG0 + 3.05, ENTRY - 0.06, "You're finally revealing your Bankai.", Yhwach]
   - [64.50, 65.80, "Ichigo!", Orihime]
-  - [71.97, 75.30, "Whatever power you may possess,", Yhwach]
-  - [76.05, 79.55, "I will force it to yield before me.", Yhwach]
-  - [90.80, 92.80, "I need this power", Ichigo]
-  - [97.65, 100.25, "To protect everyone from you.", Ichigo]
+  - [69.12, 71.85, "Whatever power you may possess,", Yhwach]
+  - [72.00, 75.25, "I will force it to yield before me.", Yhwach]
+  - [78.03, 80.65, "To protect everyone from you.", Ichigo]
+  - [99.48, 100.42, "Getsuga...", Ichigo]
+  - [101.05, 104.20, "...Tensho!", Ichigo]
 
 lyrics:
   - corner: tl
@@ -114,7 +139,7 @@ lyrics:
     end: 99.00
     rows: [[[ARMS, 96.793, L]], [[IN, 96.973, S], [THE, 97.159, S], [AIR, 97.606, L]]]
   - corner: tr
-    end: SONG_END + 1
+    end: GTEN
     rows: [[[TO, 100.471, S], [DAWN, 100.703, L]], [[A, 101.991, S], [NEW, 102.311, M]], [[DAY, 102.566, XL]]]
 
 text:
@@ -132,32 +157,18 @@ audio:
   fadein: 0.04
   fade_out: [FADE_ST, SONG_END]
   fade_power: 1.4
-  music_db:                     # the band swells in under Yhwach's lines (#3: swell out of the scene), full on the silhouette
-    - [SONG0, -60.0]
-    - [52.60, -60.0]
-    - [53.40, -24.0]
+  music_db:                     # v2: the song stays up under the voices (user: it disappeared too much in v1)
+    - [SONG0, -10.0]
+    - [53.40, -10.0]
     - [ENTRY, 0.0, pow2]
-    - [71.70, 0.0]
-    - [71.95, -6.0]
-    - [79.30, -6.0]
-    - [HIT, 0.0, pow2]
-    - [90.60, 0.0]
-    - [90.75, -4.0]
-    - [92.85, -4.0]
-    - [93.10, 0.0]
-    - [97.45, 0.0]
-    - [97.60, -5.0]
-    - [100.20, -5.0]
-    - [100.45, 0.0]
-  dip_db: 2.5
+  dip_db: 2.0
   dialogue_rms_db: -20
   dialogue_over_music:
-    - [ENTRY, 10.0]             # opening: the voice leads, the band barely there
-    - [HIT, 5.0]
-    - [null, 3.0]
+    - [ENTRY, 5.0]
+    - [null, 2.0]
   sfx_stem: scan/main/stems/htdemucs/clip_audio/drums.wav
   sfx_ref: [HIT, SONG_END]
-  sfx_db: -12
+  sfx_db: -9
   lufs: -14
   true_peak: -1
 
