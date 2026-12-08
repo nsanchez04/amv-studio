@@ -40,6 +40,16 @@ script), run `bash scripts/setup_env.sh` in the background and continue with Dri
 - Lyrics in the section: `python -m amv align <song.wav> <lyrics.md> work/amvNN/align --from A --to B`; check
   `lyrics_spec_*.png` (word lines on the syllable onsets) and the reported file-vs-sung differences.
 
+## 2b. Story read (before choosing any shot): CLAUDE.md "Story first"
+- If `clips/<clip-slug>.md` exists, read it. Otherwise write it: identify the anime, arc/episode and characters
+  (from the transcript, the scene contact sheets and what you know of the show; say when you're unsure), where the
+  scene sits in the storyline, and a beat map in clip time (setup, dialogue lines with speaker and time, rising
+  tension, turning point, climax, aftermath; intensity of each; scene cuts). Upload it to Drive Clip notes
+  (`create_file`, parentId 1tA0BZ10RSr_2tQCETLs7yBd8dWv4-as6) and commit it.
+- Song: pick by the scene's pacing and story (high-intensity fights: Hanging by a Thread or Cassette). Read or write
+  `songs/<Song>-map.md` (build, climax/drop, fills, release, usable windows) and line the song's build/drop/release
+  up with the story's rising tension/turning point/aftermath. Keep every cut in episode order.
+
 ## 3. Design → spec
 Copy `specs/amv05_shine.yaml` as the template (keys documented in `specs/README.md`). Decide, following CLAUDE.md:
 story order, calm build → drop on a strong cut, dialogue lines with audio for every visible mouth, collage on the

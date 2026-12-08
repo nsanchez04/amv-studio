@@ -26,6 +26,26 @@ TikTok as a **zoomed 9:16 MP4**. Five AMVs are done and approved (guides in `gui
 - No on-screen text unless it's lyrics or dialogue captions. No branding in the video.
 - Keep the repo private; never commit secrets, tokens or the user's media (`work/` is git-ignored).
 
+## Story first: know the clip's story before cutting it (from the user, after #8)
+Every clip gets a **story read** before any shot is chosen, saved as `clips/<clip-slug>.md` (and uploaded to Drive
+AMV CONTENT/Clip notes, folder id 1tA0BZ10RSr_2tQCETLs7yBd8dWv4-as6). Reuse it if it already exists.
+- **Who and where:** the anime, arc/season/episode, the characters on screen (names, sides, what they want), and
+  where this scene sits in the storyline: what happened just before, what's at stake, how it ends.
+- **Beat map in clip time, in order:** setup / dialogue lines (who says what, with times) / rising tension /
+  turning point / climax / aftermath. Mark each beat's intensity (calm, building, peak) and its source scene cuts.
+- **Chronological order is a rule:** cuts follow the order things happen in the episode. Never pull a fight shot
+  from minutes earlier into a later moment; the story has to make sense to someone who knows the show.
+- **The opening framing shots** (the dialogue and setup before the song takes over) come from the story read:
+  pick the line that sets up the stakes, from the right point in the scene.
+- **Long clips:** pick the stretch whose pacing fits; don't flatten the whole clip into a montage.
+- **Song ↔ scene:** choose the song by the scene's pacing and story (high-intensity fights → Hanging by a Thread
+  or Cassette), then line the song's own shape up with the story: its build under the rising tension, its
+  climactic moment (the drop) on the story's turning point or biggest hit, its release on the aftermath. Each
+  song has its own build and climax points: keep them in `songs/<Song>-map.md` (from `amv songmap`: sections,
+  landings, fills, where it builds, where it peaks, usable 25-50 s windows) and reuse them.
+- On the plan page, show the story read (who, where in the story, the beat map) next to the song map so the user
+  can check that the moments line up.
+
 ## What the songs mean: read `songs/MEANINGS.md` before planning any edit
 Confirmed with the user (Shine = regret over drug use: looking back at the wasted time, then doing it again).
 Pick footage whose story matches what the song says, put key lyric words on the shots that embody them. The
