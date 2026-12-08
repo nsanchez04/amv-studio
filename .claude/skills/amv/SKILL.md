@@ -18,6 +18,11 @@ run in parallel sessions without colliding; merge to main after approval).
 `python -m amv doctor` → every line OK. If something is missing (a fresh container without the environment setup
 script), run `bash scripts/setup_env.sh` in the background and continue with Drive work meanwhile.
 
+## 0b. Name the chat
+As soon as the anime and song are known: rename this session to `AMV #N - <Anime> x <Song>` (e.g.
+`AMV #8 - Kizumonogatari x Silk`) with `set_session_title` (claude-code-remote; omit nothing). Rename again if the
+clip or song changes.
+
 ## 1. Fetch sources
 - Clip: find it with the Drive connector (`search_files`, `parentId = '1Nc9zVbWFgfbEBG0nVcenZnKCcK_JfIrM'` = AMV
   Clips), then `python -m amv fetch <id> work/amvNN/src/<short>.mp4`. If the user gives a **YouTube link**: YouTube
