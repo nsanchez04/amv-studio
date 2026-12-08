@@ -1,0 +1,215 @@
+# AMV #9 (alt): Bleach: Thousand-Year Blood War - The Calamity (Ichigo's Bankai, the blood chains, vs Yhwach) x
+# "Cassette" (Midnight Coup). Story read: clips/bleach-tybw-calamity-blood-chains-ichigo.md
+# Song map: songs/Cassette-map.md. Build: VER=v1 python -m amv build specs/amv09_cassette.yaml
+# Same story, same cuts in episode order as specs/amv09_hanging.yaml; re-timed to Cassette's shape (#3 window).
+name: Bleach TYBW x Cassette
+number: 9
+anime: "Bleach: Thousand-Year Blood War"
+fps: 24
+workdir: work/amv09
+
+sources:
+  main: src/clip.mp4      # Drive 14SvwLlyIxkMh6LdNteKx-5SjwwcPYNQ4 (VIZ, English dub) -> H.264; subs below the crop; end card 63.19+
+
+song:
+  file: src/Cassette.wav
+  start: SONG0
+  end: SONG_END
+
+vars:
+  SONG0: 49.05          # Yhwach's opening lines over (almost) no song: the band swells in under the crescent
+  ENTRY: 55.05          # beat 1 after the fill (53.70-55.23): the Bankai silhouette appears; "the man must measure" 56.21
+  RIFF: 67.86           # the pre-chorus riff (no singing until 81.80) = the cut to Ichigo's chains flaring
+  HIT: 81.52            # the drop after the drum fill = the Almighty's white impact (clip 44.67)
+  SONG_END: 105.20      # the A-flat7 hit (104.28) rings; fade inside it
+  FADE_ST: 104.40
+
+grades:
+  blood: ["eq=contrast=1.06:saturation=1.04"]
+  ash:   ["eq=contrast=1.08:saturation=0.92:gamma=0.97"]
+
+windows:
+  default: [0, 103, 1920, 873]     # centre 2.2:1; subs at y>=992 are outside
+  high:    [0, 40, 1920, 873]      # higher crop (faces near the top)
+
+shots:
+  # OPENING (offset 49.05): Yhwach's lines, the band swelling in under them
+  - {at: SONG0,  from: 0.00,  grade: blood, win: default, fadein: 0.25, aud: true, note: "Yhwach in red: So it appears at last."}
+  - {at: 51.30,  from: 2.25,  grade: blood, win: default, aud: true, note: "the red crescent: You're finally revealing your Bankai."}
+  # VERSE 1b: the Bankai rises ("the man must measure / make sure / that man's sleep")
+  - {at: ENTRY,  from: 6.90,  grade: blood, win: default, note: "SONG IN: the Bankai silhouette appears"}
+  - {at: 56.66,  from: 8.49,  grade: blood, win: default, note: "flaming feet + flash-cuts ('man must measure')"}
+  - {at: 57.83,  from: 10.99, grade: blood, win: default, note: "the blood chains glow"}
+  - {at: 59.13,  from: 12.74, grade: blood, win: default, note: "black blades"}
+  - {at: 59.97,  from: 15.50, grade: blood, win: default, note: "pink slashes ('make sure')"}
+  - {at: 60.97,  from: 17.50, grade: blood, win: default, punch: 0.04, note: "Ichigo's masked face, red eyes ('that man's sleep')"}
+  - {at: 63.05,  from: 20.50, grade: blood, win: default, note: "wide: Ichigo stands in the chains"}
+  - {at: 64.36,  from: 23.13, grade: blood, win: default, note: "Orihime: Ichigo! (in the gap after 'days')"}
+  - {at: 65.86,  from: 28.72, grade: blood, win: default, note: "Orihime close"}
+  # PRE-CHORUS RIFF (no singing): Yhwach's threat, the Almighty charges (offset 36.87 from the wide)
+  - {at: RIFF,   from: 30.72, grade: blood, win: default, punch: 0.03, note: "RIFF: Ichigo, chains flaring"}
+  - {at: 69.86,  from: 32.99, grade: blood, win: default, note: "wide: lightning, Orihime in front"}
+  - {at: 72.34,  from: 35.47, grade: blood, win: default, note: "Yhwach's feet: Whatever power you may possess"}
+  - {at: 75.85,  from: 38.98, grade: ash, win: default, note: "Yhwach: I will force it to yield before me."}
+  - {at: 79.64,  from: 42.77, grade: blood, win: default, note: "particles, the Almighty's rings (drum fill)"}
+  # CHORUS 1
+  - {at: HIT,    from: 44.65, grade: blood, win: default, punch: 0.06, shake: 10, rgb: 12, aud: true, note: "DROP: the Almighty's white impact ('Fields of us')"}
+  - {at: 84.19,  from: 47.32, speed: 0.6, grade: blood, win: default, note: "the blood chains wrap Ichigo ('arms in the air'; 0.6x frame repeats)"}
+  - {at: 87.52,  from: 49.32, grade: blood, win: default, aud: true, note: "the sword swings ('to dawn a new day')"}
+  # (offset 38.20)
+  - {at: 89.98,  from: 51.78, grade: ash, win: default, note: "Yhwach close: 'I need this power' (Ichigo, off-screen)"}
+  # CHORUS 2
+  - {at: 91.48,  from: 53.28, grade: ash, win: default, note: "Ichigo blackened, sword raised ('Fields of us / arms in the air')"}
+  - {at: 97.53,  from: 59.33, grade: blood, win: high, punch: 0.04, note: "Ichigo's face burns: To protect everyone from you (between 'air' and 'to dawn')"}
+  # ENDING: Yhwach's grin on "to dawn a new DAY" (his new world), frame repeats (0.19 s), fade in the A-flat7 hit
+  - {at: 100.28, from: 62.08, speed: 0.2175, grade: ash, win: default, note: "ending: Yhwach's grin"}
+
+dialogue:
+  file: sep/dialogue_v1.wav        # same stem as the Hanging version (same line windows)
+  chain:
+    source: main
+    roformer_windows: [[22.9, 24.5]]
+    roformer_atten_lim_db: 15
+  pieces:
+    - {from: 0.00,  to: 2.30,  at: "SONG0 + 0.00",  text: "So it appears at last."}
+    - {from: 3.00,  to: 6.05,  at: "SONG0 + 3.00",  text: "You're finally revealing your Bankai."}
+    - {from: 23.22, to: 24.20, at: "23.22 + 41.23", text: "Ichigo!"}
+    - {from: 35.05, to: 38.05, at: "35.05 + 36.87", text: "Whatever power you may possess,"}
+    - {from: 39.12, to: 42.40, at: "39.12 + 36.87", text: "I will force it to yield before me."}
+    - {from: 52.56, to: 54.62, at: "52.56 + 38.20", text: "I need this power"}
+    - {from: 59.40, to: 62.05, at: "59.40 + 38.20", text: "To protect everyone from you."}
+
+captions:
+  - [SONG0 + 0.05, SONG0 + 2.45, "So it appears at last.", Yhwach]
+  - [SONG0 + 3.05, ENTRY - 0.06, "You're finally revealing your Bankai.", Yhwach]
+  - [64.50, 65.80, "Ichigo!", Orihime]
+  - [71.97, 75.30, "Whatever power you may possess,", Yhwach]
+  - [76.05, 79.55, "I will force it to yield before me.", Yhwach]
+  - [90.80, 92.80, "I need this power", Ichigo]
+  - [97.65, 100.25, "To protect everyone from you.", Ichigo]
+
+lyrics:
+  - corner: tl
+    end: 58.90
+    rows: [[[MAN, 56.510, M]], [[MUST, 56.823, S]], [[MEASURE, 57.323, L]]]
+  - corner: br
+    end: 62.45
+    rows: [[[MAKE, 60.602, M]], [[SURE, 61.043, L]]]
+  - corner: tr
+    end: 64.30
+    rows: [[[THAT, 62.655, S], [MAN'S, 62.864, S]], [[SLEEP, 63.526, L]]]
+  - corner: tl
+    end: 83.50
+    rows: [[[FIELDS, 81.802, L]], [[OF, 82.893, S], [US, 82.992, M]]]
+  - corner: br
+    end: 86.90
+    rows: [[[ARMS, 83.572, L]], [[IN, 83.834, S], [THE, 83.961, S], [AIR, 84.641, L]]]
+  - corner: tl
+    end: 90.70
+    rows: [[[TO, 87.281, S], [DAWN, 87.444, L]], [[A, 88.791, S], [NEW, 88.930, M]], [[DAY, 89.330, XL]]]
+  - corner: tr
+    end: 96.70
+    rows: [[[FIELDS, 95.178, L]], [[OF, 95.892, S], [US, 95.990, M]]]
+  - corner: tl
+    end: 99.00
+    rows: [[[ARMS, 96.793, L]], [[IN, 96.973, S], [THE, 97.159, S], [AIR, 97.606, L]]]
+  - corner: tr
+    end: SONG_END + 1
+    rows: [[[TO, 100.471, S], [DAWN, 100.703, L]], [[A, 101.991, S], [NEW, 102.311, M]], [[DAY, 102.566, XL]]]
+
+text:
+  style: tybw                  # amv/styles/tybw.py: TYBW title-card serif, red blade rule, words slash in
+  fonts: {serif: ShipporiMinchoB1-ExtraBold.ttf, caption: ShipporiMinchoB1-Bold.ttf, tag: Rajdhani-SemiBold.ttf}
+  colors: {main: "#F4F1EA", accent: "#D3141C"}
+  sizes: {XL: 150, L: 108, M: 78, S: 54}
+  tracking: 0.14
+  margin: 70
+  lead_frames: 2
+  slash_frames: 4
+  caption: {size: 54, wps: 5.0}
+
+audio:
+  fadein: 0.25
+  fade_out: [FADE_ST, SONG_END]
+  fade_power: 1.4
+  music_db:                     # the band swells in under Yhwach's lines (#3: swell out of the scene), full on the silhouette
+    - [SONG0, -60.0]
+    - [52.60, -60.0]
+    - [53.40, -24.0]
+    - [ENTRY, 0.0, pow2]
+    - [71.70, 0.0]
+    - [71.95, -6.0]
+    - [79.30, -6.0]
+    - [HIT, 0.0, pow2]
+    - [90.60, 0.0]
+    - [90.75, -4.0]
+    - [92.85, -4.0]
+    - [93.10, 0.0]
+    - [97.45, 0.0]
+    - [97.60, -5.0]
+    - [100.20, -5.0]
+    - [100.45, 0.0]
+  dip_db: 2.5
+  dialogue_rms_db: -20
+  dialogue_over_music:
+    - [ENTRY, 14.0]             # opening: the voice leads, the band barely there
+    - [HIT, 5.0]
+    - [null, 3.0]
+  sfx_stem: scan/main/stems/htdemucs/clip_audio/drums.wav
+  sfx_ref: [HIT, SONG_END]
+  sfx_db: -12
+  lufs: -14
+  true_peak: -1
+
+plan:
+  summary: >-
+    Same story, same cuts in episode order, re-timed to Cassette. Yhwach's opening lines play almost dry as the
+    band swells in, and the Bankai silhouette appears on beat 1 after the fill. Verse 1b carries the Bankai rising
+    ("man must measure... make sure... that man's sleep"), and "Ichigo!" sits in the gap after "days". Cassette's
+    pre-chorus riff has NO singing for 14 s, so Yhwach's whole threat plays clean over it while the Almighty charges.
+    The drop (81.52) lands on the Almighty's white impact. Chorus 1 ("fields of us / arms in the air / to dawn a
+    new day") carries the blast, the chains and the swing. Chorus 2 carries Ichigo's answer, placed exactly between
+    "arms in the air" and "to dawn", and Yhwach's grin lands on "to dawn a new DAY", the new world he wants to make.
+    56.2 s.
+  story: >-
+    Bleach TYBW Part 4 "The Calamity", the final battle in Yhwach's palace. Yhwach (the Quincy king, who sees and
+    rewrites the future with The Almighty) has broken Ichigo's Bankai before. Here Ichigo finally releases it again,
+    as blood-red chains around a masked, horned form, while Orihime and Rukia watch. Yhwach steps forward: whatever
+    this power is, he will force it to yield. He strikes with The Almighty; the chains whip around Ichigo, who
+    answers that he needs this power to protect everyone from him. Yhwach grins. Full story read:
+    clips/bleach-tybw-calamity-blood-chains-ichigo.md (also in Drive Clip notes).
+  song_choice: >-
+    Cassette (your pick): a system that grinds everyone down, and the many rising to "dawn a new day". Here the
+    system is Yhwach, the king who forces every power to yield, and the rising is Ichigo's Bankai. Cassette's long
+    instrumental riff before the chorus is the big win: Yhwach's threat plays with no singing under it, and the
+    drop lands on the impact after its drum fill (as on #3). The cost: fewer of the lyrics map onto the scene
+    ("man must measure" vs Hanging's "smile to a gun"), and the chorus is denser, so only two of Ichigo's lines
+    fit (the "to finally do what must be done" half is cut; no mouth is visible there). Alternative: Hanging by a
+    Thread (plan v1, 59.6 s).
+  lineup:
+    - ["0.00–6.00", "SETUP: Yhwach: So it appears at last / You're finally revealing your Bankai", "49.05–55.05", "end of verse 1a; the band swells in from -60 dB under the voice"]
+    - ["6.90–21.83", "RISING: the Bankai rises, chains, blades, masked face, Ichigo stands", "55.05–64.36", "verse 1b: the man must measure / make sure / that man's SLEEP"]
+    - ["23.13–30.72", "Orihime: Ichigo! / Orihime close (Rukia's lines cut)", "64.36–67.86", "gap after 'days' (no singing)"]
+    - ["30.72–44.65", "STAKES: chains flare; Yhwach: Whatever power you may possess, I will force it to yield before me; the Almighty's rings", "67.86–81.52", "PRE-CHORUS RIFF, no singing, drum fill into the drop"]
+    - ["44.67", "TURNING POINT: the Almighty's white impact", "81.52", "THE DROP"]
+    - ["44.67–51.78", "CLIMAX: the blast, chains wrap Ichigo (0.6x), the sword swings", "81.52–89.98", "chorus 1: FIELDS OF US / ARMS IN THE AIR / TO DAWN A NEW DAY"]
+    - ["51.78–59.33", "Ichigo: I need this power; Ichigo blackened, sword raised", "89.98–97.53", "'day' rings; chorus 2: FIELDS OF US / ARMS IN THE AIR"]
+    - ["59.33–62.08", "Ichigo's face burns: To protect everyone from you", "97.53–100.28", "the 2.9 s gap between 'air' and 'to dawn'"]
+    - ["62.08–63.15", "AFTERMATH: Yhwach's grin (frame repeats)", "100.28–105.20", "TO DAWN A NEW DAY, the A-flat7 hit (104.28) rings, fade"]
+  text_style: >-
+    TYBW title cards: stark off-white serif caps (Shippori Mincho B1), wide tracking, a thin blood-red blade rule
+    beside each block. Each word SLASHES in: for 4 frames it's cut along a diagonal, the halves sliding together
+    with a red edge, then it sits clean. Small, on the edges, a different corner per line. Dialogue captions
+    bottom-left with the speaker in small red caps (YHWACH / ORIHIME / ICHIGO), typed word by word. No kanji this
+    time.
+  ending: >-
+    Ichigo's face burning red on "To protect everyone from you", then Yhwach's grin on "to dawn a new DAY" (frame
+    repeats, 0.19 s each, no freeze); the A-flat7 hit at 104.28 rings and the song fades inside it. The story's own last beat, an
+    image with motion, no title card.
+  questions:
+    - "Which do you prefer: this Cassette cut (56.2 s) or the Hanging by a Thread plan (59.6 s)?"
+    - "Final file name: 'Bleach Thousand-Year Blood War x Cassette.mp4' (or 'Bleach TYBW x ...')?"
+    - "Ending on Yhwach's grin over 'to dawn a new DAY' (his new world, dread). The alternative is Ichigo's burning face on DAY, but it has to play before the grin to keep the episode order. OK?"
+
+output:
+  final_name: "Bleach Thousand-Year Blood War x Cassette.mp4"
