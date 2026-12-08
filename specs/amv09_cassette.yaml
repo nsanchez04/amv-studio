@@ -85,9 +85,9 @@ shots:
   - {at: 100.470, src: getsuga, from: 69.88, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, note: "...TENSHO! (the leap, the scream; 'to dawn a new DAY')"}
   # the blast on the A-flat7 hit, the sphere on the last hit, the crater as the bend settles
   - {at: GTEN,   src: getsuga, from: 74.00, grade: blood, win: gtop, flash: white, flash_d: 0.15, punch: 0.06, shake: 10, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 3}, note: "the Getsugatensho's white blast"}
-  - {at: 105.580, src: getsuga, from: 79.40, grade: blood, win: gtop, note: "the blast front"}
-  - {at: 106.130, src: getsuga, from: 81.00, grade: blood, win: gtop, punch: 0.05, note: "the yellow sphere (last hit)"}
-  - {at: 106.750, src: getsuga, from: 82.30, grade: blood, win: gtop, note: "ending: the crater"}
+  - {at: 105.580, src: getsuga, from: 77.25, grade: blood, win: gtop, note: "the two fighters in the purple light"}
+  - {at: 106.130, src: getsuga, from: 80.95, grade: blood, win: gtop, punch: 0.05, note: "the yellow burst (last hit)"}
+  - {at: 106.750, src: getsuga, from: 81.70, grade: blood, win: gtop, note: "ending: the debris and the crater"}
 
 dialogue:
   file: sep/dialogue_v1.wav        # same stem as the Hanging version (same line windows)
