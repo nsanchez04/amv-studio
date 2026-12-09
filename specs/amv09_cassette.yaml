@@ -9,7 +9,7 @@
 #     voice onsets; 45-47 s re-cut; dialogue: DeepFilterNet capped (no gate), natural tails, no compressor.
 name: Bleach TYBW x Cassette
 number: 9
-anime: "Bleach: Thousand-Year Blood War"
+anime: "Bleach"                # final name confirmed by the user: "Bleach x Cassette.mp4"
 fps: 24
 workdir: work/amv09
 
@@ -219,4 +219,4 @@ plan:
     - "Ending on Yhwach's grin over 'to dawn a new DAY' (his new world, dread). The alternative is Ichigo's burning face on DAY, but it has to play before the grin to keep the episode order. OK?"
 
 output:
-  final_name: "Bleach Thousand-Year Blood War x Cassette.mp4"
+  final_name: "Bleach x Cassette.mp4"
