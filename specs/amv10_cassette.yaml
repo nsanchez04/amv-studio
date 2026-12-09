@@ -40,15 +40,15 @@ shots:
   win: default
   note: 'BUILD: clean aiming, no kill (55.05-56.70 src)'
 - at: 70.343
-  from: 68.909
+  from: 68.755
   grade: calm
   win: default
-  note: 'BUILD: clean aiming, no kill (68.91-70.56 src)'
+  note: 'BUILD: clean aiming, no kill (68.75-70.41 src)'
 - at: 71.998
-  from: 90.115
+  from: 89.925
   grade: calm
   win: default
-  note: 'BUILD: clean aiming, no kill (90.11-91.77 src)'
+  note: 'BUILD: clean aiming, no kill (89.92-91.58 src)'
 - at: 73.653
   from: 156.545
   grade: calm
@@ -221,7 +221,7 @@ lyrics:
     - - AIR
       - 97.606
       - L
-- corner: ml
+- corner: mr
   end: SONG_END + 1
   rows:
   - - - TO

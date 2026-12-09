@@ -13,7 +13,7 @@ SONGS = {
     dict(corner='tl', end=90.70, rows=[[['TO', 87.281, 'S'], ['DAWN', 87.444, 'L']], [['A', 88.791, 'S'], ['NEW', 88.930, 'M']], [['DAY', 89.330, 'XL']]]),
     dict(corner='tr', end=96.70, rows=[[['FIELDS', 95.178, 'L']], [['OF', 95.892, 'S'], ['US', 95.990, 'M']]]),
     dict(corner='tl', end=99.00, rows=[[['ARMS', 96.793, 'L']], [['IN', 96.973, 'S'], ['THE', 97.159, 'S'], ['AIR', 97.606, 'L']]]),
-    dict(corner='ml', end='SONG_END + 1', rows=[[['TO', 100.471, 'S'], ['DAWN', 100.703, 'L']], [['A', 101.991, 'S'], ['NEW', 102.311, 'M']], [['DAY', 102.566, 'XL']]]),
+    dict(corner='mr', end='SONG_END + 1', rows=[[['TO', 100.471, 'S'], ['DAWN', 100.703, 'L']], [['A', 101.991, 'S'], ['NEW', 102.311, 'M']], [['DAY', 102.566, 'XL']]]),
    ]),
  'hanging': dict(title='Hanging by a Thread', file='Hanging by a Thread.wav', start=54.36, drop=70.38, end=91.30, fade=[89.20, 91.30],
    lyrics=[
@@ -24,7 +24,7 @@ SONGS = {
     dict(corner='tr', end=75.70, rows=[[['FLOAT', 72.914, 'L']], [['ALONG', 73.105, 'M']], [['THROUGH', 73.961, 'S']], [['INFINITY', 74.107, 'L']]]),
     dict(corner='tl', end=77.05, rows=[[['FLOAT', 75.824, 'L']], [['ALONG', 76.289, 'M']]]),
     dict(corner='tr', end=80.60, rows=[[['THROUGH', 78.170, 'S'], ['THE', 78.333, 'S']], [['ENDLESS', 78.699, 'M']], [['SEA', 79.494, 'XL']]]),
-    dict(corner='ml', end='SONG_END + 1', rows=[[['AND', 83.376, 'S'], ['I', 84.800, 'S']], [['RETURN', 85.850, 'L']], [['TO', 87.950, 'S'], ['BE', 88.300, 'M']]]),
+    dict(corner='mr', end='SONG_END + 1', rows=[[['AND', 83.376, 'S'], ['I', 84.800, 'S']], [['RETURN', 85.850, 'L']], [['TO', 87.950, 'S'], ['BE', 88.300, 'M']]]),
    ]),
  'silk': dict(title='Silk', file='Silk.wav', start=26.70, drop=42.96, end=68.88, fade=[67.40, 68.88],
    lyrics=[
@@ -38,7 +38,7 @@ SONGS = {
     dict(corner='tr', end=58.40, rows=[[['HERE’S', 55.978, 'S'], ['TO', 56.350, 'S'], ['THE', 56.420, 'S']], [['HEART', 56.495, 'L']]]),
     dict(corner='tl', end=61.20, rows=[[['MARROW', 58.858, 'L']], [['AND', 59.288, 'S'], ['BONE', 59.468, 'M']]]),
     dict(corner='tr', end=63.90, rows=[[['IT’S', 61.701, 'S'], ['ALL', 61.800, 'S'], ['THAT', 61.986, 'S']], [['REMAINS', 62.201, 'L']]]),
-    dict(corner='ml', end='SONG_END + 1', rows=[[['FALLING', 64.680, 'M']], [['THROUGH', 65.226, 'S'], ['THE', 65.591, 'S']], [['SILK', 66.096, 'L'], ['WEB', 66.305, 'S'], ['LIE', 66.671, 'M']]]),
+    dict(corner='mr', end='SONG_END + 1', rows=[[['FALLING', 64.680, 'M']], [['THROUGH', 65.226, 'S'], ['THE', 65.591, 'S']], [['SILK', 66.096, 'L'], ['WEB', 66.305, 'S'], ['LIE', 66.671, 'M']]]),
    ]),
 }
 HALF = 0.5 / (30000 / 1001)

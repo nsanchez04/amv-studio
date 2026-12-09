@@ -45,20 +45,30 @@ shots:
   win: default
   note: 'BUILD: clean aiming, no kill (54.61-56.70 src)'
 - at: 57.938
-  from: 68.471
+  from: 69.015
   grade: calm
   win: default
-  note: 'BUILD: clean aiming, no kill (68.47-70.56 src)'
-- at: 60.032
-  from: 89.677
+  note: 'BUILD: clean aiming, no kill (69.02-70.41 src)'
+- at: 59.334
+  from: 90.185
   grade: calm
   win: default
-  note: 'BUILD: clean aiming, no kill (89.68-91.77 src)'
-- at: 62.125
+  note: 'BUILD: clean aiming, no kill (90.19-91.58 src)'
+- at: 60.729
+  from: 127.09
+  grade: calm
+  win: default
+  note: 'BUILD: clean aiming, no kill (127.09-127.79 src)'
+- at: 61.427
   from: 156.107
   grade: calm
   win: default
   note: 'BUILD: clean aiming, no kill (156.11-158.20 src)'
+- at: 63.52
+  from: 177.907
+  grade: calm
+  win: default
+  note: 'BUILD: clean aiming, no kill (177.91-178.61 src)'
 - at: 64.218
   from: 189.352
   grade: calm
@@ -251,7 +261,7 @@ lyrics:
   - - - SEA
       - 79.494
       - XL
-- corner: ml
+- corner: mr
   end: SONG_END + 1
   rows:
   - - - AND

@@ -35,25 +35,35 @@ shots:
   note: 'BUILD: clean aiming, no kill (17.10-17.83 src)'
   fadein: 0.15
 - at: 27.427
+  from: 20.273
+  grade: calm
+  win: default
+  note: 'BUILD: clean aiming, no kill (20.27-21.00 src)'
+- at: 28.154
   from: 54.518
   grade: calm
   win: default
   note: 'BUILD: clean aiming, no kill (54.52-56.70 src)'
-- at: 29.609
-  from: 68.382
+- at: 30.336
+  from: 68.956
   grade: calm
   win: default
-  note: 'BUILD: clean aiming, no kill (68.38-70.56 src)'
+  note: 'BUILD: clean aiming, no kill (68.96-70.41 src)'
 - at: 31.79
-  from: 89.588
+  from: 90.126
   grade: calm
   win: default
-  note: 'BUILD: clean aiming, no kill (89.59-91.77 src)'
-- at: 33.972
+  note: 'BUILD: clean aiming, no kill (90.13-91.58 src)'
+- at: 33.245
   from: 156.018
   grade: calm
   win: default
   note: 'BUILD: clean aiming, no kill (156.02-158.20 src)'
+- at: 35.426
+  from: 177.878
+  grade: calm
+  win: default
+  note: 'BUILD: clean aiming, no kill (177.88-178.60 src)'
 - at: 36.154
   from: 189.323
   grade: calm
@@ -320,7 +330,7 @@ lyrics:
   - - - REMAINS
       - 62.201
       - L
-- corner: ml
+- corner: mr
   end: SONG_END + 1
   rows:
   - - - FALLING
