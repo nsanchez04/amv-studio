@@ -177,7 +177,8 @@ class Build:
                            capture_output=True, text=True).stderr
         j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
         L.ff('-i', raw, '-af', f"loudnorm=I={I}:TP={TP}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
-             f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000",
+             f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000,"
+             f"alimiter=limit={10 ** ((TP - 0.8) / 20):.4f}:attack=2:release=60:level=false",   # loudnorm alone can overshoot TP
              '-c:a', 'pcm_s24le', f"{self.out}/{name}.wav")
         print(name, 'input', j['input_i'], 'LUFS ->', I)
 
