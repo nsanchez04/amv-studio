@@ -61,7 +61,7 @@ same file is in AMV CONTENT/Lyrics/Song meanings.md (Drive) and in the shorts-st
 | Waterfall | Slow, atmospheric, moody, emotional chorus | Sad, quiet, reflective |
 
 Used so far: #1 Kizumonogatari × Hanging by a Thread · #2 DARLING in the FRANXX × Waterfall · #3 Demon Slayer ×
-Cassette · #4 Neon Genesis Evangelion × Silk · #5 Cyberpunk: Edgerunners 2 × Shine.
+Cassette · #4 Neon Genesis Evangelion × Silk · #5 Cyberpunk: Edgerunners 2 × Shine · #9 Bleach TYBW × Cassette.
 Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wrong ("on my face" is sung
 "IN my face" in Shine): trust what is sung, `amv align` reports the differences.
 
@@ -76,11 +76,17 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
 - Song entry (#3): bring the song in on a musical event (e.g. the pre-chorus riff) **exactly on a real picture cut**
   (not on frames that still belong to the previous movement), swelling out of the scene's own audio (curved fade +
   low-pass sweep over ~2 bars). Keep the original audio fully until then.
-- Dialogue-led sections (#5): the band's song clearly behind the voices (≈ −10 dB), swelling into the drop.
+- Dialogue-led sections (#5): the band's song clearly behind the voices, swelling into the drop. **Don't duck it**
+  (#9: −6 dB dips and a near-silent opening made the song "disappear"): carve the speech band + a 2 dB dip only.
+- **The drop needs a bang (#9):** if the scene is mostly talk, bring in the same fight's next clip (same anime,
+  episode order) for after the drop and keep the original clip for the build. No lyrics before the drop when the
+  build is dialogue-led.
   Transitions inside a dialogue section: soft dissolves, not jump cuts.
 - Collages of close-ups (#5): hard cuts on the song's **8th-note grid** (quarter/eighth mix, ~0.28–0.56 s per
   shot), no talking mouths.
-- **Endings:** end on the music's real ending point (a final hit or a note ringing out), the fade inside it (#3).
+- **Endings:** (#9) run to the music's real end (after the final hits and the guitar bend, as the next section
+  enters) with a long fade (~5 s) of the song and the last yell together, staying on the last strong clip.
+  End on the music's real ending point (a final hit or a note ringing out), the fade inside it (#3).
   End on a strong image with its own motion (an eye with flames rising) rather than a black title card, which read
   as corny (#5). Don't leave empty dark shots at the end (#2).
 - Holding a shot longer than the footage: frame-repeat slowdowns, with the line time-stretched (atempo, pitch kept)
@@ -90,6 +96,8 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
 - Prefer the **HD episode** over YouTube clips (no burned-in subs/watermarks, more footage). Remux episode MP4s
   before seeking. A fan compilation can work if its watermark sits outside the 2.2:1 crop and you avoid its end card
   and the uploader's flash-cuts. (#2, #3)
+- VIZ uploads (#9): a Subscribe end card after the story; burned-in subs sit below the crop on some uploads and
+  INSIDE it on others (check each clip; `amv scan` reports y).
 - Burned-in subtitles can be at the **top as well as the bottom**: crop every shot with its own source window
   (`win`). `amv scan` finds them; `amv qa` checks every window. (#5)
 - **Seek rule:** ffmpeg lands on the first frame at or after `-ss`. Start a shot **half a frame early** after a
@@ -109,6 +117,10 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
   made an audible hole). Where a **sung insert song** sits under a line: **BS-RoFormer** for that window →
   DeepFilterNet with `atten_lim_db=15`; level-match each line separately; don't extend a piece across a pause.
   `amv dialogue` does this. Verify by transcribing the **final mix** with Whisper (`amv qa`).
+- **No gate, no squash (#9):** DeepFilterNet at full strength works like a noise gate (digital silence between
+  words, hard stop after the last word). Cap it (`chain.df_atten_lim_db: 14`), give each line a natural tail
+  (`chain.tail` + `audio.dialogue_tail` ≈ 0.55 s), and no compressor on the dialogue bus (`dialogue_fx` = light EQ).
+- **Place lines on the voice envelope, not Whisper's word times** (#9: up to 0.7 s early on a dub line).
 - Master **−14 LUFS, −1 dBTP** (two-pass loudnorm).
 - Demucs stems are **44.1 kHz** while the songs are **48 kHz**: index stems with their own sample rate. Lead
   guitars leak into the vocal stem (an "instrumental" outro may look sung). (#4)
@@ -143,8 +155,8 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
 - `amv/analyze/` `songmap.py` (sections, landings/drop, fills, 8th grid), `align.py` (lyrics), `clipscan.py`
   (cuts, burned-in subs, transcript, contact sheets, sung insert detection).
 - `amv/dialogue.py` dialogue chain · `amv/qa.py` automatic QA · `amv/plan.py` plan page · `amv/drive.py` Drive ids.
-- `amv/styles/` text styles (`hud` = #5). Older looks are in `legacy/build_amv0*.py` (port when reused).
-- `guides/` the per-AMV guides (#1–#5) and `youtube-download.md`. `legacy/` the original build scripts.
+- `amv/styles/` text styles (`hud` = #5, `tybw` = #9 Bleach title cards). Older looks are in `legacy/build_amv0*.py` (port when reused).
+- `guides/` the per-AMV guides (#1–#5, #9) and `youtube-download.md`. `legacy/` the original build scripts.
 - `scripts/setup_env.sh` installs everything (the cloud environment runs the same steps).
 
 ## Commands
