@@ -123,12 +123,13 @@ class Build:
         dsrc = SP.path(sp, D['file']) if pieces else None
         dlg = np.zeros_like(song); speech = np.zeros(n, np.float32)
         for p in pieces:
-            tempo = p.get('tempo', 1.0); dur = (p['to'] - p['from']) / tempo
-            x = self.load(dsrc, p['from'], dur, tempo) * self.ramp(int(round(dur * SR)), int(0.05 * SR))
+            tempo = p.get('tempo', 1.0); tail = A.get('dialogue_tail', 0.0)
+            dur = (p['to'] - p['from']) / tempo + tail          # the tail lets the line ring out (the stem fades it)
+            x = self.load(dsrc, p['from'], dur, tempo) * self.ramp(int(round(dur * SR)), int(0.05 * SR) if not tail else int(0.01 * SR))
             x *= 10 ** ((A.get('dialogue_rms_db', -20) - self.rms_db(x)) / 20)
             i0 = int(round(self.S(p['at']) * SR)); m = min(len(x), n - i0)
             dlg[i0:i0 + m] += x[:m]; speech[i0:i0 + m] = 1
-        k = int(0.08 * SR); sm = np.convolve(speech, np.ones(k) / k, mode='same')[:, None]
+        k = int(A.get('dip_smooth', 0.08) * SR); sm = np.convolve(speech, np.ones(k) / k, mode='same')[:, None]
         g = (10 ** ((self.music_db(t) - A.get('dip_db', 2.5) * sm[:, 0]) / 20)).astype(np.float32)[:, None]
         mus = (song * (1 - sm) + carved * sm) * g
         ref = A.get('sfx_ref') or [self.s0, self.s1]
@@ -148,7 +149,8 @@ class Build:
                 want = self.rms_db(mus[i0:i1]) + target
                 if self.rms_db(mus[i0:i1]) < -40:          # (almost) no music under the line: keep its normal level
                     want = max(want, A.get('dialogue_rms_db', -20))
-                dlg[i0:i1] *= 10 ** ((want - self.rms_db(dlg[i0:i1])) / 20)
+                i2 = min(n, i1 + int(round(A.get('dialogue_tail', 0.0) * SR)))
+                dlg[i0:i2] *= 10 ** ((want - self.rms_db(dlg[i0:i1])) / 20)
         sf.write(f"{self.out}/dlg_final.wav", dlg, SR, subtype="FLOAT")
         # shot sfx: fx aud = {stem: path relative to workdir, db: level vs music ref (default -11)}
         sfx = np.zeros_like(song)

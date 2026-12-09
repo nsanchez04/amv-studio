@@ -4,6 +4,9 @@
 # v1: original clip only. v2 (user): the fight after the drop from the Getsugatensho clip (the next scene: the
 #     build stays on the original clip), and the song stays up under the voices (no deep ducks).
 # v3 (user): end on the TENSHO clip; the scream fades out with the song (no blast/crater after it).
+# v4 (user): end at 107.55 (after the last hits + the guitar bend, as verse 2 enters) with a long fade of song + scream;
+#     no lyrics before the drop; Rukia's lines added (real dialogue building to the fight); captions on the real
+#     voice onsets; 45-47 s re-cut; dialogue: DeepFilterNet capped (no gate), natural tails, no compressor.
 name: Bleach TYBW x Cassette
 number: 9
 anime: "Bleach: Thousand-Year Blood War"
@@ -24,8 +27,8 @@ vars:
   ENTRY: 55.05          # beat 1 after the fill (53.70-55.23): the Bankai silhouette appears; "the man must measure" 56.21
   RIFF: 67.86           # the pre-chorus riff (no singing until 81.80) = the cut to Ichigo's chains flaring
   HIT: 81.52            # the drop after the drum fill = the Almighty's white impact (clip 44.67)
-  SONG_END: 104.25      # v3: end on the TENSHO scream, inside the held 'DAY' (just before the A-flat7 hit)
-  FADE_ST: 102.65       # the scream and the song fade out together after 'DAY' (102.57)
+  SONG_END: 107.55      # after the last hits and the guitar's A-flat bend, as verse 2 enters (107.59)
+  FADE_ST: 102.70       # a long, slow fade of the song + the TENSHO scream from after 'DAY' (102.57)
 
 grades:
   blood: ["eq=contrast=1.06:saturation=1.04"]
@@ -48,18 +51,15 @@ shots:
   - {at: 59.97,  from: 15.50, grade: blood, win: default, note: "pink slashes ('make sure')"}
   - {at: 60.97,  from: 17.50, grade: blood, win: default, punch: 0.04, note: "Ichigo's masked face, red eyes ('that man's sleep')"}
   - {at: 63.05,  from: 20.50, grade: blood, win: default, note: "wide: Ichigo stands in the chains"}
-  - {at: 64.36,  from: 23.13, grade: blood, win: default, note: "Orihime: Ichigo! (in the gap after 'days')"}
-  - {at: 65.86,  from: 28.72, grade: blood, win: default, note: "Orihime close"}
-  # PRE-CHORUS RIFF (no sung words): Yhwach's threat, the Almighty, Ichigo's answer, the grin (original clip, in order)
-  - {at: RIFF,   from: 30.72, grade: blood, win: default, punch: 0.03, note: "RIFF: Ichigo, chains flaring"}
-  - {at: 68.66,  from: 34.66, grade: blood, win: default, note: "wide: lightning (Yhwach starts: Whatever power...)"}
-  - {at: 69.47,  from: 35.47, grade: blood, win: default, note: "Yhwach's feet: ...you may possess"}
-  - {at: 71.95,  from: 39.10, grade: ash, win: default, note: "Yhwach: I will force it to yield before me."}
-  - {at: 75.30,  from: 43.90, grade: blood, win: default, note: "the Almighty's rings"}
-  - {at: 76.05,  from: 44.65, grade: blood, win: default, punch: 0.04, note: "the Almighty's white impact (in the build)"}
-  - {at: 77.00,  from: 47.32, grade: blood, win: default, note: "the blood chains wrap Ichigo"}
-  - {at: 77.96,  from: 59.33, grade: blood, win: high, note: "Ichigo's face burns: To protect everyone from you"}
-  - {at: 80.71,  from: 62.08, grade: ash, win: default, note: "Yhwach's grin, into the fill"}
+  - {at: 64.36,  from: 23.13, grade: blood, win: default, note: "Orihime: Ichigo! / Rukia (off): I see."}
+  - {at: 66.84,  from: 25.59, grade: blood, win: default, note: "Rukia: So this is what your Zangetsu is like."}
+  # PRE-CHORUS RIFF (no sung words): Yhwach's threat, the Almighty, Ichigo's answer (original clip, in order)
+  - {at: 69.97,  from: 34.97, grade: blood, win: default, note: "wide: lightning"}
+  - {at: 70.47,  from: 35.47, grade: blood, win: default, note: "Yhwach's feet: Whatever power you may possess,"}
+  - {at: 73.98,  from: 39.00, grade: ash, win: default, note: "Yhwach: I will force it to yield before me."}
+  - {at: 77.43,  from: 44.65, grade: blood, win: default, punch: 0.04, note: "the Almighty's white impact (in the build)"}
+  - {at: 78.28,  from: 47.32, grade: blood, win: default, note: "the blood chains wrap Ichigo"}
+  - {at: 78.77,  from: 59.33, grade: blood, win: high, note: "Ichigo's face burns: To protect everyone from you (ends on the drop)"}
   # DROP: the Getsugatensho fight (its own clip, in order), chorus 1 cut on the beat (0.414 s)
   - {at: 81.520, src: getsuga, from: 0.40, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, flash: white, flash_d: 0.12, punch: 0.07, shake: 12, rgb: 14, note: "DROP: white burst, red beams"}
   - {at: 81.934, src: getsuga, from: 1.00, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "red beams"}
@@ -75,49 +75,47 @@ shots:
   - {at: 90.214, src: getsuga, from: 24.00, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "Ichigo charges"}
   # the breath between the choruses: Yhwach's blue Almighty clash, real time
   - {at: 91.580, src: getsuga, from: 28.25, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "the blue clash"}
-  # CHORUS 2: the shadows, Ichigo's dash
-  - {at: 95.180, src: getsuga, from: 36.30, grade: blood, win: gtop, note: "Yhwach in shadow ('Fields of us')"}
-  - {at: 96.008, src: getsuga, from: 39.00, grade: blood, win: gtop, note: "the Quincy shadows"}
+  - {at: 93.240, src: getsuga, from: 33.60, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/drums.wav, gain_db: 0}, note: "the blue explosion breaks apart"}
+  # CHORUS 2: Ichigo through the shadows, the dash
+  - {at: 95.180, src: getsuga, from: 39.30, grade: blood, win: gtop, note: "Ichigo among the Quincy shadows ('Fields of us')"}
+  - {at: 96.008, src: getsuga, from: 40.80, grade: blood, win: gtop, rgb: 10, note: "the red slash"}
   - {at: 96.835, src: getsuga, from: 48.00, grade: blood, win: gtop, rgb: 10, note: "Ichigo through the shadows ('arms in the air')"}
   - {at: 97.663, src: getsuga, from: 52.00, grade: blood, win: gtop, note: "red blade"}
   - {at: 98.490, src: getsuga, from: 54.60, grade: blood, win: gtop, note: "the blue-light dash"}
   - {at: 98.950, src: getsuga, from: 60.45, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, note: "Ichigo: Getsuga..."}
-  - {at: 100.470, src: getsuga, from: 69.88, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, fadeout: 0.8, note: "...TENSHO! (the leap, the scream; 'to dawn a new DAY'): ending, the scream and the song fade out together"}
-
+  - {at: 100.470, src: getsuga, from: 69.88, grade: blood, win: gtop, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, note: "...TENSHO! (the leap, the scream; 'to dawn a new DAY')"}
+  - {at: 102.090, src: getsuga, from: 71.50, speed: 0.4487, grade: blood, win: gtop, fadeout: 1.6, aud: {stem: scan/getsuga/stems/htdemucs/clip_audio/vocals.wav, gain_db: 9}, note: "ending: the screaming close-up (frame repeats, 0.09 s), fading with the song to 107.55"}
 dialogue:
-  file: sep/dialogue_v1.wav        # same stem as the Hanging version (same line windows)
+  file: sep/dialogue_v4.wav        # v4: capped DF + tails, Rukia lines
   chain:
     source: main
     roformer_windows: [[22.9, 24.5]]
     roformer_atten_lim_db: 15
-  pieces:
+    df_atten_lim_db: 14          # v4: cap DeepFilterNet (full strength = a gate: digital silence between words)
+    tail: 0.55                   # v4: each line rings out and fades (was cut 50 ms after the last word)
+  pieces:                       # v4: placed on the real voice onsets (stem envelope), not Whisper's word times
     - {from: 0.00,  to: 2.30,  at: "SONG0 + 0.00",  text: "So it appears at last."}
     - {from: 3.00,  to: 6.05,  at: "SONG0 + 3.00",  text: "You're finally revealing your Bankai."}
-    - {from: 23.22, to: 24.20, at: "23.22 + 41.23", text: "Ichigo!"}
-    - {from: 35.05, to: 38.00, at: "35.05 + 34.00", text: "Whatever power you may possess,"}
-    - {from: 39.12, to: 42.40, at: "39.12 + 32.85", text: "I will force it to yield before me."}
-    - {from: 59.40, to: 62.05, at: "59.40 + 18.63", text: "To protect everyone from you."}
+    - {from: 23.22, to: 24.40, at: "23.22 + 41.23", text: "Ichigo!"}
+    - {from: 24.80, to: 25.55, at: "24.80 + 41.23", text: "I see."}
+    - {from: 26.00, to: 28.55, at: "26.00 + 41.23", text: "So this is what your Zangetsu is like."}
+    - {from: 35.75, to: 38.10, at: "35.75 + 35.00", text: "Whatever power you may possess,"}
+    - {from: 39.45, to: 42.40, at: "39.45 + 34.98", text: "I will force it to yield before me."}
+    - {from: 59.40, to: 62.05, at: "59.40 + 19.44", text: "To protect everyone from you."}
 
-captions:
+captions:                       # v4: on at the real voice onset
   - [SONG0 + 0.05, SONG0 + 2.45, "So it appears at last.", Yhwach]
   - [SONG0 + 3.05, ENTRY - 0.06, "You're finally revealing your Bankai.", Yhwach]
-  - [64.50, 65.80, "Ichigo!", Orihime]
-  - [69.12, 71.85, "Whatever power you may possess,", Yhwach]
-  - [72.00, 75.25, "I will force it to yield before me.", Yhwach]
-  - [78.03, 80.65, "To protect everyone from you.", Ichigo]
+  - [64.60, 65.80, "Ichigo!", Orihime]
+  - [66.12, 66.82, "I see.", Rukia]
+  - [67.33, 69.90, "So this is what your Zangetsu is like.", Rukia]
+  - [70.84, 73.35, "Whatever power you may possess,", Yhwach]
+  - [74.52, 77.38, "I will force it to yield before me.", Yhwach]
+  - [78.90, 81.47, "To protect everyone from you.", Ichigo]
   - [99.48, 100.42, "Getsuga...", Ichigo]
-  - [101.05, 103.90, "...Tensho!", Ichigo]
+  - [101.05, 104.20, "...Tensho!", Ichigo]
 
 lyrics:
-  - corner: tl
-    end: 58.90
-    rows: [[[MAN, 56.510, M]], [[MUST, 56.823, S]], [[MEASURE, 57.323, L]]]
-  - corner: br
-    end: 62.45
-    rows: [[[MAKE, 60.602, M]], [[SURE, 61.043, L]]]
-  - corner: tr
-    end: 64.30
-    rows: [[[THAT, 62.655, S], [MAN'S, 62.864, S]], [[SLEEP, 63.526, L]]]
   - corner: tl
     end: 83.50
     rows: [[[FIELDS, 81.802, L]], [[OF, 82.893, S], [US, 82.992, M]]]
@@ -151,13 +149,16 @@ text:
 audio:
   fadein: 0.04
   fade_out: [FADE_ST, SONG_END]
-  fade_power: 1.4
+  fade_power: 0.9             # v4: slow at first, the last hits still heard
   music_db:                     # v2: the song stays up under the voices (user: it disappeared too much in v1)
     - [SONG0, -10.0]
     - [53.40, -10.0]
     - [ENTRY, 0.0, pow2]
   dip_db: 2.0
+  dip_smooth: 0.30             # v4: the small dip eases in/out (no sudden change after a line)
+  dialogue_tail: 0.55          # v4: lines ring out (matches dialogue.chain.tail)
   dialogue_rms_db: -20
+  dialogue_fx: "equalizer=f=3000:t=q:w=1:g=1.5"   # v4: no compressor (it made every word equally loud)
   dialogue_over_music:
     - [ENTRY, 5.0]
     - [null, 2.0]

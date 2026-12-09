@@ -81,7 +81,8 @@ def wiped(raw, rsr, enh, esr, thresh=15.0):
     return [round(float(i) * 0.05, 2) for i in np.where(hit)[0]], float(hit.sum() / max(1, loud.sum()))
 
 
-def build(clip, out, roformer_windows=(), lim=15, workdir=None, pad=1.0, only=None, only_pad=3.0, line_lims=None):
+def build(clip, out, roformer_windows=(), lim=15, workdir=None, pad=1.0, only=None, only_pad=3.0, line_lims=None,
+          df_lim=None, tail=0.05):
     """only = [(a, b), ...] clip-second windows actually used (the dialogue pieces): demucs runs on those padded by
     only_pad s (context) instead of the whole clip, and DeepFilterNet runs PER PIECE with the lead-in (0.3/1/3 s/window)
     that keeps the most speech. (DF adapts to what it heard before: 3 s of score before "I've been thinkin'" wiped
@@ -108,15 +109,19 @@ def build(clip, out, roformer_windows=(), lim=15, workdir=None, pad=1.0, only=No
             # 3 s wiped "I've been"): try several lead-ins, keep the one that preserves the most loud speech
             best = None
             for ld in sorted({min(x, pa - a) for x in (0.3, 1.0, 3.0, pa - a)}):
-                s0 = pa - ld; s1 = min(b, pb + 0.3)
+                s0 = pa - ld; s1 = min(b, pb + max(0.3, tail + 0.1))
                 raw = v[int((s0 - a) * vsr):int((s1 - a) * vsr)]
-                e = deepfilter(raw, vsr, atten_lim_db=(line_lims or {}).get((pa, pb)))
+                e = deepfilter(raw, vsr, atten_lim_db=(line_lims or {}).get((pa, pb), df_lim))
                 w, frac = wiped(raw[int((pa - s0) * vsr):int((pb - s0) * vsr)], vsr, e[int((pa - s0) * SR):int((pb - s0) * SR)], SR)
                 if best is None or frac < best[0] - 0.02: best = (frac, ld, s0, e, w)
             frac, ld, s0, e, w = best
             print(f'DeepFilterNet3 (no gate) on line {pa:.2f}-{pb:.2f}: lead-in {ld:.1f} s, {frac:.0%} of loud speech wiped', flush=True)
-            k0 = int(round((pa - 0.05 - s0) * SR)); k1 = int(round((pb + 0.05 - s0) * SR))
-            i0 = int(round((pa - 0.05) * SR)); part = e[max(0, k0):k1]
+            k0 = int(round((pa - 0.05 - s0) * SR)); k1 = int(round((pb + tail - s0) * SR))
+            i0 = int(round((pa - 0.05) * SR)); part = e[max(0, k0):k1].copy()
+            nt = min(len(part), int(round(tail * SR)))           # the line's natural tail fades out (no hard cut)
+            if nt > 1: part[-nt:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, nt))).astype(part.dtype)
+            n0 = min(len(part), int(0.03 * SR))
+            if n0 > 1: part[:n0] *= np.linspace(0, 1, n0).astype(part.dtype)
             if i0 < 0: part, i0 = part[-i0:], 0           # a line at clip 0.00 (no room for the 50 ms lead)
             y[i0:i0 + len(part)] = part[:len(y) - i0]
             w = [round(pa + t, 2) for t in w]
@@ -155,7 +160,8 @@ def from_spec(spec):
     # Score residue left by a cap is masked by the band; a cap is not a gate.
     lims = {(p['from'], p['to']): p['df_lim'] for p in d.get('pieces', []) if p.get('df_lim')}
     return build(clip, S.path(spec, d['file']), [tuple(w) for w in ch.get('roformer_windows', [])],
-                 ch.get('roformer_atten_lim_db', 15), workdir=os.path.join(spec['workdir'], 'sep'), only=only, line_lims=lims)
+                 ch.get('roformer_atten_lim_db', 15), workdir=os.path.join(spec['workdir'], 'sep'), only=only, line_lims=lims,
+                 df_lim=ch.get('df_atten_lim_db'), tail=ch.get('tail', 0.05))
 
 
 if __name__ == '__main__':
