@@ -42,7 +42,7 @@ SONGS = {
    ]),
 }
 HALF = 0.5 / (30000 / 1001)
-GRAIN = 'noise=c0s=7:c0f=t+u'   # luma-only temporal grain, light
+GRAIN = 'noise=c0s=11:c0f=t+u'   # luma-only temporal grain (v4: a little more)
 # v3 (Cassette, user): the build-up builds: clean aiming moments in clip order, cuts tightening toward the drop,
 # then SUPER CHARGED -> the Golden Gun's white activation flash on the fill's big hit (79.66) -> the scope lining up
 # the first kill, which fires on the drop. Every kill shows >= 2 beats of lineup (never cut in on the kill).
