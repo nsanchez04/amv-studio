@@ -108,42 +108,42 @@ shots:
   win: default
   note: KILL on the hit 84.427 (shot src 59.660, one step after the cut)
 - at: 86.072
-  from: 62.855
-  grade: hot
-  win: default
-  note: KILL on the hit 86.900 (shot src 63.700, one step after the cut)
-- at: 88.748
   from: 86.245
   grade: hot
   win: default
-  note: KILL on the hit 89.576 (shot src 87.090, one step after the cut)
+  note: KILL on the hit 86.900 (shot src 87.090, one step after the cut)
+- at: 88.748
+  from: 91.265
+  grade: hot
+  win: default
+  note: KILL on the hit 89.576 (shot src 92.110, one step after the cut)
 - at: 91.255
-  from: 90.852
+  from: 101.512
   grade: hot
   win: default
-  note: KILL on the hit 92.496 (shot src 92.110, one step after the cut)
-- at: 94.553
-  from: 101.925
-  grade: hot
-  win: default
-  note: KILL on the hit 95.381 (shot src 102.770, one step after the cut)
-- at: 96.01
+  note: KILL on the hit 92.496 (shot src 102.770, one step after the cut)
+- at: 93.113
   from: 120.105
   grade: hot
   win: default
-  note: KILL on the hit 96.838 (shot src 120.950, one step after the cut)
-- at: 98.906
-  from: 143.822
+  note: KILL on the hit 93.941 (shot src 120.950, one step after the cut)
+- at: 96.01
+  from: 144.235
   grade: hot
   win: default
-  note: KILL on the hit 100.147 (shot src 145.080, one step after the cut)
-- at: 100.763
-  from: 166.172
+  note: KILL on the hit 96.838 (shot src 145.080, one step after the cut)
+- at: 97.238
+  from: 159.618
   grade: hot
   win: default
-  note: KILL on the hit 102.004 (shot src 167.430, one step after the cut)
-- at: 103.44
-  from: 198.525
+  note: KILL on the hit 98.893 (shot src 161.290, one step after the cut)
+- at: 99.319
+  from: 166.585
+  grade: hot
+  win: default
+  note: KILL on the hit 100.147 (shot src 167.430, one step after the cut)
+- at: 102.613
+  from: 197.698
   grade: hot
   win: default
   note: 'ENDING: the final blow -> YOU WON! banner; KILL on the hit 104.268 (shot src 199.370, one step after the cut)'
