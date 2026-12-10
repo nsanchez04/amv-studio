@@ -66,7 +66,7 @@ same file is in AMV CONTENT/Lyrics/Song meanings.md (Drive) and in the shorts-st
 | Waterfall | Slow, atmospheric, moody, emotional chorus | Sad, quiet, reflective |
 
 Used so far: #1 Kizumonogatari × Hanging by a Thread · #2 DARLING in the FRANXX × Waterfall · #3 Demon Slayer ×
-Cassette · #4 Neon Genesis Evangelion × Silk · #5 Cyberpunk: Edgerunners 2 × Shine · #9 Bleach TYBW × Cassette.
+Cassette · #4 Neon Genesis Evangelion × Silk · #5 Cyberpunk: Edgerunners 2 × Shine · #9 Bleach TYBW × Cassette · #10 Destiny No Land Beyond (game montage) × Cassette.
 Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wrong ("on my face" is sung
 "IN my face" in Shine): trust what is sung, `amv align` reports the differences.
 
@@ -102,7 +102,8 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
   kill impressive. Kills land on drum hits after the drop; no kills (no shots fired, no lingering score pop-ups)
   in the build-up. A build-up of plain aiming is boring on its own: tighten the cuts toward the drop and end on a
   power-up moment (#10: SUPER CHARGED → Golden Gun flash on the fill's big hit → the lineup that fires on the drop).
-  A tiny film grain suits an older game (nostalgia).
+  A tiny film grain suits an older game (nostalgia). Several songs on one clip: render all, the user picks one,
+  then refine only that one (#10).
 
 **Footage**
 - Prefer the **HD episode** over YouTube clips (no burned-in subs/watermarks, more footage). Remux episode MP4s
@@ -167,8 +168,8 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
 - `amv/analyze/` `songmap.py` (sections, landings/drop, fills, 8th grid), `align.py` (lyrics), `clipscan.py`
   (cuts, burned-in subs, transcript, contact sheets, sung insert detection).
 - `amv/dialogue.py` dialogue chain · `amv/qa.py` automatic QA · `amv/plan.py` plan page · `amv/drive.py` Drive ids.
-- `amv/styles/` text styles (`hud` = #5, `tybw` = #9 Bleach title cards). Older looks are in `legacy/build_amv0*.py` (port when reused).
-- `guides/` the per-AMV guides (#1–#5, #9) and `youtube-download.md`. `legacy/` the original build scripts.
+- `amv/styles/` text styles (`hud` = #5, `tybw` = #9 Bleach title cards, `destiny` = #10 simple game-UI caps). Older looks are in `legacy/build_amv0*.py` (port when reused).
+- `guides/` the per-AMV guides (#1–#5, #9, #10) and `youtube-download.md`. `legacy/` the original build scripts.
 - `scripts/setup_env.sh` installs everything (the cloud environment runs the same steps).
 
 ## Commands
