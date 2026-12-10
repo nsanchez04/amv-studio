@@ -15,7 +15,7 @@ song:
 vars:
   SONG0: 67.86
   HIT: 81.52
-  SONG_END: 107.55
+  SONG_END: 106.93
 grades:
   calm:
   - eq=contrast=1.02:saturation=0.78:gamma=0.95
@@ -98,55 +98,116 @@ shots:
   rgb: 10
   shake: 6
 - at: 80.279
-  from: 44.002
+  from: 44.042
   grade: hot
   win: default
-  note: 'LINEUP into the DROP: KILL on the hit 81.520 (shot src 45.260, one step after the cut)'
-- at: 83.186
-  from: 58.402
+  note: LINEUP for the kill on 81.520 (flash src 45.28, 1.22 s of lineup)
+- at: 81.52
+  from: 45.3
   grade: hot
   win: default
-  note: KILL on the hit 84.427 (shot src 59.660, one step after the cut)
-- at: 86.072
-  from: 86.245
+  note: 'DROP: KILL frame on the drop 81.520 (hit src 45.3)'
+  punch: 0.07
+  shake: 8
+- at: 81.931
+  from: 56.102
   grade: hot
   win: default
-  note: KILL on the hit 86.900 (shot src 87.090, one step after the cut)
-- at: 88.748
-  from: 91.265
+  note: LINEUP for the kill on 83.172 (flash src 56.96, 0.84 s of lineup)
+- at: 83.172
+  from: 57.36
   grade: hot
   win: default
-  note: KILL on the hit 89.576 (shot src 92.110, one step after the cut)
-- at: 91.255
-  from: 101.512
+  note: KILL frame on the snare 83.172 (hit src 57.36)
+  punch: 0.035
+- at: 85.237
+  from: 58.782
   grade: hot
   win: default
-  note: KILL on the hit 92.496 (shot src 102.770, one step after the cut)
-- at: 93.113
-  from: 120.105
+  note: LINEUP for the kill on 86.478 (flash src 59.66, 0.86 s of lineup)
+- at: 86.478
+  from: 60.04
   grade: hot
   win: default
-  note: KILL on the hit 93.941 (shot src 120.950, one step after the cut)
-- at: 96.01
-  from: 144.235
+  note: KILL frame on the snare 86.478 (hit src 60.04)
+  punch: 0.035
+- at: 87.731
+  from: 72.862
   grade: hot
   win: default
-  note: KILL on the hit 96.838 (shot src 145.080, one step after the cut)
-- at: 97.238
-  from: 159.618
+  note: LINEUP for the kill on 88.972 (flash src 73.74, 0.86 s of lineup)
+- at: 88.972
+  from: 74.12
   grade: hot
   win: default
-  note: KILL on the hit 98.893 (shot src 161.290, one step after the cut)
-- at: 99.319
-  from: 166.585
+  note: KILL frame on the snare 88.972 (hit src 74.12)
+  punch: 0.035
+- at: 91.022
+  from: 86.212
   grade: hot
   win: default
-  note: KILL on the hit 100.147 (shot src 167.430, one step after the cut)
-- at: 102.613
-  from: 197.698
+  note: LINEUP for the kill on 92.263 (flash src 87.09, 0.86 s of lineup)
+- at: 92.263
+  from: 87.47
   grade: hot
   win: default
-  note: 'ENDING: the final blow -> YOU WON! banner; KILL on the hit 104.268 (shot src 199.370, one step after the cut)'
+  note: KILL frame on the snare 92.263 (hit src 87.47)
+  punch: 0.035
+- at: 93.104
+  from: 101.678
+  grade: hot
+  win: default
+  note: LINEUP for the kill on 94.759 (flash src 102.77, 1.08 s of lineup)
+- at: 94.759
+  from: 103.35
+  grade: hot
+  win: default
+  note: KILL frame on the snare 94.759 (hit src 103.35)
+  punch: 0.035
+- at: 95.176
+  from: 119.872
+  grade: hot
+  win: default
+  note: LINEUP for the kill on 96.417 (flash src 120.95, 1.06 s of lineup)
+- at: 96.417
+  from: 121.13
+  grade: hot
+  win: default
+  note: KILL frame on the snare 96.417 (hit src 121.13)
+  punch: 0.035
+- at: 98.476
+  from: 144.002
+  grade: hot
+  win: default
+  note: LINEUP for the kill on 99.717 (flash src 145.08, 1.06 s of lineup)
+- at: 99.717
+  from: 145.26
+  grade: hot
+  win: default
+  note: KILL frame on the snare 99.717 (hit src 145.26)
+  punch: 0.035
+- at: 100.142
+  from: 166.352
+  grade: hot
+  win: default
+  note: LINEUP for the kill on 101.383 (flash src 167.43, 1.06 s of lineup)
+- at: 101.383
+  from: 167.61
+  grade: hot
+  win: default
+  note: KILL frame on the snare 101.383 (hit src 167.61)
+  punch: 0.035
+- at: 102.623
+  from: 198.492
+  grade: hot
+  win: default
+  note: LINEUP for the kill on 103.864 (flash src 199.37, 0.86 s of lineup)
+- at: 103.864
+  from: 199.75
+  grade: hot
+  win: default
+  note: 'ENDING: final blow on the snare -> YOU WON! banner; KILL frame on the snare 103.864 (hit src 199.75)'
+  punch: 0.035
   fadeout: 0.5
 lyrics:
 - corner: tl
@@ -253,8 +314,8 @@ text:
 audio:
   fadein: 0.04
   fade_out:
-  - 105.2
-  - 107.55
+  - 104.6
+  - 106.93
   fade_power: 0.9
   lufs: -14
   true_peak: -1
