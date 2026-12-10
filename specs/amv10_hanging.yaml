@@ -18,9 +18,14 @@ vars:
   SONG_END: 91.3
 grades:
   calm:
-  - eq=contrast=1.02:saturation=0.82:gamma=0.96
+  - eq=contrast=1.02:saturation=0.78:gamma=0.95
+  - noise=c0s=7:c0f=t+u
+  build:
+  - eq=contrast=1.04:saturation=0.92
+  - noise=c0s=7:c0f=t+u
   hot:
   - eq=contrast=1.07:saturation=1.08
+  - noise=c0s=7:c0f=t+u
 windows:
   default:
   - 0

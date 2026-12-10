@@ -42,10 +42,32 @@ SONGS = {
    ]),
 }
 HALF = 0.5 / (30000 / 1001)
+GRAIN = 'noise=c0s=7:c0f=t+u'   # luma-only temporal grain, light
+# v3 (Cassette, user): the build-up builds: clean aiming moments in clip order, cuts tightening toward the drop,
+# then SUPER CHARGED -> the Golden Gun's white activation flash on the fill's big hit (79.66) -> the scope lining up
+# the first kill, which fires on the drop. Every kill shows >= 2 beats of lineup (never cut in on the kill).
+CASSETTE_BUILD = [  # (song at, source from, grade, fx)
+    (67.860, 16.517 + 0.017, 'calm', {}),            # A: dark corridor, scope up (1.24)
+    (69.101, 19.953 + 0.017, 'calm', {}),            # B: enemy steps into view (0.83)
+    (69.929, 56.700 - 1.655, 'calm', {}),            # C: scoped scan (1.655)
+    (71.584, 70.410 - 1.655, 'calm', {}),            # D: scoped on the wall, waiting (1.655)
+    (73.239, 127.788 - 0.828, 'build', {'punch': 0.03}),   # F (0.83)
+    (74.067, 129.723 - 0.828, 'build', {'punch': 0.03}),   # G (0.83)
+    (74.895, 158.200 - 1.655, 'build', {'punch': 0.03}),   # H: green jungle, enemy appears (1.655)
+    (76.550, 176.236 - 1.250, 'build', {'punch': 0.03}),   # I: mountain view (1.25)
+    (77.800, 178.605 - 0.850, 'build', {'punch': 0.03}),   # J: Golden Gun drawn (0.85)
+    (78.650, 189.056 + 0.017, 'hot', {'punch': 0.04}),     # K: SUPER CHARGED (1.01)
+    (79.660, 190.924 + 0.017, 'hot', {'rgb': 10, 'shake': 6}),  # GG activation: white flash on the fill hit 79.66
+]
 for key, S in SONGS.items():
     plan = json.load(open(f'{R}/work/amv10/kills/plan_{key}.json'))
     shots = []
-    for i, b in enumerate(plan['build']):
+    build = plan['build'] if key != 'cassette' else []
+    if key == 'cassette':
+        for at, frm, gr, fx in CASSETTE_BUILD:
+            shots.append(dict({'at': at, 'from': round(frm, 3), 'grade': gr, 'win': 'default', 'note': 'BUILD: no kill'}, **fx))
+        plan['kills'] = json.load(open(f'{R}/work/amv10/kills/kills_cassette_v3.json'))
+    for i, b in enumerate(build):
         at = S['start'] if i == 0 else b['at']
         frm = b['from'] + (at - b['at']) if i == 0 else b['from']
         shots.append({'at': round(at, 3), 'from': round(frm, 3), 'grade': 'calm', 'win': 'default',
@@ -54,9 +76,11 @@ for key, S in SONGS.items():
     for i, k in enumerate(plan['kills']):
         s = {'at': round(k['at'], 3), 'from': round(k['from'] - HALF, 3), 'grade': 'hot', 'win': 'default',
              'note': f"KILL on the hit {k['kill']:.3f} (shot src {k['shot']:.3f}, {'on the cut' if k['pre'] < 0.01 else 'one step after the cut'})"}
-        if i == 0:
+        if i == 0 and k['pre'] < 0.01:
             s.update(flash='white', flash_d=0.10, punch=0.06, shake=8)
             s['note'] = 'DROP: ' + s['note']
+        elif i == 0:
+            s['note'] = 'LINEUP into the DROP: ' + s['note']
         elif k['pre'] < 0.01:
             s.update(punch=0.035)
         if i == len(plan['kills']) - 1:
@@ -69,7 +93,9 @@ for key, S in SONGS.items():
         'sources': {'main': f'src/{CLIP}'},
         'song': {'file': f"src/{S['file']}", 'start': 'SONG0', 'end': 'SONG_END'},
         'vars': {'SONG0': S['start'], 'HIT': S['drop'], 'SONG_END': S['end']},
-        'grades': {'calm': ['eq=contrast=1.02:saturation=0.82:gamma=0.96'], 'hot': ['eq=contrast=1.07:saturation=1.08']},
+        # v3 (user): a tiny bit of film grain on everything (D1 is old and nostalgic now)
+        'grades': {'calm': ['eq=contrast=1.02:saturation=0.78:gamma=0.95', GRAIN], 'build': ['eq=contrast=1.04:saturation=0.92', GRAIN],
+                   'hot': ['eq=contrast=1.07:saturation=1.08', GRAIN]},
         'windows': {'default': [0, 103, 1920, 873]},
         'shots': shots,
         'lyrics': S['lyrics'],

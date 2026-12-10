@@ -97,6 +97,13 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
 - Holding a shot longer than the footage: frame-repeat slowdowns, with the line time-stretched (atempo, pitch kept)
   if it's in the shot so lips stay in sync. Longest still run ~0.2 s. Never a still with a push. (#4, #5)
 
+- **Game/kill montages (#10, from the user):** every kill shot must show **the lineup** (the scope finding the
+  target) for at least ~2 beats (≥ 0.8 s) before the shot. Never cut in on the kill itself; that's what makes each
+  kill impressive. Kills land on drum hits after the drop; no kills (no shots fired, no lingering score pop-ups)
+  in the build-up. A build-up of plain aiming is boring on its own: tighten the cuts toward the drop and end on a
+  power-up moment (#10: SUPER CHARGED → Golden Gun flash on the fill's big hit → the lineup that fires on the drop).
+  A tiny film grain suits an older game (nostalgia).
+
 **Footage**
 - Prefer the **HD episode** over YouTube clips (no burned-in subs/watermarks, more footage). Remux episode MP4s
   before seeking. A fan compilation can work if its watermark sits outside the 2.2:1 crop and you avoid its end card
