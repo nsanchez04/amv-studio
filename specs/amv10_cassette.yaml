@@ -15,7 +15,7 @@ song:
 vars:
   SONG0: 67.86
   HIT: 81.52
-  SONG_END: 106.93
+  SONG_END: 106.1
 grades:
   calm:
   - eq=contrast=1.02:saturation=0.78:gamma=0.95
@@ -109,104 +109,155 @@ shots:
   note: 'DROP: KILL frame on the drop 81.520 (hit src 45.3)'
   punch: 0.07
   shake: 8
-- at: 81.931
+- at: 81.933
   from: 56.102
   grade: hot
   win: default
-  note: LINEUP for the kill on 83.172 (flash src 56.96, 0.84 s of lineup)
-- at: 83.172
+  note: LINEUP for the kill on 83.174 (flash src 56.96, 0.84 s of lineup)
+- at: 83.174
   from: 57.36
   grade: hot
   win: default
-  note: KILL frame on the snare 83.172 (hit src 57.36)
+  note: KILL frame on the snare 83.174 (hit src 57.36)
   punch: 0.035
-- at: 85.237
+- at: 83.59
   from: 58.782
   grade: hot
   win: default
-  note: LINEUP for the kill on 86.478 (flash src 59.66, 0.86 s of lineup)
-- at: 86.478
+  note: LINEUP for the kill on 84.831 (flash src 59.66, 0.86 s of lineup)
+- at: 84.831
   from: 60.04
   grade: hot
   win: default
-  note: KILL frame on the snare 86.478 (hit src 60.04)
+  note: KILL frame on the snare 84.831 (hit src 60.04)
   punch: 0.035
-- at: 87.731
+- at: 85.236
   from: 72.862
   grade: hot
   win: default
-  note: LINEUP for the kill on 88.972 (flash src 73.74, 0.86 s of lineup)
-- at: 88.972
+  note: LINEUP for the kill on 86.477 (flash src 73.74, 0.86 s of lineup)
+- at: 86.477
   from: 74.12
   grade: hot
   win: default
-  note: KILL frame on the snare 88.972 (hit src 74.12)
+  note: KILL frame on the snare 86.477 (hit src 74.12)
   punch: 0.035
-- at: 91.022
+- at: 86.902
   from: 86.212
   grade: hot
   win: default
-  note: LINEUP for the kill on 92.263 (flash src 87.09, 0.86 s of lineup)
-- at: 92.263
+  note: LINEUP for the kill on 88.143 (flash src 87.09, 0.86 s of lineup)
+- at: 88.143
   from: 87.47
   grade: hot
   win: default
-  note: KILL frame on the snare 92.263 (hit src 87.47)
+  note: KILL frame on the snare 88.143 (hit src 87.47)
   punch: 0.035
-- at: 93.104
-  from: 101.678
+- at: 89.481
+  from: 94.861
   grade: hot
   win: default
-  note: LINEUP for the kill on 94.759 (flash src 102.77, 1.08 s of lineup)
-- at: 94.759
-  from: 103.35
+  note: LINEUP for the kill on 89.783 (flash src 95.18, 0.3 s of lineup)
+- at: 89.783
+  from: 95.18
   grade: hot
   win: default
-  note: KILL frame on the snare 94.759 (hit src 103.35)
-  punch: 0.035
-- at: 95.176
+  note: KILL frame on the snare 89.783 (hit src 95.18)
+  punch: 0.05
+- at: 91.022
+  from: 181.967
+  grade: hot
+  win: default
+  note: KILL frame on the snare 91.025 (hit src 181.97)
+  punch: 0.05
+- at: 91.637
+  from: 192.407
+  grade: hot
+  win: default
+  note: KILL frame on the snare 91.640 (hit src 192.41)
+  punch: 0.05
+- at: 92.161
+  from: 193.83
+  grade: hot
+  win: default
+  note: LINEUP for the kill on 92.264 (flash src 193.95, 0.1 s of lineup)
+- at: 92.264
+  from: 193.95
+  grade: hot
+  win: default
+  note: KILL frame on the snare 92.264 (hit src 193.95)
+  punch: 0.05
+- at: 92.806
+  from: 196.36
+  grade: hot
+  win: default
+  note: LINEUP for the kill on 92.909 (flash src 196.48, 0.1 s of lineup)
+- at: 92.909
+  from: 196.48
+  grade: hot
+  win: default
+  note: KILL frame on the snare 92.909 (hit src 196.48)
+  punch: 0.05
+- at: 93.519
   from: 119.872
   grade: hot
   win: default
-  note: LINEUP for the kill on 96.417 (flash src 120.95, 1.06 s of lineup)
-- at: 96.417
+  note: LINEUP for the kill on 94.760 (flash src 120.95, 1.06 s of lineup)
+- at: 94.76
   from: 121.13
   grade: hot
   win: default
-  note: KILL frame on the snare 96.417 (hit src 121.13)
+  note: KILL frame on the snare 94.760 (hit src 121.13)
   punch: 0.035
-- at: 98.476
+- at: 95.177
   from: 144.002
   grade: hot
   win: default
-  note: LINEUP for the kill on 99.717 (flash src 145.08, 1.06 s of lineup)
-- at: 99.717
+  note: LINEUP for the kill on 96.418 (flash src 145.08, 1.06 s of lineup)
+- at: 96.418
   from: 145.26
   grade: hot
   win: default
-  note: KILL frame on the snare 99.717 (hit src 145.26)
+  note: KILL frame on the snare 96.418 (hit src 145.26)
   punch: 0.035
-- at: 100.142
+- at: 96.822
   from: 166.352
   grade: hot
   win: default
-  note: LINEUP for the kill on 101.383 (flash src 167.43, 1.06 s of lineup)
-- at: 101.383
+  note: LINEUP for the kill on 98.063 (flash src 167.43, 1.06 s of lineup)
+- at: 98.063
   from: 167.61
   grade: hot
   win: default
-  note: KILL frame on the snare 101.383 (hit src 167.61)
+  note: KILL frame on the snare 98.063 (hit src 167.61)
   punch: 0.035
-- at: 102.623
+- at: 99.301
+  from: 170.619
+  grade: hot
+  win: default
+  note: LINEUP for the kill on 99.715 (flash src 171.05, 0.41 s of lineup)
+- at: 99.715
+  from: 171.05
+  grade: hot
+  win: default
+  note: KILL frame on the snare 99.715 (hit src 171.05)
+  punch: 0.05
+- at: 101.361
+  from: 179.667
+  grade: hot
+  win: default
+  note: KILL frame on the snare 101.384 (hit src 179.69)
+  punch: 0.05
+- at: 101.791
   from: 198.492
   grade: hot
   win: default
-  note: LINEUP for the kill on 103.864 (flash src 199.37, 0.86 s of lineup)
-- at: 103.864
+  note: LINEUP for the kill on 103.032 (flash src 199.37, 0.86 s of lineup)
+- at: 103.032
   from: 199.75
   grade: hot
   win: default
-  note: 'ENDING: final blow on the snare -> YOU WON! banner; KILL frame on the snare 103.864 (hit src 199.75)'
+  note: 'ENDING: final blow on the snare -> YOU WON! banner; KILL frame on the snare 103.032 (hit src 199.75)'
   punch: 0.035
   fadeout: 0.5
 lyrics:
@@ -314,8 +365,8 @@ text:
 audio:
   fadein: 0.04
   fade_out:
-  - 104.6
-  - 106.93
+  - 104.3
+  - 106.1
   fade_power: 0.9
   lufs: -14
   true_peak: -1

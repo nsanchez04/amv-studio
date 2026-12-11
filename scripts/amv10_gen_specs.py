@@ -75,14 +75,16 @@ for key, S in SONGS.items():
     if key == 'cassette':
         # v4 (user): the kill frame (first damage number) lands on a snare backbeat; a small punch on each kill frame
         # marks the snare; the lineup (>= 0.8 s before the muzzle flash) stays.
-        K4 = json.load(open(f'{R}/work/amv10/kills/kills_cassette_v4.json'))
+        K4 = json.load(open(f'{R}/work/amv10/kills/kills_cassette_v5.json'))  # v5: the user's 16 marks (hit marker page)
         for i, k in enumerate(K4):
             last = i == len(K4) - 1
             shots.append({'at': k['at'], 'from': round(k['from'] - HALF, 3), 'grade': 'hot', 'win': 'default',
                           'note': f"LINEUP for the kill on {k['kill']:.3f} (flash src {k['flash']}, {k['lineup']} s of lineup)"})
             hitshot = {'at': k['kill'], 'from': round(k['hit'], 3), 'grade': 'hot', 'win': 'default',
                        'note': ('DROP: ' if i == 0 else '') + f"KILL frame on the {'drop' if i == 0 else 'snare'} {k['kill']:.3f} (hit src {k['hit']})"}
-            hitshot.update({'punch': 0.07, 'shake': 8} if i == 0 else {'punch': 0.035})
+            hitshot.update({'punch': 0.07, 'shake': 8} if i == 0 else {'punch': 0.05} if k.get('kind') in ('gg', 'inst') else {'punch': 0.035})
+            if k['at'] >= k['kill'] - 0.04:   # instant kill on the cut: one shot only
+                shots.pop(); hitshot['from'] = round(k['from'], 3); hitshot['at'] = k['at']
             if last:
                 hitshot['fadeout'] = 0.5
                 hitshot['note'] = 'ENDING: final blow on the snare -> YOU WON! banner; ' + hitshot['note']
@@ -107,7 +109,7 @@ for key, S in SONGS.items():
         'workdir': 'work/amv10',
         'sources': {'main': f'src/{CLIP}'},
         'song': {'file': f"src/{S['file']}", 'start': 'SONG0', 'end': 'SONG_END'},
-        'vars': {'SONG0': S['start'], 'HIT': S['drop'], 'SONG_END': S['end'] if key != 'cassette' else 106.93},
+        'vars': {'SONG0': S['start'], 'HIT': S['drop'], 'SONG_END': S['end'] if key != 'cassette' else 106.10},
         # v3 (user): a tiny bit of film grain on everything (D1 is old and nostalgic now)
         'grades': {'calm': ['eq=contrast=1.02:saturation=0.78:gamma=0.95', GRAIN], 'build': ['eq=contrast=1.04:saturation=0.92', GRAIN],
                    'hot': ['eq=contrast=1.07:saturation=1.08', GRAIN]},
@@ -116,7 +118,7 @@ for key, S in SONGS.items():
         'lyrics': S['lyrics'],
         'text': {'style': 'destiny', 'sizes': {'XL': 104, 'L': 80, 'M': 60, 'S': 44}, 'tracking': 0.12, 'margin': 64,
                  'lead_frames': 2, 'in_frames': 4},
-        'audio': {'fadein': 0.04, 'fade_out': S['fade'] if key != 'cassette' else [104.6, 106.93], 'fade_power': 0.9, 'lufs': -14, 'true_peak': -1},
+        'audio': {'fadein': 0.04, 'fade_out': S['fade'] if key != 'cassette' else [104.30, 106.10], 'fade_power': 0.9, 'lufs': -14, 'true_peak': -1},
         'output': {'final_name': f"Destiny No Land Beyond x {S['title']}.mp4"},
     }
     out = f'{R}/specs/amv10_{key}.yaml'
