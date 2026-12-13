@@ -103,7 +103,11 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
   in the build-up. A build-up of plain aiming is boring on its own: tighten the cuts toward the drop and end on a
   power-up moment (#10: SUPER CHARGED → Golden Gun flash on the fill's big hit → the lineup that fires on the drop).
   A tiny film grain suits an older game (nostalgia). Several songs on one clip: render all, the user picks one,
-  then refine only that one (#10).
+  then refine only that one (#10). **Rhythm (#10):** the kill frame (damage number / enemy reaction, not the muzzle
+  flash) lands on the **snare backbeat**; find snares by spectrum on the drums stem. If the user wants exact control,
+  publish a **hit marker page** (edit over the drum waveform, they press M where each kill lands; marks saved in its db,
+  read with ArtifactData) and cut to their marks. Instant kills (little lineup) are fine in fills and right after a
+  chorus's vocals; a Golden Gun burst on fill hits worked.
 
 **Footage**
 - Prefer the **HD episode** over YouTube clips (no burned-in subs/watermarks, more footage). Remux episode MP4s
