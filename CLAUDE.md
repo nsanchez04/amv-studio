@@ -182,7 +182,7 @@ rebuilds on #6 were slow and the user noticed. RoFormer can leave digital-silenc
 
 ## Delivery
 - Send the zoomed 9:16 MP4 in the chat (SendUserFile) after QA passes.
-- FINISHED AMV upload: the Drive connector can upload only up to ~10 MB from the cloud (the #5 final is 13.8 MB).
+- FINISHED AMV upload: the Drive connector can upload only up to ~7 MB from the cloud (the #5 final is 13.8 MB).
   If the user's computer is connected (Remote Control), copy `<Anime> x <Song>.mp4` into their Google Drive sync
   folder's `AMV CONTENT/FINISHED AMV` there. Otherwise give them the file to drop in themselves.
 - YouTube blocks cloud servers: run yt-dlp on the user's computer via Remote Control (guides/youtube-download.md),

@@ -85,7 +85,7 @@ frame-check the changed parts, send. Keep a 1-line changelog per version in the 
 
 ## 7. When the user approves
 1. Confirm the exact anime name → `<Anime> x <Song>.mp4`. Copy the final under that name.
-2. Deliver to FINISHED AMV: ≤10 MB → Drive connector `create_file` (parentId `1KODkAUKqz4wEinkocy6sNmYCOUCHy2hK`,
+2. Deliver to FINISHED AMV: ≤7 MB → Drive connector `create_file` (parentId `1KODkAUKqz4wEinkocy6sNmYCOUCHy2hK`,
    base64 file reference, `disableConversionToGoogleType: true`); bigger → the user's computer via Remote Control
    (their Google Drive folder → AMV CONTENT/FINISHED AMV); else send the file and ask them to drop it in.
 3. Write `guides/amv-NN-guide.md` (same layout as amv-05-guide.md: basics, sources, song section, structure,
