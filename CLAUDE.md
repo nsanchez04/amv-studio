@@ -66,11 +66,12 @@ same file is in AMV CONTENT/Lyrics/Song meanings.md (Drive) and in the shorts-st
 | Waterfall | Slow, atmospheric, moody, emotional chorus | Sad, quiet, reflective |
 
 Used so far: #1 Kizumonogatari × Hanging by a Thread · #2 DARLING in the FRANXX × Waterfall · #3 Demon Slayer ×
-Cassette · #4 Neon Genesis Evangelion × Silk · #5 Cyberpunk: Edgerunners 2 × Shine.
+Cassette · #4 Neon Genesis Evangelion × Silk · #5 Cyberpunk: Edgerunners 2 × Shine · #6 AnoHana × Waterfall.
 Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wrong ("on my face" is sung
-"IN my face" in Shine): trust what is sung, `amv align` reports the differences.
+"IN my face" in Shine; "celebrat**ing** / what **I** found" in Waterfall's last chorus): trust what is sung, `amv align`
+reports the differences.
 
-## Editing lessons (all five AMVs)
+## Editing lessons (all six AMVs)
 **Structure**
 - Calm before the drop, hard after it. **Hold shots before the drop** instead of cutting; let the drop do the work. (#1)
 - **Linear story**, especially before the drop: every shot follows the previous one in the scene. (#1, #3)
@@ -83,6 +84,10 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
   low-pass sweep over ~2 bars). Keep the original audio fully until then.
 - Dialogue-led sections (#5): the band's song clearly behind the voices (≈ −10 dB), swelling into the drop.
   Transitions inside a dialogue section: soft dissolves, not jump cuts.
+- **If they talk through the whole clip (#6): the band at ONE even level the whole way**, no quiet opening, no dips
+  under lines (v1's −10 dB opening + 2.5 dB dips read as "the music drops every time they talk"). Light speech-band
+  carve; lift a single masked line instead of lowering the music; at most a very slight push (+1.5 dB) where the
+  vocals come in.
 - Collages of close-ups (#5): hard cuts on the song's **8th-note grid** (quarter/eighth mix, ~0.28–0.56 s per
   shot), no talking mouths.
 - **Endings:** end on the music's real ending point (a final hit or a note ringing out), the fade inside it (#3).
@@ -99,6 +104,9 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
   (`win`). `amv scan` finds them; `amv qa` checks every window. (#5)
 - **Seek rule:** ffmpeg lands on the first frame at or after `-ss`. Start a shot **half a frame early** after a
   source cut, and never let a shot run past its next cut (`amv qa` checks both). (#5)
+- `amv scan` can merge quick cuts into one "scene" (its **burst** cuts can be real cuts), and a source can hold a
+  **single stray frame** at a cut (#6: one frame of a wide shot at 33.10). Read the plan stills and the QA cut sheets
+  frame by frame. A held yell can outlast Whisper's line end: extend the dialogue piece while the mouth is open.
 - AV1/VP9 sources: transcode once to H.264 (`-c:v libx264 -g 15 -crf 14`) before seeking. 4:3 sources: scale to
   1920×1440 and pick the 2.2:1 crop row per shot (`sy`). (#3, #4)
 - Frame rate follows the source (24 fps for 23.976 sources, 30 fps for 30 fps sources; 24 made fast motion judder).
@@ -126,6 +134,9 @@ Lyrics files (Drive "Lyrics") list repeated choruses once and can be slightly wr
 - **Lyric sync:** align per line in tight windows (MMS_FA), snap to vocal onsets (≤150 ms), check on a
   spectrogram; start the word's animation **2 frames before** the sung onset so the clean word lands on it.
   Whisper word times alone were 0.4–1 s off. (#2, #5)
+- **An animated write-in/reveal must END on the onset**, not start there (#6 v1's pen finished up to 0.34 s late and
+  read as out of sync). Check every word against the **syllable count on a pitch (pyin) + energy plot**: MMS in
+  Whisper-chosen windows put "takes" on the "fall" of "waterfall" and a whole line a syllable late. (#6)
 - Words behind a character only where the cutout is stable and the word stays readable (#2; `legacy/segment.py`).
 - Dialogue captions: typed out / word by word, lower area, cleared before the next line. Bilingual vertical
   Japanese columns worked on #3.
@@ -165,6 +176,9 @@ python -m amv qa specs/amv06_x.yaml --ver v1
 ```
 Long steps (demucs, RoFormer, renders): run them in the background and keep working. CPU only: htdemucs_ft ≈
 2 s per audio second per model on 4 cores when nothing else runs (it's a bag of 4); RoFormer ≈ 1 min per 6 s.
+**One build at a time** (`amv build` locks its version folder): batch fixes, then one clean build + QA. Overlapping
+rebuilds on #6 were slow and the user noticed. RoFormer can leave digital-silence holes inside a word:
+`dialogue.chain.roformer_tail_s: 0.25` (gain 0.45) adds a short room tail. (#6)
 
 ## Delivery
 - Send the zoomed 9:16 MP4 in the chat (SendUserFile) after QA passes.
