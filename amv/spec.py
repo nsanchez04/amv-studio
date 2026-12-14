@@ -66,7 +66,7 @@ def load(path):
     # lyrics: rows of [word, time, size]; words stay strings even if they look like numbers / names
     spec['lyrics'] = [dict(corner=b.get('corner', 'tl'), end=_resolve(b['end'], names),
                            rows=[[[str(w), _resolve(t, names), str(sz)] for w, t, sz in row] for row in b['rows']],
-                           **{k: v for k, v in b.items() if k not in ('corner', 'end', 'rows')})
+                           **{k: (_resolve(v, names) if k == 'not_before' else v) for k, v in b.items() if k not in ('corner', 'end', 'rows')})
                       for b in (raw.get('lyrics') or [])]
     spec['grades'] = raw.get('grades') or {}
     spec['_path'] = os.path.abspath(path)

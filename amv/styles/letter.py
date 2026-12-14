@@ -30,8 +30,10 @@ class Style:
         self.SIZES = t.get('sizes', {'XL': 200, 'L': 150, 'M': 104, 'S': 74})
         self.MARGIN = t.get('margin', 70)
         self.LEAD = t.get('lead_frames', 2) / fps
-        self.WRITE = t.get('write_s', 0.05)          # seconds per character of the pen reveal
-        self.WRITE_MAX = t.get('write_max', 0.34)
+        self.WRITE = t.get('write_s', 0.035)         # seconds per character of the pen reveal
+        self.WRITE_MAX = t.get('write_max', 0.20)
+        # #6 v2: the pen stroke ENDS on the sung onset (lead_frames before it), so the clean word lands on the syllable;
+        # v1 started there and finished up to 0.34 s late, which read as out of sync
         self.OUT = t.get('out_s', 0.40)               # dissolve-up time at the block end
         cap = t.get('caption', {})
         self.cap_size = cap.get('size', 46)
@@ -112,11 +114,22 @@ class Style:
         return res
 
     # ------------------------------------------------------------------ draw
+    def write_dur(self, b, w):
+        return min(float(b.get('write_max', self.WRITE_MAX)), max(3 / self.fps, float(b.get('write_s', self.WRITE)) * len(str(w))))
+
+    def t_in(self, b, word):
+        """output time the pen starts: the stroke is complete lead_frames before the sung onset; never before the
+        block's not_before (song time, e.g. its picture cut): then the stroke is just faster"""
+        t = self.S(word[1]) - self.LEAD - self.write_dur(b, word[0])
+        if b.get('not_before') is not None:
+            t = max(t, self.S(float(b['not_before'])))
+        return t
+
     def draw_blocks(self, canvas, tt):
         S = self.S
         for bi, b in enumerate(self.blocks):
             words = [w for row in b['rows'] for w in row]
-            start = S(words[0][1]) - self.LEAD
+            start = self.t_in(b, words[0])
             end = S(b['end'])
             hold = b.get('hold') or b['end'] >= self.song_end
             if not (start <= tt < end): continue
@@ -126,9 +139,8 @@ class Style:
             tilt = float(b.get('tilt', 0))
             layer = Image.new('RGBA', canvas.size, (0, 0, 0, 0)) if (tilt or out > 0) else canvas
             for (im, x, y), (w, wt, sz) in zip(placed, words):
-                t0 = S(wt) - self.LEAD
+                t0 = self.t_in(b, (w, wt, sz)); dur = max(1 / self.fps, min(self.write_dur(b, w), S(wt) - self.LEAD - t0))
                 if tt < t0: continue
-                dur = min(float(b.get('write_max', self.WRITE_MAX)), max(3 / self.fps, float(b.get('write_s', self.WRITE)) * len(str(w))))
                 frac = (tt - t0) / dur
                 g = self.reveal(im, frac)
                 # the first frames of a word: a touch of extra glow (wet ink) that settles
