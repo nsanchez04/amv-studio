@@ -18,6 +18,11 @@ run in parallel sessions without colliding; merge to main after approval).
 `python -m amv doctor` → every line OK. If something is missing (a fresh container without the environment setup
 script), run `bash scripts/setup_env.sh` in the background and continue with Drive work meanwhile.
 
+## 0b. Name the chat
+As soon as the anime and song are known: rename this session to `AMV #N - <Anime> x <Song>` (e.g.
+`AMV #8 - Kizumonogatari x Silk`) with `set_session_title` (claude-code-remote; omit nothing). Rename again if the
+clip or song changes.
+
 ## 1. Fetch sources
 - Clip: find it with the Drive connector (`search_files`, `parentId = '1Nc9zVbWFgfbEBG0nVcenZnKCcK_JfIrM'` = AMV
   Clips), then `python -m amv fetch <id> work/amvNN/src/<short>.mp4`. If the user gives a **YouTube link**: YouTube
@@ -35,10 +40,20 @@ script), run `bash scripts/setup_env.sh` in the background and continue with Dri
 - `python -m amv scan work/amvNN/src/<clip>.mp4 work/amvNN/scan/main`: cuts, burned-in subs (top AND bottom),
   transcript, contact sheets, sung-insert windows. Look at `scenes.jpg` and the sheets yourself (Read the images)
   to know the footage: what happens, where the faces/eyes/impacts are, where mouths move.
-- Pick the song section from the song moods table, the clip's story and length (~25–50 s; past edits 24.6–48.9 s).
+- Read `songs/MEANINGS.md` (what each song means). Pick the song section from its meaning, the moods table, the clip's story and length (~25–50 s; past edits 24.6–48.9 s).
   Find the drop (landing after the sung line, not the fill), fills, beat 1s and the 8th grid in `songmap.json`.
 - Lyrics in the section: `python -m amv align <song.wav> <lyrics.md> work/amvNN/align --from A --to B`; check
   `lyrics_spec_*.png` (word lines on the syllable onsets) and the reported file-vs-sung differences.
+
+## 2b. Story read (before choosing any shot): CLAUDE.md "Story first"
+- If `clips/<clip-slug>.md` exists, read it. Otherwise write it: identify the anime, arc/episode and characters
+  (from the transcript, the scene contact sheets and what you know of the show; say when you're unsure), where the
+  scene sits in the storyline, and a beat map in clip time (setup, dialogue lines with speaker and time, rising
+  tension, turning point, climax, aftermath; intensity of each; scene cuts). Upload it to Drive Clip notes
+  (`create_file`, parentId 1tA0BZ10RSr_2tQCETLs7yBd8dWv4-as6) and commit it.
+- Song: pick by the scene's pacing and story (high-intensity fights: Hanging by a Thread or Cassette). Read or write
+  `songs/<Song>-map.md` (build, climax/drop, fills, release, usable windows) and line the song's build/drop/release
+  up with the story's rising tension/turning point/aftermath. Keep every cut in episode order.
 
 ## 3. Design → spec
 Copy `specs/amv05_shine.yaml` as the template (keys documented in `specs/README.md`). Decide, following CLAUDE.md:

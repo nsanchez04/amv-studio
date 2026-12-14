@@ -6,6 +6,11 @@ TikTok as a **zoomed 9:16 MP4**. Five AMVs are done and approved (guides in `gui
 
 ## Standing rules (from the user, every AMV)
 - **One chat per AMV.** Every new AMV gets its own new chat/session. Don't start a second AMV in this one.
+- **Name the chat `AMV #N - <Anime> x <Song>`** (e.g. `AMV #8 - Kizumonogatari x Silk`) as soon as the anime and song
+  are known (`set_session_title` on this session); rename it if either changes.
+- **Keep chat replies short (terse).** Lead with the result or the question; a few short bullets at most; no
+  recaps of what you did step by step, no restating the plan. Only what the user needs to decide or look at.
+  (The plan page and the QA report stay complete; this is about chat messages.)
 - **One anime and one song per AMV. Never mix footage from different anime** (the user may explore that later,
   not now). A second clip of the same anime (e.g. #5's scene pack) is fine.
 - **Ask the user only for what only they can decide or do**: the anime/clip and song choice, the exact anime name
@@ -26,12 +31,37 @@ TikTok as a **zoomed 9:16 MP4**. Five AMVs are done and approved (guides in `gui
 - No on-screen text unless it's lyrics or dialogue captions. No branding in the video.
 - Keep the repo private; never commit secrets, tokens or the user's media (`work/` is git-ignored).
 
+## Story first: know the clip's story before cutting it (from the user, after #8)
+Every clip gets a **story read** before any shot is chosen, saved as `clips/<clip-slug>.md` (and uploaded to Drive
+AMV CONTENT/Clip notes, folder id 1tA0BZ10RSr_2tQCETLs7yBd8dWv4-as6). Reuse it if it already exists.
+- **Who and where:** the anime, arc/season/episode, the characters on screen (names, sides, what they want), and
+  where this scene sits in the storyline: what happened just before, what's at stake, how it ends.
+- **Beat map in clip time, in order:** setup / dialogue lines (who says what, with times) / rising tension /
+  turning point / climax / aftermath. Mark each beat's intensity (calm, building, peak) and its source scene cuts.
+- **Chronological order is a rule:** cuts follow the order things happen in the episode. Never pull a fight shot
+  from minutes earlier into a later moment; the story has to make sense to someone who knows the show.
+- **The opening framing shots** (the dialogue and setup before the song takes over) come from the story read:
+  pick the line that sets up the stakes, from the right point in the scene.
+- **Long clips:** pick the stretch whose pacing fits; don't flatten the whole clip into a montage.
+- **Song ↔ scene:** choose the song by the scene's pacing and story (high-intensity fights → Hanging by a Thread
+  or Cassette), then line the song's own shape up with the story: its build under the rising tension, its
+  climactic moment (the drop) on the story's turning point or biggest hit, its release on the aftermath. Each
+  song has its own build and climax points: keep them in `songs/<Song>-map.md` (from `amv songmap`: sections,
+  landings, fills, where it builds, where it peaks, usable 25-50 s windows) and reuse them.
+- On the plan page, show the story read (who, where in the story, the beat map) next to the song map so the user
+  can check that the moments line up.
+
+## What the songs mean: read `songs/MEANINGS.md` before planning any edit
+Confirmed with the user (Shine = regret over drug use: looking back at the wasted time, then doing it again).
+Pick footage whose story matches what the song says, put key lyric words on the shots that embody them. The
+same file is in AMV CONTENT/Lyrics/Song meanings.md (Drive) and in the shorts-studio repo; keep all three in sync.
+
 ## Song moods (Midnight Coup)
 | Song | Feel | Good for |
 |---|---|---|
 | Cassette | Edgy, high energy, longer build-up into the chorus | Long tension, then a big release |
 | Hanging by a Thread | Heavy, dark, high energy, short build-up, climactic chorus | Dark climaxes and fights |
-| Shine | Jangly, poppy, indie (Third Eye Blind-like) | Lighter, fun, romance; also a dialogue-led breakdown (#5) |
+| Shine | Jangly, poppy, indie (Third Eye Blind-like) over a confession of regret (drug use, wasted time, relapse) | Bittersweet looking back, "too late", escape and its cost (#5, #7) |
 | Silk | Dramatic, emotional edgy riff in the chorus, big instrumental ending | Dramatic/emotional peaks, finales |
 | Waterfall | Slow, atmospheric, moody, emotional chorus | Sad, quiet, reflective |
 

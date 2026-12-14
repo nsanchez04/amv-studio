@@ -19,6 +19,7 @@ FOLDERS = {
     'AMV Clips': '1Nc9zVbWFgfbEBG0nVcenZnKCcK_JfIrM',
     'AMV References': '184pkvn_4MVx39m0n8nS9MnO-ze7_a1Vu',
     'FINISHED AMV': '1KODkAUKqz4wEinkocy6sNmYCOUCHy2hK',
+    'Clip notes': '1tA0BZ10RSr_2tQCETLs7yBd8dWv4-as6',
 }
 SONGS = {   # WAVs, 48 kHz
     'Cassette': '1_uRLnGHAHA4WyDKgPOjTcW4Nb1tBIn6Z',
