@@ -75,9 +75,59 @@ def locate_lines(ws, lines):
 
 
 _mms = None
+W2V = 'facebook/wav2vec2-large-960h-lv60-self'
+_w2v = None
+def w2v_align(vocals, t0, t1, words):
+    """Fallback when torchaudio (MMS_FA) is missing: English wav2vec2 CTC (transformers) + a numpy Viterbi
+    forced alignment over the word letters (word boundary '|' between words, blanks allowed anywhere)."""
+    global _w2v
+    import torch
+    from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
+    if _w2v is None: _w2v = (Wav2Vec2ForCTC.from_pretrained(W2V).eval(), Wav2Vec2Processor.from_pretrained(W2V))
+    m, pr = _w2v
+    y, sr = load(vocals, t0, t1)
+    x = librosa.resample(y, orig_sr=sr, target_sr=SR16)
+    with torch.inference_mode():
+        lp = torch.log_softmax(m(torch.from_numpy(pr(x, sampling_rate=SR16).input_values[0])[None]).logits[0], -1).numpy()
+    voc = pr.tokenizer.get_vocab(); blank = voc['<pad>']
+    toks, owner = [], []
+    for wi, w in enumerate(words):
+        for ch in w.upper():
+            if ch in voc: toks.append(voc[ch]); owner.append(wi)
+    # CTC trellis over the extended label sequence (blank, t1, blank, t2, ..., blank)
+    L = [blank]
+    for t in toks: L += [t, blank]
+    T, S = lp.shape[0], len(L)
+    D = np.full((T, S), -np.inf); bp = np.zeros((T, S), np.int8)
+    D[0, 0] = lp[0, L[0]]; D[0, 1] = lp[0, L[1]]
+    for t in range(1, T):
+        for s in range(S):
+            c = [D[t - 1, s], D[t - 1, s - 1] if s > 0 else -np.inf,
+                 D[t - 1, s - 2] if s > 1 and L[s] != blank and L[s] != L[s - 2] else -np.inf]
+            k = int(np.argmax(c)); D[t, s] = c[k] + lp[t, L[s]]; bp[t, s] = k
+    s = S - 1 if D[-1, S - 1] >= D[-1, S - 2] else S - 2
+    path = [0] * T
+    for t in range(T - 1, -1, -1):
+        path[t] = s; s -= bp[t, s]
+    ratio = len(x) / T / SR16
+    spans = {}
+    for t, s in enumerate(path):
+        if s % 2 == 1:
+            wi = owner[s // 2]; a = spans.setdefault(wi, [t, t, []]); a[1] = t; a[2].append(float(np.exp(lp[t, L[s]])))
+    out = []
+    for wi in range(len(words)):
+        a, b, sc = spans.get(wi, [0, 0, [0.0]])
+        out.append((t0 + a * ratio, t0 + (b + 1) * ratio, float(np.mean(sc))))
+    return out, y, sr
+
+
 def mms_align(vocals, t0, t1, words):
     global _mms
-    import torch, torchaudio
+    import torch
+    try:
+        import torchaudio
+    except ImportError:
+        return w2v_align(vocals, t0, t1, words)
     bundle = torchaudio.pipelines.MMS_FA
     if _mms is None: _mms = bundle.get_model(with_star=False).eval()
     y, sr = load(vocals, t0, t1)
