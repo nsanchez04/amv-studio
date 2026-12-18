@@ -1,0 +1,104 @@
+# AMV #6B: Dark Souls III (opening cinematic trailer) x "Hanging by a Thread" (Midnight Coup), chorus 1:10-1:44.
+# Story (clips/dark-souls-3-opening-cinematic.md), all cuts in trailer order:
+#   float along (band in, steady)  = the dying world drifting by: Lothric, the pilgrim, his fall, graves, embers, ash knights
+#   fill 83.28 -> landing 83.88    = the fog bursts, the burning knight walks out (the drop)
+#   guitar break 91.15             = fire erupts through his armour (biggest hit)
+#   "and I return to be eyes on a soul" = the shrine, the bonfire lit, the horned knight: the Unkindled returns
+# v1: first render.
+name: Dark Souls III x Hanging by a Thread
+number: 6
+anime: "Dark Souls III"
+fps: 24
+workdir: work/amv06
+
+sources:
+  main: src/ds3_h264.mp4          # Drive 1Kj1haDwH-_P3KNOSb3G9Szxe7Cls-FLs (VP9 1920x1080 24 fps, transcoded)
+
+song:
+  file: src/Hanging by a Thread.wav
+  start: SONG0
+  end: SONG_END
+
+vars:
+  SONG0: 70.19        # chorus: drums land (onset 70.194), right after "crystallize"
+  FILL: 83.117        # fill (83.28-83.88 hits) on the 8th grid
+  HIT: 83.80          # landing after the fill (drum onset 83.801): the burning knight, on "I return"
+  ERUPT: 91.15        # vocals out, guitar break (drum onset 91.150): fire erupts
+  RETURN: 96.378      # "Eyes on a soul" starts 96.46
+  SONG_END: 104.10    # drums drop out at 103.69, fade inside the fill
+  FADE_ST: 102.95
+
+grades:
+  ash:   ["eq=contrast=1.05:saturation=0.85:gamma=1.04"]
+  ember: ["eq=contrast=1.10:saturation=1.12:gamma=1.06"]
+  shrine: ["eq=contrast=1.05:saturation=0.95:gamma=1.08"]
+
+windows:
+  pic:   [62, 132, 1795, 816]     # 2.35:1 letterbox (y 132..948) -> 2.2:1
+
+shots:
+  # BUILD: the world fades (first half of the trailer). "Float along ... through infinity"
+  - {at: SONG0,   from: 14.00,  grade: ash, win: pic, fadein: 0.12, note: "Lothric through the fog, castle on the horizon (FLOAT ALONG)"}
+  - {at: 73.695,  from: 41.10,  grade: ash, win: pic, note: "a pilgrim giant trudging through the ash storm (THROUGH INFINITY)"}
+  - {at: 76.137,  from: 44.40,  grade: ash, win: pic, note: "his caged burden from behind (FLOAT ALONG)"}
+  - {at: 77.882,  from: 50.40,  grade: ash, win: pic, note: "he sinks to the ground (THROUGH THE ENDLESS SEA)"}
+  - {at: 80.325,  from: 67.20,  grade: ash, win: pic, note: "graves, ruined towers (Cemetery of Ash)"}
+  - {at: 81.372,  from: 88.40,  grade: ash, win: pic, lift: 1.15, note: "drum break: the dead creature, embers still glowing"}
+  - {at: 82.070,  from: 100.20, grade: ash, win: pic, note: "ash knights kneeling at their swords"}
+  - {at: FILL,    from: 110.96, grade: ash, win: pic, note: "fill: the fog bursts (AND I)"}
+  # DROP: the burning knight (second half). "And I return to be"
+  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.12, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog (RETURN)"}
+  - {at: 86.258,  from: 120.00, grade: ember, win: pic, punch: 0.04, note: "the burning gauntlet (TO)"}
+  - {at: 87.654,  from: 122.40, grade: ember, win: pic, note: "the greatsword, low angle (BE)"}
+  - {at: 89.050,  from: 126.60, grade: ember, win: pic, note: "low-angle hero shot, he lifts his head"}
+  - {at: ERUPT,   from: 135.70, grade: ember, win: pic, flash: orange, flash_d: 0.18, shake: 8, punch: 0.06, note: "guitar break: fire erupts through his armour"}
+  # RELEASE: "Eyes on a soul": the Unkindled returns
+  - {at: RETURN,  from: 146.80, grade: shrine, win: pic, trans: [fadeblack, 0.35], note: "EYES: hands reach for the light"}
+  - {at: 98.472,  from: 157.00, grade: shrine, win: pic, note: "ON A SOUL: Firelink Shrine, the Fire Keeper"}
+  - {at: 100.217, from: 174.00, grade: ember, win: pic, lift: 1.4, note: "the bonfire flares around the coiled sword"}
+  - {at: 101.613, from: 186.00, grade: ember, win: pic, lift: 1.15, note: "the horned knight in the red cape (end)"}
+
+# Word onsets: Whisper words + the wav2vec2 alignment, checked on the vocal-stem spectrogram (work/amv06/align_hang).
+# The chorus is sung once here ("float along x2 through infinity / float along x2 through the endless sea"), then
+# "and I return to be" over the drop and "eyes on a soul" after the guitar break.
+lyrics:
+  - {kind: line, corner: tl, size: M, end: 73.60, rows: [[[FLOAT, 71.80]], [[ALONG, 72.10]]]}
+  - {kind: line, corner: br, size: S, end: 75.50, rows: [[[THROUGH, 73.83]], [[INFINITY, 74.14, M]]]}
+  - {kind: line, corner: tr, size: M, end: 77.85, rows: [[[FLOAT, 75.60]], [[ALONG, 76.28]]]}
+  - {kind: line, corner: bl, size: S, end: 80.25, rows: [[[THROUGH, 77.96], [THE, 78.32]], [[ENDLESS, 78.64, M], [SEA, 79.32, M]]]}
+  - {kind: boss, corner: bl, size: M, end: 89.00, rows: [[[AND, 83.24], [I, 83.68], [RETURN, 84.86], [TO, 85.89], [BE, 87.38]]]}
+  - {kind: banner, color: gold, size: L, end: 102.85, y: 0.5, rows: [[[EYES, 96.46], [ON, 97.40], [A, 98.19], [SOUL, 98.48]]]}
+
+text:
+  style: souls
+  fonts: {serif: Cinzel-Variable.ttf}
+  weight: 520
+  colors: {gold: "#E8C878", red: "#B3201C", bone: "#E9E4D8"}
+  sizes: {XL: 150, L: 110, M: 78, S: 56}
+  margin: 70
+  lead_frames: 2
+
+audio:
+  fadein: 0.10
+  fade_out: [FADE_ST, SONG_END]
+  fade_power: 1.4
+  lufs: -14
+  true_peak: -1
+
+plan:
+  summary: >-
+    Hanging by a Thread from the chorus (1:10) to 1:44. The steady first "float along" carries the first half of the
+    trailer: the world drifting past in fog, a pilgrim falling before he reaches Lothric, graves, the last embers, the
+    kneeling ash knights. The fog bursts on the drum fill and the burning knight walks out on the landing (83.80), right on
+    "and I return to be"; fire erupts through his armour when the vocals drop out for the guitar (91.15). "Eyes on a
+    soul" is the release: the hands at the light, the Fire Keeper, the bonfire lit, the horned knight.
+  text_style: >-
+    The game's own screens: Cinzel caps. Quiet lines as plain serif lines in the corners, AND I RETURN TO BE
+    as a boss name over a red health bar under the burning knight, and EYES ON A SOUL as the big "YOU DIED / BONFIRE LIT" banner.
+  ending: >-
+    The horned knight in the red cape holds while the drums drop out (103.69); the fade sits inside that fill.
+  questions:
+    - "Final file name: Dark Souls III x Hanging by a Thread.mp4?"
+
+output:
+  final_name: "Dark Souls III x Hanging by a Thread.mp4"

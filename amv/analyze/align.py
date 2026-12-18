@@ -81,6 +81,8 @@ def w2v_align(vocals, t0, t1, words):
     """Fallback when torchaudio (MMS_FA) is missing: English wav2vec2 CTC (transformers) + a numpy Viterbi
     forced alignment over the word letters (word boundary '|' between words, blanks allowed anywhere)."""
     global _w2v
+    from huggingface_hub import try_to_load_from_cache
+    if try_to_load_from_cache(W2V, 'config.json'): os.environ.setdefault('HF_HUB_OFFLINE', '1')   # cached: no Hub calls (rate limits)
     import torch
     from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
     if _w2v is None: _w2v = (Wav2Vec2ForCTC.from_pretrained(W2V).eval(), Wav2Vec2Processor.from_pretrained(W2V))

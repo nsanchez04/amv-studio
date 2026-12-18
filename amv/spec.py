@@ -64,8 +64,11 @@ def load(path):
     # captions: [on, off, text] -> resolve times only
     spec['captions'] = [[_resolve(a, names), _resolve(b, names), t] for a, b, t in (raw.get('captions') or [])]
     # lyrics: rows of [word, time, size]; words stay strings even if they look like numbers / names
-    spec['lyrics'] = [dict(corner=b['corner'], end=_resolve(b['end'], names),
-                           rows=[[[str(w), _resolve(t, names), str(sz)] for w, t, sz in row] for row in b['rows']],
+    # (size is optional per word: it falls back to the block's 'size', then M; 'corner' is optional for styles
+    # whose blocks place themselves, e.g. the souls banner)
+    spec['lyrics'] = [dict(corner=b.get('corner', 'cc'), end=_resolve(b['end'], names),
+                           rows=[[[str(w[0]), _resolve(w[1], names), str(w[2] if len(w) > 2 else b.get('size', 'M'))]
+                                  for w in row] for row in b['rows']],
                            **{k: v for k, v in b.items() if k not in ('corner', 'end', 'rows')})
                       for b in (raw.get('lyrics') or [])]
     spec['grades'] = raw.get('grades') or {}

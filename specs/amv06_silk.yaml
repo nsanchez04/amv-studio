@@ -1,0 +1,96 @@
+# AMV #6C: Dark Souls III (opening cinematic trailer) x "Silk" (Midnight Coup): the whole instrumental outro, 2:25 to the end.
+# Story (clips/dark-souls-3-opening-cinematic.md), all cuts in trailer order, close to the trailer's own pace:
+#   2:25-3:11 the riff builds (fills 179.6, 191.1)  = the dying world: Lothric, the pilgrims, the fall, graves, the cave
+#                                                      and its embers, the kneeling ash knights; the fog bursts on the fill
+#   3:11.65 the band at full weight (after the 191.1 fill) = the burning knight; fire erupts through his armour
+#   3:33.5 fill -> 3:36.4 drumless ring-out = the shrine, the bonfire lit, the horned knight; fade to silence (223.84)
+# The outro is instrumental (the "vocals" demucs finds from 186 s are the lead guitar), so there is no text.
+# v1: first render.
+name: Dark Souls III x Silk
+number: 6
+anime: "Dark Souls III"
+fps: 24
+workdir: work/amv06
+
+sources:
+  main: src/ds3_h264.mp4          # Drive 1Kj1haDwH-_P3KNOSb3G9Szxe7Cls-FLs (VP9 1920x1080 24 fps, transcoded)
+
+song:
+  file: src/Silk.wav
+  start: SONG0
+  end: SONG_END
+
+vars:
+  SONG0: 145.09       # 2:25: the quieter riff starts (drum onset 145.090)
+  FILL1: 179.651      # drum fill 179.63-180.43
+  FILL2: 190.925      # fill 191.10-191.70
+  HIT: 191.646        # the band at full weight (drum onset 191.646)
+  ERUPT: 208.017
+  FILL3: 213.472      # last fill (drum onset 213.473)
+  RING: 216.381       # drums out: guitars ring
+  SONG_END: 223.84    # silence
+  FADE_ST: 220.90
+
+grades:
+  ash:   ["eq=contrast=1.05:saturation=0.85:gamma=1.04"]
+  ember: ["eq=contrast=1.10:saturation=1.12:gamma=1.06"]
+  shrine: ["eq=contrast=1.05:saturation=0.95:gamma=1.08"]
+
+windows:
+  pic:   [62, 132, 1795, 816]     # 2.35:1 letterbox (y 132..948) -> 2.2:1
+
+shots:
+  # BUILD (2:25-3:11): the world fades
+  - {at: SONG0,   from: 8.60,   grade: ash, win: pic, fadein: 1.20, note: "out of black: ruined lands in fog"}
+  - {at: 150.922, from: 14.50,  grade: ash, win: pic, note: "Lothric, the castle on the horizon in the light"}
+  - {at: 156.013, from: 28.08,  grade: ash, win: pic, note: "pilgrims far off in the ash storm (before the credit at 29.5)"}
+  - {at: 157.468, from: 41.00,  grade: ash, win: pic, note: "a pilgrim giant trudging, legs and staff"}
+  - {at: 162.196, from: 45.80,  grade: ash, win: pic, note: "his caged burden from behind"}
+  - {at: 165.105, from: 48.80,  grade: ash, win: pic, note: "he stops and sinks to the ground"}
+  - {at: 170.924, from: 62.40,  grade: ash, win: pic, trans: [fadeblack, 0.50], note: "dead forest, ruined towers under storm clouds"}
+  - {at: 176.015, from: 68.40,  grade: ash, win: pic, note: "the graves"}
+  - {at: FILL1,   from: 79.40,  grade: ash, win: pic, lift: 1.15, note: "fill: into the dark cave"}
+  - {at: 182.924, from: 87.40,  grade: ash, win: pic, lift: 1.15, note: "the dead creature, embers still glowing inside"}
+  - {at: 185.834, from: 97.00,  grade: ash, win: pic, note: "ash knights kneeling at their swords, embers in the air"}
+  - {at: 189.107, from: 104.00, grade: ash, win: pic, note: "light breaks on the horizon behind them"}
+  - {at: FILL2,   from: 110.96, grade: ash, win: pic, note: "fill: the fog bursts"}
+  # FULL WEIGHT (3:11.65-3:33.5): the burning knight
+  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.14, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog"}
+  - {at: 197.107, from: 119.80, grade: ember, win: pic, punch: 0.04, note: "the burning gauntlet"}
+  - {at: 198.925, from: 122.20, grade: ember, win: pic, note: "the greatsword, low angle"}
+  - {at: 201.107, from: 126.00, grade: ember, win: pic, note: "low-angle hero shot"}
+  - {at: 205.108, from: 130.40, grade: ember, win: pic, note: "he lifts his head, the first fire in the armour"}
+  - {at: ERUPT,   from: 135.30, grade: ember, win: pic, flash: orange, flash_d: 0.20, shake: 8, punch: 0.06, note: "fire erupts through his armour"}
+  # RELEASE (3:33.5-end): the fire is linked
+  - {at: FILL3,   from: 146.70, grade: shrine, win: pic, trans: [fadeblack, 0.30], note: "last fill: hands reach for the light"}
+  - {at: 214.926, from: 157.20, grade: shrine, win: pic, note: "Firelink Shrine, the Fire Keeper"}
+  - {at: RING,    from: 172.80, grade: ember, win: pic, lift: 1.4, note: "drums out: the bonfire flares up"}
+  - {at: 218.927, from: 180.80, grade: ember, win: pic, lift: 1.2, note: "a hand on the coiled sword"}
+  - {at: 220.381, from: 186.00, grade: ember, win: pic, lift: 1.15, note: "the horned knight in the red cape, fading out"}
+
+lyrics: []
+
+audio:
+  fadein: 1.0
+  fade_out: [FADE_ST, SONG_END]
+  fade_power: 1.4
+  lufs: -14
+  true_peak: -1
+
+plan:
+  summary: >-
+    The whole Silk outro (2:25 to the end, 78.8 s), the longest edit so far, cut close to the trailer's own pace. The
+    quieter riff and its long build carry the first half: fog, Lothric, the pilgrims, one falling, the graves, the cave
+    and its embers, the kneeling ash knights, the fog bursting on the 3:11 fill. When the band hits full weight
+    (191.65) the burning knight walks out; fire erupts through his armour at 208. The last fill and the drumless
+    ring-out are the release: the shrine, the Fire Keeper, the bonfire flaring up, the horned knight as the music
+    fades to silence.
+  text_style: "No text: the outro is instrumental (house rule: text only for lyrics or dialogue)."
+  ending: >-
+    The horned knight holds through the guitars' ring-out; picture and sound fade together (220.9 to 223.84).
+  questions:
+    - "78.8 s is long for TikTok (past edits 24.6-48.9 s). Keep the whole outro, or start later (e.g. 2:56)?"
+    - "Final file name: Dark Souls III x Silk.mp4?"
+
+output:
+  final_name: "Dark Souls III x Silk.mp4"

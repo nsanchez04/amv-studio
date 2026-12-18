@@ -93,7 +93,7 @@ def page(b, sts, songmap=None, align=None, scans=()):
                              'flash' if fx.get('flash') else None, f"{fx['trans'][0]} {fx['trans'][1]}s in" if fx.get('trans') else None,
                              'rgb' if fx.get('rgb') else None, 'punch' if fx.get('punch') else None) if c]
         lines = [p['text'] for p in pieces if a - 0.05 <= p['at'] < e]
-        words = [w for blk in sp.get('lyrics') or [] for row in blk['rows'] for w, t, _ in row if a <= t < e]
+        words = [w[0] for blk in sp.get("lyrics") or [] for row in blk["rows"] for w in row if a <= w[1] < e]
         mark = " <span class='drop'>DROP</span>" if drop_t and abs(a - drop_t) < 0.02 else ''
         parts.append(f"<div class='card shot'><img alt='shot {s['i']}' src='{b64(s['file'])}'><div class='meta'>"
                      f"<b>#{s['i']:02d}</b> {a:.2f}–{e:.2f} ({s['dur']:.2f} s){mark} · {esc(fx.get('_srcname', 'main'))} @ {s['src']:.2f}<br>"

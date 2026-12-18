@@ -1,0 +1,108 @@
+# AMV #6A: Dark Souls III (opening cinematic trailer) x "Cassette" (Midnight Coup): pre-chorus riff + chorus, 1:07.87-1:47.55.
+# Story (clips/dark-souls-3-opening-cinematic.md), all cuts in trailer order:
+#   pre-chorus riff (wordless "oh" vocals, 70.46-81.5) = the dying world: Lothric, the pilgrim and his fall,
+#     graves, embers, ash knights; fill 80.3 = the fog bursts
+#   drop 81.525 "Fields of us, arms in the air" = the burning knight; "to dawn a new day" = fire erupts through him
+#   chorus 2 = the shrine, the bonfire lit ("to dawn a new day": BONFIRE LIT), the horned knight to the end
+# Song times reused from AMV #3 (same section): riff 67.87, drop 81.525, A-flat7 hit 104.28, last hit 106.14, end 107.55.
+# v1: first render.
+name: Dark Souls III x Cassette
+number: 6
+anime: "Dark Souls III"
+fps: 24
+workdir: work/amv06
+
+sources:
+  main: src/ds3_h264.mp4          # Drive 1Kj1haDwH-_P3KNOSb3G9Szxe7Cls-FLs (VP9 1920x1080 24 fps, transcoded)
+
+song:
+  file: src/Cassette.wav
+  start: SONG0
+  end: SONG_END
+
+vars:
+  SONG0: 67.872       # the pre-chorus riff (drum onset 67.872)
+  FILL: 80.277        # drum fill 80.30-81.21
+  HIT: 81.525         # the drop: band lands after the fill (drum onset 81.525); "Fields" at 81.88
+  ERUPT: 87.104       # "To dawn a new day" (to 87.28, dawn 87.54)
+  CH2: 94.863         # fill 93.52-94.44, chorus 2 "Fields of us" ~95.0
+  BONFIRE: 100.449    # chorus 2 "to dawn a new day" (to 100.52), inside the bonfire shot
+  AB7: 104.281        # the A-flat7 hit
+  LAST: 106.138       # last big hit
+  SONG_END: 107.55    # the guitar's A-flat vibrato settles (verse 2 starts 107.59)
+  FADE_ST: 106.40
+
+grades:
+  ash:   ["eq=contrast=1.05:saturation=0.85:gamma=1.04"]
+  ember: ["eq=contrast=1.10:saturation=1.12:gamma=1.06"]
+  shrine: ["eq=contrast=1.05:saturation=0.95:gamma=1.08"]
+
+windows:
+  pic:   [62, 132, 1795, 816]     # 2.35:1 letterbox (y 132..948) -> 2.2:1
+
+shots:
+  # PRE-CHORUS RIFF: the world fades (first half of the trailer)
+  - {at: SONG0,   from: 14.20,  grade: ash, win: pic, fadein: 0.10, note: "Lothric through the fog, castle on the horizon"}
+  - {at: 70.656,  from: 41.10,  grade: ash, win: pic, note: "a pilgrim giant trudging through the ash"}
+  - {at: 73.139,  from: 44.40,  grade: ash, win: pic, note: "his caged burden"}
+  - {at: 75.312,  from: 49.60,  grade: ash, win: pic, note: "he sinks to the ground"}
+  - {at: 77.794,  from: 67.20,  grade: ash, win: pic, note: "graves, ruined towers (Cemetery of Ash)"}
+  - {at: 79.036,  from: 88.40,  grade: ash, win: pic, lift: 1.15, note: "the dead creature, embers still glowing"}
+  - {at: FILL,    from: 100.40, grade: ash, win: pic, note: "fill: ash knights kneeling at their swords"}
+  - {at: 80.898,  from: 110.96, grade: ash, win: pic, note: "fill end: the fog bursts"}
+  # CHORUS 1: the burning knight (second half)
+  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.12, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog (FIELDS OF US)"}
+  - {at: 84.001,  from: 120.00, grade: ember, win: pic, punch: 0.04, note: "the burning gauntlet (ARMS IN THE AIR)"}
+  - {at: 85.242,  from: 122.40, grade: ember, win: pic, note: "the greatsword, low angle"}
+  - {at: 86.484,  from: 127.40, grade: ember, win: pic, note: "low-angle hero shot, he lifts his head"}
+  - {at: ERUPT,   from: 135.40, grade: ember, win: pic, flash: orange, flash_d: 0.18, shake: 8, punch: 0.06, note: "TO DAWN A NEW DAY: fire erupts through his armour"}
+  # CHORUS 2: the bonfire is lit (the new day)
+  - {at: 92.692,  from: 146.30, grade: shrine, win: pic, trans: [fadeblack, 0.40], note: "the flames die into black; hands reach for the light"}
+  - {at: CH2,     from: 157.00, grade: shrine, win: pic, note: "fields of us: Firelink Shrine, the Fire Keeper"}
+  - {at: 97.346,  from: 171.80, grade: ember, win: pic, lift: 1.4, note: "arms in the air: the bonfire catches in the dark, grows into TO DAWN A NEW DAY"}
+  - {at: 102.932, from: 180.70, grade: ember, win: pic, lift: 1.2, note: "a hand on the coiled sword"}
+  - {at: AB7,     from: 186.00, grade: ember, win: pic, lift: 1.15, flash: orange, flash_d: 0.10, note: "A-flat7 hit: the horned knight in the red cape (end)"}
+
+# Word onsets: Whisper words + wav2vec2 alignment, read off the vocal-stem spectrogram (work/amv06/align_cas).
+lyrics:
+  - {kind: boss, corner: bl, size: M, end: 83.90, rows: [[[FIELDS, 81.88], [OF, 82.45], [US, 82.90]]]}
+  - {kind: line, corner: tr, size: M, end: 86.40, rows: [[[ARMS, 83.35]], [[IN, 83.63, S], [THE, 83.75, S]], [[AIR, 83.97, L]]]}
+  - {kind: banner, color: bone, size: L, end: 91.00, y: 0.42, rows: [[[TO, 87.28], [DAWN, 87.54]], [[A, 88.79, M], [NEW, 89.03, M], [DAY, 89.42, M]]]}
+  - {kind: banner, color: gold, size: L, end: 104.20, y: 0.5, rows: [[[TO, 100.52], [DAWN, 100.70]], [[A, 101.95, M], [NEW, 102.20, M], [DAY, 102.56, M]]]}
+
+text:
+  style: souls
+  fonts: {serif: Cinzel-Variable.ttf}
+  weight: 520
+  colors: {gold: "#E8C878", red: "#B3201C", bone: "#E9E4D8"}
+  sizes: {XL: 150, L: 110, M: 78, S: 56}
+  margin: 70
+  lead_frames: 2
+
+audio:
+  fadein: 0.08
+  fade_out: [FADE_ST, SONG_END]
+  fade_power: 1.4
+  lufs: -14
+  true_peak: -1
+
+plan:
+  summary: >-
+    Cassette from the pre-chorus riff (1:07.87) through the chorus to 1:47.55, the same section as #3. The riff carries
+    the first half of the trailer: Lothric in fog, a pilgrim trudging north and sinking to the ground under the
+    wordless "oh" vocals, the graves, the last embers, the kneeling ash knights; the fog bursts on the drum fill. The drop
+    (81.525) is the burning knight walking out of the fog on "Fields of us"; fire erupts through his armour on the
+    first "to dawn a new day". Chorus 2 is the release the song is about: the shrine, the Fire Keeper, and the
+    bonfire flaring up on the second "to dawn a new day" (the fire linked, a new age), ending on the horned knight.
+  text_style: >-
+    The game's own screens, Cinzel caps, no text over the riff (its vocals are wordless): FIELDS OF US as a boss name over a red health bar under the burning knight, ARMS IN THE AIR stacked top right,
+    TO DAWN A NEW DAY as the "YOU DIED" banner on the eruption (bone white), and again in gold as "BONFIRE LIT" on the
+    bonfire.
+  ending: >-
+    The horned knight lands on the A-flat7 hit (104.28) and holds through the last hit; the fade sits inside the
+    guitar's vibrato (106.40 to 107.55).
+  questions:
+    - "Final file name: Dark Souls III x Cassette.mp4?"
+
+output:
+  final_name: "Dark Souls III x Cassette.mp4"
