@@ -59,7 +59,7 @@ shots:
   # CHORUS 2: the bonfire is lit (the new day)
   - {at: 92.692,  from: 146.30, grade: shrine, win: pic, trans: [fadeblack, 0.40], note: "the flames die into black; hands reach for the light"}
   - {at: CH2,     from: 157.00, grade: shrine, win: pic, note: "fields of us: Firelink Shrine, the Fire Keeper"}
-  - {at: 97.346,  from: 171.80, grade: ember, win: pic, lift: 1.4, note: "arms in the air: the bonfire catches in the dark, grows into TO DAWN A NEW DAY"}
+  - {at: 97.346,  from: 173.80, grade: ember, win: pic, lift: 1.7, note: "arms in the air: the bonfire catches in the dark, grows into TO DAWN A NEW DAY"}
   - {at: 102.932, from: 180.70, grade: ember, win: pic, lift: 1.2, note: "a hand on the coiled sword"}
   - {at: AB7,     from: 186.00, grade: ember, win: pic, lift: 1.15, note: "A-flat7 hit: the horned knight in the red cape (end)"}
 

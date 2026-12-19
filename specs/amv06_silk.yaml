@@ -64,7 +64,7 @@ shots:
   # RELEASE (3:33.5-end): the fire is linked
   - {at: FILL3,   from: 146.70, grade: shrine, win: pic, trans: [fadeblack, 0.30], note: "last fill: hands reach for the light"}
   - {at: 214.926, from: 157.20, grade: shrine, win: pic, note: "Firelink Shrine, the Fire Keeper"}
-  - {at: RING,    from: 172.80, grade: ember, win: pic, lift: 1.4, note: "drums out: the bonfire flares up"}
+  - {at: RING,    from: 173.60, grade: ember, win: pic, lift: 1.7, note: "drums out: the bonfire flares up"}
   - {at: 218.927, from: 180.80, grade: ember, win: pic, lift: 1.2, note: "a hand on the coiled sword"}
   - {at: 220.381, from: 186.00, grade: ember, win: pic, lift: 1.15, note: "the horned knight in the red cape, fading out"}
 
