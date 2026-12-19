@@ -47,11 +47,11 @@ shots:
   - {at: 82.070,  from: 100.20, grade: ash, win: pic, note: "ash knights kneeling at their swords"}
   - {at: FILL,    from: 110.96, grade: ash, win: pic, note: "fill: the fog bursts (AND I)"}
   # DROP: the burning knight (second half). "And I return to be"
-  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.12, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog (RETURN)"}
+  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.08, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog (RETURN)"}
   - {at: 86.258,  from: 120.00, grade: ember, win: pic, punch: 0.04, note: "the burning gauntlet (TO)"}
   - {at: 87.654,  from: 122.40, grade: ember, win: pic, note: "the greatsword, low angle (BE)"}
   - {at: 89.050,  from: 126.60, grade: ember, win: pic, note: "low-angle hero shot, he lifts his head"}
-  - {at: ERUPT,   from: 135.70, grade: ember, win: pic, flash: orange, flash_d: 0.18, shake: 8, punch: 0.06, note: "guitar break: fire erupts through his armour"}
+  - {at: ERUPT,   from: 135.70, grade: ember, win: pic, shake: 8, punch: 0.06, note: "guitar break: fire erupts through his armour"}
   # RELEASE: "Eyes on a soul": the Unkindled returns
   - {at: RETURN,  from: 146.80, grade: shrine, win: pic, trans: [fadeblack, 0.35], note: "EYES: hands reach for the light"}
   - {at: 98.472,  from: 157.00, grade: shrine, win: pic, note: "ON A SOUL: Firelink Shrine, the Fire Keeper"}

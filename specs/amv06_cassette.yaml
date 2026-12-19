@@ -51,17 +51,17 @@ shots:
   - {at: FILL,    from: 100.40, grade: ash, win: pic, note: "fill: ash knights kneeling at their swords"}
   - {at: 80.898,  from: 110.96, grade: ash, win: pic, note: "fill end: the fog bursts"}
   # CHORUS 1: the burning knight (second half)
-  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.12, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog (FIELDS OF US)"}
+  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.08, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog (FIELDS OF US)"}
   - {at: 84.001,  from: 120.00, grade: ember, win: pic, punch: 0.04, note: "the burning gauntlet (ARMS IN THE AIR)"}
   - {at: 85.242,  from: 122.40, grade: ember, win: pic, note: "the greatsword, low angle"}
   - {at: 86.484,  from: 127.40, grade: ember, win: pic, note: "low-angle hero shot, he lifts his head"}
-  - {at: ERUPT,   from: 135.40, grade: ember, win: pic, flash: orange, flash_d: 0.18, shake: 8, punch: 0.06, note: "TO DAWN A NEW DAY: fire erupts through his armour"}
+  - {at: ERUPT,   from: 135.40, grade: ember, win: pic, shake: 8, punch: 0.06, note: "TO DAWN A NEW DAY: fire erupts through his armour"}
   # CHORUS 2: the bonfire is lit (the new day)
   - {at: 92.692,  from: 146.30, grade: shrine, win: pic, trans: [fadeblack, 0.40], note: "the flames die into black; hands reach for the light"}
   - {at: CH2,     from: 157.00, grade: shrine, win: pic, note: "fields of us: Firelink Shrine, the Fire Keeper"}
   - {at: 97.346,  from: 171.80, grade: ember, win: pic, lift: 1.4, note: "arms in the air: the bonfire catches in the dark, grows into TO DAWN A NEW DAY"}
   - {at: 102.932, from: 180.70, grade: ember, win: pic, lift: 1.2, note: "a hand on the coiled sword"}
-  - {at: AB7,     from: 186.00, grade: ember, win: pic, lift: 1.15, flash: orange, flash_d: 0.10, note: "A-flat7 hit: the horned knight in the red cape (end)"}
+  - {at: AB7,     from: 186.00, grade: ember, win: pic, lift: 1.15, note: "A-flat7 hit: the horned knight in the red cape (end)"}
 
 # Word onsets: Whisper words + wav2vec2 alignment, read off the vocal-stem spectrogram (work/amv06/align_cas).
 lyrics:

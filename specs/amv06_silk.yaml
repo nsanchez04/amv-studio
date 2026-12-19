@@ -55,12 +55,12 @@ shots:
   - {at: 189.107, from: 104.00, grade: ash, win: pic, note: "light breaks on the horizon behind them"}
   - {at: FILL2,   from: 110.96, grade: ash, win: pic, note: "fill: the fog bursts"}
   # FULL WEIGHT (3:11.65-3:33.5): the burning knight
-  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.14, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog"}
+  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.08, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog"}
   - {at: 197.107, from: 119.80, grade: ember, win: pic, punch: 0.04, note: "the burning gauntlet"}
   - {at: 198.925, from: 122.20, grade: ember, win: pic, note: "the greatsword, low angle"}
   - {at: 201.107, from: 126.00, grade: ember, win: pic, note: "low-angle hero shot"}
   - {at: 205.108, from: 130.40, grade: ember, win: pic, note: "he lifts his head, the first fire in the armour"}
-  - {at: ERUPT,   from: 135.30, grade: ember, win: pic, flash: orange, flash_d: 0.20, shake: 8, punch: 0.06, note: "fire erupts through his armour"}
+  - {at: ERUPT,   from: 135.30, grade: ember, win: pic, shake: 8, punch: 0.06, note: "fire erupts through his armour"}
   # RELEASE (3:33.5-end): the fire is linked
   - {at: FILL3,   from: 146.70, grade: shrine, win: pic, trans: [fadeblack, 0.30], note: "last fill: hands reach for the light"}
   - {at: 214.926, from: 157.20, grade: shrine, win: pic, note: "Firelink Shrine, the Fire Keeper"}
