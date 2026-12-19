@@ -53,8 +53,6 @@ shots:
   - {at: 88.352, from: 123.3, grade: ember, win: pic}
   - {at: 89.748, from: 127.0, grade: ember, win: pic}
   - {at: ERUPT, from: 136.95, grade: ember, win: pic, shake: 8, punch: 0.06}
-  - {at: 92.539, from: 138.7, grade: ember, win: pic, zoom: 0.3, cx: 0.65, cy: 0.1}
-  - {at: 93.935, from: 140.15, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45}
   - {at: 95.331, from: 157.0, grade: shrine, win: pic}
   - {at: 96.727, from: 162.0, grade: shrine, win: pic}
   - {at: 98.123, from: 172.8, grade: ember, win: pic, lift: 1.6, trans: [fadeblack, 0.3]}
