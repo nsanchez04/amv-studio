@@ -37,39 +37,28 @@ windows:
   pic:   [62, 132, 1795, 816]     # 2.35:1 letterbox (y 132..948) -> 2.2:1
 
 shots:
-  - {at: SONG0, from: 11.0, grade: ash, win: pic, fadein: 0.12, note: "Lothric, ruined lands in fog (FLOAT ALONG)"}
-  - {at: 71.601, from: 14.0, grade: ash, win: pic, zoom: 0.18, note: "the camera drifts on"}
-  - {at: 72.997, from: 18.0, grade: ash, win: pic, note: "the castle in the pale light (THROUGH INFINITY)"}
-  - {at: 74.043, from: 27.3, grade: ash, win: pic, note: "a pilgrim giant in the ash storm"}
-  - {at: 74.741, from: 28.1, grade: ash, win: pic, note: "more pilgrims far off in the haze (FLOAT ALONG)"}
-  - {at: 75.439, from: 41.0, grade: ash, win: pic, note: "his legs and staff"}
-  - {at: 76.486, from: 44.5, grade: ash, win: pic, zoom: 0.18, note: "his caged burden"}
-  - {at: 77.533, from: 49.0, grade: ash, win: pic, note: "he sinks to the ground (THROUGH THE ENDLESS SEA)"}
-  - {at: 78.58, from: 63.5, grade: ash, win: pic, lift: 1.1, note: "dead forest, towers under storm clouds"}
-  - {at: 79.627, from: 71.0, grade: ash, win: pic, zoom: 0.18, lift: 1.15, note: "the graves"}
-  - {at: 80.325, from: 83.0, grade: ash, win: pic, lift: 1.25, note: "the dark cave"}
-  - {at: 81.023, from: 90.5, grade: ash, win: pic, lift: 1.2, note: "the dead creature, embers glowing"}
-  - {at: 81.721, from: 98.0, grade: ash, win: pic, lift: 1.1, note: "ash knights kneeling at their swords"}
-  - {at: 82.419, from: 104.5, grade: ash, win: pic, zoom: 0.18, note: "light on the horizon"}
+  - {at: SONG0, from: 12.0, grade: ash, win: pic, fadein: 0.12, note: "Lothric, ruined lands in fog (FLOAT ALONG)"}
+  - {at: 71.95, from: 18.0, grade: ash, win: pic, note: "the castle in the pale light (THROUGH INFINITY)"}
+  - {at: 73.346, from: 28.1, grade: ash, win: pic, note: "pilgrims far off in the ash storm"}
+  - {at: 74.392, from: 41.0, grade: ash, win: pic, note: "a pilgrim giant trudging on, legs and staff (FLOAT ALONG)"}
+  - {at: 75.788, from: 44.4, grade: ash, win: pic, note: "his caged burden"}
+  - {at: 77.184, from: 50.0, grade: ash, win: pic, note: "he has sunk to the ground (THROUGH THE ENDLESS SEA)"}
+  - {at: 78.58, from: 70.0, grade: ash, win: pic, lift: 1.15, note: "the graves"}
+  - {at: 79.976, from: 89.5, grade: ash, win: pic, lift: 1.2, note: "the dead creature, embers still glowing"}
+  - {at: 81.372, from: 98.0, grade: ash, win: pic, lift: 1.1, note: "ash knights kneeling at their swords"}
   - {at: FILL, from: 110.96, grade: ash, win: pic, note: "fill: the fog bursts (AND I)"}
   - {at: HIT, from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.08, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog (RETURN)"}
-  - {at: 85.211, from: 116.5, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45, punch: 0.03, note: "the knight, closer"}
-  - {at: 86.258, from: 119.9, grade: ember, win: pic, zoom: 0.3, cx: 0.65, cy: 0.1, punch: 0.03, note: "the burning gauntlet (TO)"}
-  - {at: 87.305, from: 123.2, grade: ember, win: pic, punch: 0.03, note: "the greatsword, low angle"}
-  - {at: 88.352, from: 126.8, grade: ember, win: pic, punch: 0.03, note: "low-angle hero shot (BE)"}
-  - {at: 89.399, from: 130.5, grade: ember, win: pic, zoom: 0.3, cx: 0.65, cy: 0.1, punch: 0.03, note: "he lifts his head"}
-  - {at: 90.446, from: 134.5, grade: ember, win: pic, punch: 0.03, note: "the fire waits"}
-  - {at: ERUPT, from: 137.2, grade: ember, win: pic, shake: 8, punch: 0.06, note: "guitar break: fire erupts through his armour"}
-  - {at: 92.539, from: 138.6, grade: ember, win: pic, zoom: 0.3, cx: 0.65, cy: 0.1, punch: 0.03, note: "fire in the armour"}
-  - {at: 93.586, from: 140.1, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45, punch: 0.03, note: "he burns"}
-  - {at: 94.633, from: 147.5, grade: shrine, win: pic, trans: [fadeblack, 0.3], note: "the flames die; hands reach for the light"}
-  - {at: 95.68, from: 149.5, grade: shrine, win: pic, zoom: 0.18, note: "hands and the crown"}
-  - {at: RETURN, from: 152.0, grade: shrine, win: pic, note: "EYES: the light between the hands"}
-  - {at: 97.425, from: 156.19, grade: shrine, win: pic, note: "ON: Firelink Shrine, the Fire Keeper"}
-  - {at: 98.472, from: 160.5, grade: shrine, win: pic, zoom: 0.18, note: "A: the shafts of light"}
-  - {at: 99.519, from: 165.0, grade: shrine, win: pic, note: "SOUL: the light fades"}
-  - {at: 100.566, from: 172.3, grade: ember, win: pic, lift: 1.6, trans: [fadeblack, 0.2], note: "the bonfire catches in the dark"}
-  - {at: 101.613, from: 175.5, grade: ember, win: pic, zoom: 0.18, lift: 1.4, note: "the fire linked"}
+  - {at: 85.56, from: 117.0, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45, note: "the knight, closer"}
+  - {at: 86.956, from: 120.0, grade: ember, win: pic, note: "the burning gauntlet on the sword (TO)"}
+  - {at: 88.352, from: 123.3, grade: ember, win: pic, note: "the greatsword, low angle"}
+  - {at: 89.748, from: 127.0, grade: ember, win: pic, note: "low-angle hero shot (BE)"}
+  - {at: ERUPT, from: 136.95, grade: ember, win: pic, shake: 8, punch: 0.06, note: "guitar break: fire erupts through his armour"}
+  - {at: 92.888, from: 138.7, grade: ember, win: pic, zoom: 0.3, cx: 0.65, cy: 0.1, note: "fire pours out of him"}
+  - {at: 94.633, from: 140.15, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45, note: "he burns"}
+  - {at: RETURN, from: 157.0, grade: shrine, win: pic, note: "EYES ON: Firelink Shrine, the Fire Keeper"}
+  - {at: 98.123, from: 162.0, grade: shrine, win: pic, note: "A: the shafts of light"}
+  - {at: 99.868, from: 172.8, grade: ember, win: pic, lift: 1.6, trans: [fadeblack, 0.3], note: "SOUL: the bonfire catches in the dark"}
+  - {at: 101.613, from: 176.5, grade: ember, win: pic, lift: 1.4, note: "the fire linked"}
   - {at: 102.66, from: 186.0, grade: ember, win: pic, lift: 1.35, note: "the horned knight in the red cape (end)"}
 
 # Word onsets: Whisper words + the wav2vec2 alignment, checked on the vocal-stem spectrogram (work/amv06/align_hang).
