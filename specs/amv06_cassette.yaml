@@ -41,27 +41,49 @@ windows:
   pic:   [62, 132, 1795, 816]     # 2.35:1 letterbox (y 132..948) -> 2.2:1
 
 shots:
-  # PRE-CHORUS RIFF: the world fades (first half of the trailer)
-  - {at: SONG0,   from: 14.20,  grade: ash, win: pic, fadein: 0.10, note: "Lothric through the fog, castle on the horizon"}
-  - {at: 70.656,  from: 41.10,  grade: ash, win: pic, note: "a pilgrim giant trudging through the ash"}
-  - {at: 73.139,  from: 44.40,  grade: ash, win: pic, note: "his caged burden"}
-  - {at: 75.312,  from: 49.60,  grade: ash, win: pic, note: "he sinks to the ground"}
-  - {at: 77.794,  from: 67.20,  grade: ash, win: pic, note: "graves, ruined towers (Cemetery of Ash)"}
-  - {at: 79.036,  from: 88.40,  grade: ash, win: pic, lift: 1.15, note: "the dead creature, embers still glowing"}
-  - {at: FILL,    from: 100.40, grade: ash, win: pic, note: "fill: ash knights kneeling at their swords"}
-  - {at: 80.898,  from: 110.96, grade: ash, win: pic, note: "fill end: the fog bursts"}
-  # CHORUS 1: the burning knight (second half)
-  - {at: HIT,     from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.08, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog (FIELDS OF US)"}
-  - {at: 84.001,  from: 120.00, grade: ember, win: pic, punch: 0.04, note: "the burning gauntlet (ARMS IN THE AIR)"}
-  - {at: 85.242,  from: 122.40, grade: ember, win: pic, note: "the greatsword, low angle"}
-  - {at: 86.484,  from: 127.40, grade: ember, win: pic, note: "low-angle hero shot, he lifts his head"}
-  - {at: ERUPT,   from: 135.40, grade: ember, win: pic, shake: 8, punch: 0.06, note: "TO DAWN A NEW DAY: fire erupts through his armour"}
-  # CHORUS 2: the bonfire is lit (the new day)
-  - {at: 92.692,  from: 146.30, grade: shrine, win: pic, trans: [fadeblack, 0.40], note: "the flames die into black; hands reach for the light"}
-  - {at: CH2,     from: 157.00, grade: shrine, win: pic, note: "fields of us: Firelink Shrine, the Fire Keeper"}
-  - {at: 97.346,  from: 173.80, grade: ember, win: pic, lift: 1.7, note: "arms in the air: the bonfire catches in the dark, grows into TO DAWN A NEW DAY"}
-  - {at: 102.932, from: 180.70, grade: ember, win: pic, lift: 1.2, note: "a hand on the coiled sword"}
-  - {at: AB7,     from: 186.00, grade: ember, win: pic, lift: 1.15, note: "A-flat7 hit: the horned knight in the red cape (end)"}
+  - {at: SONG0, from: 11.0, grade: ash, win: pic, fadein: 0.1, note: "Lothric, ruined lands in fog"}
+  - {at: 69.105, from: 14.5, grade: ash, win: pic, zoom: 0.18, note: "the camera drifts on, the castle appears"}
+  - {at: 70.346, from: 18.5, grade: ash, win: pic, note: "Lothric in the pale light"}
+  - {at: 71.277, from: 27.35, grade: ash, win: pic, note: "a pilgrim giant in the ash storm"}
+  - {at: 71.898, from: 28.1, grade: ash, win: pic, note: "more pilgrims far off in the haze"}
+  - {at: 72.519, from: 41.0, grade: ash, win: pic, note: "his legs and staff"}
+  - {at: 73.45, from: 44.4, grade: ash, win: pic, zoom: 0.18, note: "his caged burden"}
+  - {at: 74.381, from: 48.5, grade: ash, win: pic, note: "he sinks to the ground"}
+  - {at: 75.312, from: 63.5, grade: ash, win: pic, lift: 1.1, note: "dead forest, towers under storm clouds"}
+  - {at: 76.243, from: 70.5, grade: ash, win: pic, zoom: 0.18, lift: 1.15, note: "the graves"}
+  - {at: 77.174, from: 83.0, grade: ash, win: pic, lift: 1.25, note: "the dark cave"}
+  - {at: 77.794, from: 90.0, grade: ash, win: pic, lift: 1.2, note: "the dead creature, embers glowing"}
+  - {at: 78.415, from: 98.0, grade: ash, win: pic, lift: 1.1, note: "ash knights kneeling at their swords"}
+  - {at: 79.346, from: 104.0, grade: ash, win: pic, zoom: 0.18, note: "light breaks on the horizon behind them"}
+  - {at: FILL, from: 110.96, grade: ash, win: pic, note: "fill: the fog"}
+  - {at: 80.898, from: 113.15, grade: ash, win: pic, note: "fill: the fog bursts"}
+  - {at: HIT, from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.08, punch: 0.05, shake: 6, note: "DROP: the burning knight walks out of the fog"}
+  - {at: 82.76, from: 116.0, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45, punch: 0.03, note: "the knight, closer"}
+  - {at: 83.691, from: 120.0, grade: ember, win: pic, zoom: 0.3, cx: 0.65, cy: 0.1, punch: 0.03, note: "the burning gauntlet on the sword"}
+  - {at: 84.622, from: 123.5, grade: ember, win: pic, punch: 0.03, note: "the greatsword, low angle"}
+  - {at: 85.242, from: 126.8, grade: ember, win: pic, punch: 0.03, note: "low-angle hero shot"}
+  - {at: 85.863, from: 130.0, grade: ember, win: pic, zoom: 0.3, cx: 0.65, cy: 0.1, punch: 0.03, note: "he lifts his head"}
+  - {at: 86.484, from: 134.5, grade: ember, win: pic, punch: 0.03, note: "the fire waits"}
+  - {at: ERUPT, from: 137.2, grade: ember, win: pic, shake: 8, punch: 0.06, note: "ERUPT: fire erupts through his armour"}
+  - {at: 88.346, from: 138.5, grade: ember, win: pic, zoom: 0.3, cx: 0.65, cy: 0.1, punch: 0.03, note: "fire in the armour"}
+  - {at: 89.277, from: 140.0, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45, punch: 0.03, note: "he burns"}
+  - {at: 90.208, from: 147.4, grade: shrine, win: pic, trans: [fadeblack, 0.3], note: "the flames die; hands reach for the light"}
+  - {at: 91.139, from: 149.2, grade: shrine, win: pic, zoom: 0.18, note: "hands and the crown"}
+  - {at: 92.07, from: 151.0, grade: shrine, win: pic, note: "reaching"}
+  - {at: 93.001, from: 152.8, grade: shrine, win: pic, zoom: 0.18, note: "the light between the hands"}
+  - {at: 93.932, from: 154.6, grade: shrine, win: pic, note: "they close around it"}
+  - {at: CH2, from: 156.19, grade: shrine, win: pic, note: "fields of us: Firelink Shrine, the Fire Keeper"}
+  - {at: 96.104, from: 158.5, grade: shrine, win: pic, zoom: 0.18, note: "the shafts of light"}
+  - {at: 97.035, from: 160.8, grade: shrine, win: pic, note: "she kneels at the bonfire"}
+  - {at: 97.966, from: 163.1, grade: shrine, win: pic, zoom: 0.18, note: "the coiled sword"}
+  - {at: 98.897, from: 165.4, grade: shrine, win: pic, note: "the light fades"}
+  - {at: 99.828, from: 167.2, grade: shrine, win: pic, zoom: 0.18, note: "into the dark"}
+  - {at: BONFIRE, from: 172.0, grade: ember, win: pic, lift: 1.7, trans: [fadeblack, 0.2], note: "BONFIRE LIT: the flame catches in the dark"}
+  - {at: 101.38, from: 174.2, grade: ember, win: pic, lift: 1.5, note: "it grows"}
+  - {at: 102.311, from: 176.5, grade: ember, win: pic, zoom: 0.18, lift: 1.4, note: "the fire linked"}
+  - {at: 103.242, from: 179.0, grade: ember, win: pic, lift: 1.3, note: "a figure comes to the fire"}
+  - {at: AB7, from: 186.0, grade: ember, win: pic, lift: 1.35, note: "A-flat7 hit: the horned knight in the red cape"}
+  - {at: LAST, from: 188.0, grade: ember, win: pic, lift: 1.35, note: "last hit: he turns to the fire (end)"}
 
 # Word onsets: Whisper words + wav2vec2 alignment, read off the vocal-stem spectrogram (work/amv06/align_cas).
 lyrics:
