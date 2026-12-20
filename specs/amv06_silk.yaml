@@ -57,17 +57,15 @@ shots:
   - {at: 165.832, from: 105.5, grade: ash, win: pic}
   - {at: 167.287, from: 110.96, grade: ash, win: pic}
   - {at: HIT, from: 113.98, grade: ember, win: pic, flash: white, flash_d: 0.08, punch: 0.05, shake: 6}
-  - {at: 173.105, from: 119.7, grade: ember, win: pic}
-  - {at: 175.287, from: 99.6, grade: ash, win: pic, lift: 1.15}
-  - {at: 178.197, from: 123.3, grade: ember, win: pic}
-  - {at: 180.379, from: 102.6, grade: ash, win: pic, lift: 1.15}
-  - {at: 183.288, from: 126.8, grade: ember, win: pic}
-  - {at: 186.197, from: 85.0, grade: ash, win: pic, lift: 1.25}
-  - {at: 187.652, from: 132.2, grade: ember, win: pic}
-  - {at: LEAD, from: 137.0, grade: ember, win: pic, shake: 8, punch: 0.06}
-  - {at: 197.107, from: 157.0, grade: shrine, win: pic}
-  - {at: 200.016, from: 160.5, grade: shrine, win: pic}
-  - {at: 203.653, from: 164.2, grade: shrine, win: pic}
+  - {at: 173.105, from: 118.34, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45}
+  - {at: 177.469, from: 122.71, grade: ember, win: pic}
+  - {at: 181.833, from: 127.07, grade: ember, win: pic, zoom: 0.3, cx: 0.15, cy: 0.5}
+  - {at: 186.197, from: 131.44, grade: ember, win: pic}
+  - {at: 189.107, from: 134.34, grade: ember, win: pic, zoom: 0.3, cx: 0.85, cy: 0.45}
+  - {at: LEAD, from: 137.6, grade: ember, win: pic, shake: 8, punch: 0.06}
+  - {at: 196.380, from: 157.0, grade: shrine, win: pic}
+  - {at: 200.744, from: 161.5, grade: shrine, win: pic}
+  - {at: 203.653, from: 164.25, grade: shrine, win: pic}
   - {at: ERUPT, from: 173.6, grade: ember, win: pic, lift: 1.6, punch: 0.04, trans: [fadeblack, 0.3]}
   - {at: 210.926, from: 176.4, grade: ember, win: pic, lift: 1.4}
   - {at: FILL3, from: 179.7, grade: ember, win: pic, lift: 1.3}
