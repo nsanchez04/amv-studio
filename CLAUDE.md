@@ -26,6 +26,8 @@ TikTok as a **zoomed 9:16 MP4**. Five AMVs are done and approved (guides in `gui
   experimenting with font shapes and especially **placement** (corners, edges, stacked, offset, following the
   action), not always centred. Stay inside the zoomed 9:16 window (x 240–1680 of the 1920 master).
 - **Kanji / Japanese lettering only occasionally**, never as a trademark of every video.
+- **Never show the same footage twice in one edit** (no overlapping source ranges, no re-framed repeats, no several
+  cuts of one take). `amv qa` fails a repeat (>0.2 s overlap). Don't over-use one character: spread shots over the clip. (#6)
 - **Never hold a still frame with a slow push** (it steps by pixels and looks broken).
 - **No motion-interpolated slow motion** (looks AI-made). Real speed; slowdowns only by frame repeats.
 - No on-screen text unless it's lyrics or dialogue captions. No branding in the video.

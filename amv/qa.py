@@ -50,6 +50,7 @@ def src_window(fx, info):
 
 def check_cuts_subs(b, R):
     fps = b.fps; shots = b.shots
+    used = []
     for i, (a, e, s, sp, fx) in enumerate(shots):
         name = fx['_srcname']; info = scan_for(b, name, fx['src'])
         a, e = L.q(a), L.q(e)
@@ -59,6 +60,12 @@ def check_cuts_subs(b, R):
         first = np.ceil(s * sfps - 1e-6) / sfps                      # first source frame at/after -ss
         last = first if fx.get('freeze') else first + (n - 1) * sp / fps
         tag = f"shot {i:02d} ({fx.get('_note', '')[:40]})"
+        if not fx.get('freeze'):
+            for j, (n2, f2, l2) in enumerate(used):
+                if n2 == name and min(last, l2) - max(first, f2) > 0.2:
+                    R.append((FAIL, 'reuse', f"{tag}: source {first:.2f}-{last:.2f} repeats footage of shot {j:02d} "
+                                             f"({f2:.2f}-{l2:.2f}): never show the same footage twice in one edit"))
+        used.append((name, first, last))
         inside = [c for c in info['cuts'] if first + 1e-3 < c['time'] <= last + 0.5 / sfps]
         hard = [c['time'] for c in inside if c.get('kind', 'cut') == 'cut']
         soft = [f"{c['time']} ({c.get('kind')})" for c in inside if c.get('kind', 'cut') != 'cut']
